@@ -1,0 +1,63 @@
+﻿대사ID,상황 키,단계,대사,음성,가중치,성격 유형,캐릭터ID,게임
+L001,start,0,오늘은 안 봐줄 거야.,Y,1,새침,,common
+L002,start,0,"흥, 또 왔어? 각오는 됐지?",Y,1,새침,,common
+L003,start,0,"{닉네임}, 이번엔 내가 이길 거야.",N,1,새침,,common
+L004,rps_bluff,0,난 바위 낼 거야~ 진짜로.,Y,1,새침,,rps
+L005,rps_bluff,0,가위 낼 거니까 알아서 해.,Y,1,새침,,rps
+L006,rps_bluff,0,이번엔 보. 믿든지 말든지.,Y,1,새침,,rps
+L007,rps_bluff,0,"뭐 낼지 다 보여, 너.",Y,1,새침,,rps
+L008,p_win,1,칫…! 운이 좋았을 뿐이야.,Y,1,새침,,common
+L009,p_win,1,방금 건 봐준 거거든?,Y,1,새침,,common
+L010,p_win,1,한 번 이긴 걸로 우쭐하지 마.,Y,1,새침,,common
+L011,p_win,2,"잠, 잠깐…! 왜 또 이겨?",Y,1,새침,,common
+L012,p_win,2,이상하네… 이럴 리가 없는데.,Y,1,새침,,common
+L013,p_win,2,"그, 그만 좀 이겨!",Y,1,새침,,common
+L014,p_win,3,…진짜 너무하는 거 아냐?,Y,1,새침,,common
+L015,p_win,3,"이, 이제 그만 봐…!",Y,1,새침,,common
+L016,p_win,3,얼굴 보지 마. 부끄럽단 말이야.,Y,1,새침,,common
+L017,p_lose,1,또 졌어? 귀엽네.,Y,2,새침,,common
+L018,p_lose,1,역시 내가 한 수 위지.,Y,1,새침,,common
+L019,p_lose,1,그 정도로 날 이기려고?,Y,1,새침,,common
+L020,p_lose,2,"휴, 이제야 좀 살겠네.",Y,1,새침,,common
+L021,p_lose,2,방심했지? 이번엔 내 차례야.,Y,1,새침,,common
+L022,p_lose,2,"흥, 이 정도는 돼야지.",Y,1,새침,,common
+L023,p_lose,3,후후… 아직 끝난 거 아니거든?,Y,1,새침,,common
+L024,p_lose,3,마지막까지 쉽게는 안 줘.,Y,1,새침,,common
+L025,p_lose,3,그렇게 보고 싶었어? 아깝네.,Y,1,새침,,common
+L026,draw,0,따라 하지 마!,Y,1,새침,,common
+L027,draw,0,"뭐야, 똑같잖아.",Y,1,새침,,common
+L028,draw,0,다시! 이번엔 진짜야.,Y,1,새침,,common
+L029,p_streak2,0,"잠깐, 너 좀 하는데…?",Y,1,새침,,common
+L030,p_streak2,0,{연승}연승이라고? 말도 안 돼.,N,1,새침,,common
+L031,p_streak2,0,혹시… 내 손 보고 있어?,Y,1,새침,,common
+L032,c_streak,0,오늘은 내 날인가 봐.,Y,1,새침,,common
+L033,c_streak,0,계속 져 줘도 돼. 난 좋거든.,Y,1,새침,,common
+L034,c_streak,0,포기하는 게 어때?,Y,1,새침,,common
+L035,idle_wait,0,뭐 해? 빨리 골라.,Y,1,새침,,common
+L036,idle_wait,0,고민해도 소용없어.,Y,1,새침,,common
+L037,idle_wait,0,…혹시 나 보고 있었어?,Y,1,새침,,common
+L038,ceiling,0,…이번만 봐준다? 딱 이번만.,Y,1,새침,,common
+L039,ceiling,0,"흥, 불쌍해서 넘어가 주는 거야.",Y,1,새침,,common
+L040,continue,0,또 하겠다고? 끈질기네.,Y,1,새침,,common
+L041,continue,0,"좋아, 한 번 더 상대해 줄게.",Y,1,새침,,common
+L042,continue,0,포기 안 하는 건 인정.,Y,1,새침,,common
+L043,stage_clear,1,…설마 진짜 벗으라는 건 아니지?,Y,1,새침,,common
+L044,stage_clear,1,약속은… 했지만.,Y,1,새침,,common
+L045,stage_clear,2,또? 이번엔 진짜 안 돼…,Y,1,새침,,common
+L046,stage_clear,2,너 일부러 그러는 거지?,Y,1,새침,,common
+L047,stage_clear,3,…알았어. 약속은 지킬게.,Y,1,새침,,common
+L048,stage_clear,3,"끝까지 왔네… 대단하다, 너.",Y,1,새침,,common
+L049,final_before,3,…눈 감으라고 해도 안 감을 거지?,Y,1,새침,,common
+L050,final_before,3,이번만이야. 진짜로.,Y,1,새침,,common
+L051,final_before,3,그렇게 빤히 보면… 곤란하다고.,Y,1,새침,,common
+L052,end_win,0,다음엔 절대 안 져.,Y,1,새침,,common
+L053,end_win,0,기억해 둬. 복수할 거니까.,Y,1,새침,,common
+L054,end_lose,0,오늘은 여기까지. 또 와.,Y,1,새침,,common
+L055,end_lose,0,"흥, 다음엔 좀 더 버텨 봐.",Y,1,새침,,common
+L056,revisit_won,0,지난번엔 운이 좋았던 거야.,Y,1,새침,,common
+L057,revisit_won,0,또 왔네. 이번엔 안 봐줘.,Y,1,새침,,common
+L058,revisit_lost,0,또 지러 왔어?,Y,1,새침,,common
+L059,revisit_lost,0,지난번 기억나? 이번에도 똑같을걸.,Y,1,새침,,common
+C001,start,0,업무 시간엔 봐주는 거 없어.,Y,2,새침,char001-office-01,common
+C002,p_lose,1,결재 반려. 다시 해 와.,Y,1,새침,char001-office-01,common
+C003,final_before,3,…이건 회사에서 절대 말하면 안 돼.,Y,2,새침,char001-office-01,common

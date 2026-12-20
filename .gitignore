@@ -1,0 +1,15 @@
+# 팩 산출물은 저장소에 올리지 않음
+*.mp4
+*.webm
+*.mov
+anchor_*.webp
+anchor_*.png
+_gen/
+voice/
+
+# 기타
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*.xlsx
