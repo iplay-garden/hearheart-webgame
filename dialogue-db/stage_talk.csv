@@ -1,3 +1,7 @@
 ﻿대화ID,캐릭터ID,단계,캐릭터 질문,선택1 문구,선택1 반응,선택1 효과,선택2 문구,선택2 반응,선택2 효과,선택3 문구,선택3 반응,선택3 효과,성격 유형
-T001,char001-office-01,1,…진짜 재킷 벗어야 돼?,약속은 약속이지,치사해… 알았어.,proceed,그럼 한 판 더 해,"좋아, 이번엔 이긴다!",rematch_bonus,한 판으로 끝내자,"흥, 후회하지 마.",sudden_death,새침
-T002,char001-office-01,2,또 이겼어…? 이건 진짜 마지막이야.,약속은 약속이지,…너무해.,proceed,보너스로 한 판 더,이번엔 안 져!,rematch_bonus,한 판으로 끝내자,"좋아, 끝장 보자.",sudden_death,새침
+BF-T1,bff-motel-01,1,…진짜 집업 벗어야 돼?,약속은 약속이지,치사해… 알았어.,proceed,한 판만 더 하자,"좋아, 이번엔 내가 이겨!",rematch_bonus,한 판으로 끝내자,"흥, 후회하지 마.",sudden_death,장난
+BF-T2,bff-motel-01,2,너 오늘 좀 이상하다? …나도.,약속은 약속이지,"…너무해, 진짜.",proceed,보너스로 한 판 더,이번엔 안 져!,rematch_bonus,한 판으로 끝내자,"좋아, 끝장 보자.",sudden_death,장난
+AR-T1,areum-lab-01,1,…진짜 과잠 벗으라고?,약속은 약속이지,"…조건 변경, 인정.",proceed,한 판 더 검증하자,"좋아, 재현해 보자고!",rematch_bonus,한 판으로 끝내자,"흥, 후회하게 해 줄게.",sudden_death,승부욕
+AR-T2,areum-lab-01,2,이건 실험 범위 밖인데…,약속은 약속이지,…너무해.,proceed,보너스로 한 판 더,이번엔 안 진다!,rematch_bonus,한 판으로 끝내자,"좋아, 최종 검증.",sudden_death,승부욕
+LZ-T1,lazy-home-01,1,"…가디건 벗는 거, 귀찮은데.",약속은 약속이지,"…으음, 알았어.",proceed,한 판만 더 하자,좋아… 이번엔 이긴다.,rematch_bonus,한 판으로 끝내자,흥… 후회하지 마.,sudden_death,나른
+LZ-T2,lazy-home-01,2,…이건 진짜 마지막이야.,약속은 약속이지,…너무해.,proceed,보너스로 한 판 더,이번엔 안 져.,rematch_bonus,한 판으로 끝내자,"좋아, 끝내자.",sudden_death,나른

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>스피드 가위바위보 프로토타입</title>
-<meta name="claude:search" content="캐릭터와 3초 가위바위보를 해서 세 단계를 깨는 모바일·PC 웹게임 프로토타입입니다. 실루엣 자리에 캐릭터 영상이 재생되고, 이기면 다음 단계 전환 영상과 최종 보상으로 넘어갑니다. 코인, 이어하기, 천장, 단계 대화, 갤러리와 팩 폴더 불러오기를 시험할 수 있는 어두운 게임 화면입니다. 야구권 스타일 캐주얼 게임 시제품입니다.">
+<meta name="claude:search" content="히어하트 작품 세 편의 캐릭터와 3초 가위바위보를 해서 세 단계를 깨는 모바일·PC 웹게임 프로토타입입니다. 결과마다 감탄사와 리액션이 나오고, 지면 다음 만남을 예고하는 엔딩이 나옵니다. 실루엣 자리에 캐릭터 영상이 재생되고, 이기면 다음 단계 전환 영상과 최종 보상으로 넘어갑니다. 코인, 이어하기, 천장, 단계 대화, 갤러리와 팩 폴더 불러오기를 시험할 수 있는 어두운 게임 화면입니다. 야구권 스타일 캐주얼 게임 시제품입니다.">
 <style>
 :root{color-scheme:dark;--bg:#0e0b10;--panel:#19131c;--line:#2e2533;--ink:#f6eef3;--dim:#b3a3ae;--acc:#ff4d6d;--win:#ffd166;--outfit:#3d4262;--room1:#3a2430;--room2:#120d14}
 *{box-sizing:border-box;min-width:0}
@@ -23,7 +23,8 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 #blur{position:absolute;inset:-60px;background:radial-gradient(60% 50% at 50% 40%,var(--outfit),var(--room2) 70%);filter:blur(50px);opacity:.55;transition:background .6s}
 .side{display:none}
 #frame{position:relative;z-index:1;height:100%;width:100%;overflow:hidden;background:linear-gradient(180deg,var(--room1),var(--room2))}
-@media (orientation:landscape){#frame{width:auto;aspect-ratio:9/16;max-width:100%}}
+#frame{container-type:size}
+@media (orientation:landscape){#frame{width:auto;aspect-ratio:2/3;max-width:100%}}
 @media (min-width:1024px) and (orientation:landscape){
  #app{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;padding:0 24px}
  .side{display:flex;flex-direction:column;gap:14px;z-index:1;height:min(86%,720px);width:100%;max-width:340px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto}
@@ -44,7 +45,7 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 
  <aside class="side" id="left">
   <h2 id="lName" class="disp">예시 캐릭터</h2>
-  <div class="kv"><b>설정 나이</b><span id="lAge">25세</span><b>성격 유형</b><span id="lArch">새침</span><b>팩</b><span id="lPack">char001-office-01</span></div>
+  <div class="kv"><b>원작</b><span id="lWork">-</span><b>장소</b><span id="lPlace">-</span><b>성격 유형</b><span id="lArch">-</span><b>팩</b><span id="lPack">-</span></div>
   <h3>단계 진행</h3>
   <div class="steps" id="lSteps"></div>
   <h3>이 캐릭터와의 전적</h3>
@@ -53,7 +54,9 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 
  <main id="frame">
   <style>
-  #char,#ph,#vids video{position:absolute;inset:0;width:100%;height:100%}
+  #char{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 56px) / 1.5));aspect-ratio:2/3;overflow:hidden;border-radius:0 0 14px 14px}
+  @media (orientation:landscape){#char{top:0;width:100%;height:100%;border-radius:0}}
+  #ph,#vids video{position:absolute;inset:0;width:100%;height:100%}
   #vids video{object-fit:cover;opacity:0;transition:opacity .15s}
   #vids video.on{opacity:1}
   #ph{display:block}
@@ -67,6 +70,14 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @keyframes sulk{30%{transform:rotate(-4deg) translateY(4px)}60%{transform:rotate(3deg)}}
   #char.react-win .fig{animation:hop .55s ease-in-out 4}
   @keyframes hop{50%{transform:translateY(-14px)}}
+  #char.react-lose2 .fig{animation:hide 1s ease-in-out 2}
+  @keyframes hide{40%{transform:scale(.96) translateY(10px) rotate(-2deg)}}
+  #char.react-win2 .fig{animation:sway .5s ease-in-out 4}
+  @keyframes sway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+  #char.react-draw .fig{animation:tilt .8s ease-in-out 2}
+  @keyframes tilt{50%{transform:rotate(7deg) translateX(6px)}}
+  #char.react-end .fig{animation:leave 2.6s ease-in-out 2}
+  @keyframes leave{60%{transform:translateX(26px) rotate(3deg)}}
   #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
   #flash.go{animation:fl .18s ease-out}
@@ -74,8 +85,8 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   #dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .2s}
   </style>
   <div id="char">
-   <svg id="ph" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-label="캐릭터 영상 자리">
-    <defs><linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a38"/><stop offset="1" stop-color="#140e16"/></linearGradient>
+   <svg id="ph" viewBox="0 20 360 540" preserveAspectRatio="xMidYMid slice" aria-label="캐릭터 영상 자리">
+    <defs><linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--room1)"/><stop offset="1" stop-color="var(--room2)"/></linearGradient>
     <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8fa3" stop-opacity=".08"/></linearGradient></defs>
     <rect width="360" height="640" fill="url(#room)"/>
     <rect x="214" y="70" width="110" height="170" rx="6" fill="url(#win)"/>
@@ -127,10 +138,16 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   #reveal.pop{display:flex;animation:pop .15s ease-out}
   @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
   #rRes{font-size:clamp(26px,8vw,38px);color:var(--win);text-shadow:0 3px 0 #000}
+  #exc{position:absolute;left:50%;top:30%;z-index:5;transform:translate(-50%,-50%) rotate(-6deg) scale(0);font-size:clamp(30px,10vw,46px);color:#fff;text-shadow:0 3px 0 var(--acc),0 0 18px #000;white-space:nowrap;pointer-events:none;opacity:0}
+  #exc.on{animation:exc .8s ease-out forwards}
+  @keyframes exc{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.15)}30%{transform:translate(-50%,-50%) rotate(-6deg) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) rotate(-6deg) scale(1)}}
+  .packs{display:grid;gap:8px;text-align:left}.packs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:14px;background:#1d1621;border:2px solid transparent;color:var(--ink);font-size:16px}
+  .packs button.on{border-color:var(--acc)}.packs button small{font-size:13px;color:var(--dim)}
+  .teaser{background:#1d1621;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink)}
   #clipTag{position:absolute;left:12px;right:12px;bottom:calc(20% + 10px);z-index:4;display:none;font-size:13px;color:#fff;background:#000b;border-radius:10px;padding:6px 10px}
   #clipTag .bar{height:4px;background:#ffffff33;border-radius:2px;margin-top:5px;overflow:hidden}#clipTag .bar i{display:block;height:100%;width:0;background:var(--win)}
   </style>
-  <div id="bubble"></div>
+  <div id="bubble"></div><div id="exc" class="disp"></div>
   <div id="center"><div id="count" class="disp"></div><div id="reveal"><span class="who">캐릭터</span><div id="rHand" class="disp">바위</div><div id="rRes" class="disp"></div></div></div>
   <div id="clipTag"><span id="clipName"></span><div class="bar"><i id="clipBar"></i></div></div>
 
@@ -184,41 +201,28 @@ const psleep=async ms=>{let left=ms;while(left>0){await sleep(50);if(!S.paused)l
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const HANDS=['가위','바위','보'];
-const OUTFIT=['','#3d4262','#7a4f6c','#b98798'];
+let OUTFIT=['','#3d4262','#7a4f6c','#b98798'];
 
-// 대사 DB 샘플 (시트 '대사'와 같은 내용)
-let LINES=[
-['L001','start',0,'오늘은 안 봐줄 거야.','Y',1,'새침','','common'],['L002','start',0,'흥, 또 왔어? 각오는 됐지?','Y',1,'새침','','common'],['L003','start',0,'{닉네임}, 이번엔 내가 이길 거야.','N',1,'새침','','common'],
-['L004','rps_bluff',0,'난 바위 낼 거야~ 진짜로.','Y',1,'새침','','rps'],['L005','rps_bluff',0,'가위 낼 거니까 알아서 해.','Y',1,'새침','','rps'],['L006','rps_bluff',0,'이번엔 보. 믿든지 말든지.','Y',1,'새침','','rps'],['L007','rps_bluff',0,'뭐 낼지 다 보여, 너.','Y',1,'새침','','rps'],
-['L008','p_win',1,'칫…! 운이 좋았을 뿐이야.','Y',1,'새침','','common'],['L009','p_win',1,'방금 건 봐준 거거든?','Y',1,'새침','','common'],['L010','p_win',1,'한 번 이긴 걸로 우쭐하지 마.','Y',1,'새침','','common'],
-['L011','p_win',2,'잠, 잠깐…! 왜 또 이겨?','Y',1,'새침','','common'],['L012','p_win',2,'이상하네… 이럴 리가 없는데.','Y',1,'새침','','common'],['L013','p_win',2,'그, 그만 좀 이겨!','Y',1,'새침','','common'],
-['L014','p_win',3,'…진짜 너무하는 거 아냐?','Y',1,'새침','','common'],['L015','p_win',3,'이, 이제 그만 봐…!','Y',1,'새침','','common'],['L016','p_win',3,'얼굴 보지 마. 부끄럽단 말이야.','Y',1,'새침','','common'],
-['L017','p_lose',1,'또 졌어? 귀엽네.','Y',2,'새침','','common'],['L018','p_lose',1,'역시 내가 한 수 위지.','Y',1,'새침','','common'],['L019','p_lose',1,'그 정도로 날 이기려고?','Y',1,'새침','','common'],
-['L020','p_lose',2,'휴, 이제야 좀 살겠네.','Y',1,'새침','','common'],['L021','p_lose',2,'방심했지? 이번엔 내 차례야.','Y',1,'새침','','common'],['L022','p_lose',2,'흥, 이 정도는 돼야지.','Y',1,'새침','','common'],
-['L023','p_lose',3,'후후… 아직 끝난 거 아니거든?','Y',1,'새침','','common'],['L024','p_lose',3,'마지막까지 쉽게는 안 줘.','Y',1,'새침','','common'],['L025','p_lose',3,'그렇게 보고 싶었어? 아깝네.','Y',1,'새침','','common'],
-['L026','draw',0,'따라 하지 마!','Y',1,'새침','','common'],['L027','draw',0,'뭐야, 똑같잖아.','Y',1,'새침','','common'],['L028','draw',0,'다시! 이번엔 진짜야.','Y',1,'새침','','common'],
-['L029','p_streak2',0,'잠깐, 너 좀 하는데…?','Y',1,'새침','','common'],['L030','p_streak2',0,'{연승}연승이라고? 말도 안 돼.','N',1,'새침','','common'],['L031','p_streak2',0,'혹시… 내 손 보고 있어?','Y',1,'새침','','common'],
-['L032','c_streak',0,'오늘은 내 날인가 봐.','Y',1,'새침','','common'],['L033','c_streak',0,'계속 져 줘도 돼. 난 좋거든.','Y',1,'새침','','common'],['L034','c_streak',0,'포기하는 게 어때?','Y',1,'새침','','common'],
-['L035','idle_wait',0,'뭐 해? 빨리 골라.','Y',1,'새침','','common'],['L036','idle_wait',0,'고민해도 소용없어.','Y',1,'새침','','common'],['L037','idle_wait',0,'…혹시 나 보고 있었어?','Y',1,'새침','','common'],
-['L038','ceiling',0,'…이번만 봐준다? 딱 이번만.','Y',1,'새침','','common'],['L039','ceiling',0,'흥, 불쌍해서 넘어가 주는 거야.','Y',1,'새침','','common'],
-['L040','continue',0,'또 하겠다고? 끈질기네.','Y',1,'새침','','common'],['L041','continue',0,'좋아, 한 번 더 상대해 줄게.','Y',1,'새침','','common'],['L042','continue',0,'포기 안 하는 건 인정.','Y',1,'새침','','common'],
-['L043','stage_clear',1,'…설마 진짜 벗으라는 건 아니지?','Y',1,'새침','','common'],['L044','stage_clear',1,'약속은… 했지만.','Y',1,'새침','','common'],['L045','stage_clear',2,'또? 이번엔 진짜 안 돼…','Y',1,'새침','','common'],['L046','stage_clear',2,'너 일부러 그러는 거지?','Y',1,'새침','','common'],['L047','stage_clear',3,'…알았어. 약속은 지킬게.','Y',1,'새침','','common'],['L048','stage_clear',3,'끝까지 왔네… 대단하다, 너.','Y',1,'새침','','common'],
-['L049','final_before',3,'…눈 감으라고 해도 안 감을 거지?','Y',1,'새침','','common'],['L050','final_before',3,'이번만이야. 진짜로.','Y',1,'새침','','common'],['L051','final_before',3,'그렇게 빤히 보면… 곤란하다고.','Y',1,'새침','','common'],
-['L052','end_win',0,'다음엔 절대 안 져.','Y',1,'새침','','common'],['L053','end_win',0,'기억해 둬. 복수할 거니까.','Y',1,'새침','','common'],['L054','end_lose',0,'오늘은 여기까지. 또 와.','Y',1,'새침','','common'],['L055','end_lose',0,'흥, 다음엔 좀 더 버텨 봐.','Y',1,'새침','','common'],
-['L056','revisit_won',0,'지난번엔 운이 좋았던 거야.','Y',1,'새침','','common'],['L057','revisit_won',0,'또 왔네. 이번엔 안 봐줘.','Y',1,'새침','','common'],['L058','revisit_lost',0,'또 지러 왔어?','Y',1,'새침','','common'],['L059','revisit_lost',0,'지난번 기억나? 이번에도 똑같을걸.','Y',1,'새침','','common'],
-['C001','start',0,'업무 시간엔 봐주는 거 없어.','Y',2,'새침','char001-office-01','common'],['C002','p_lose',1,'결재 반려. 다시 해 와.','Y',1,'새침','char001-office-01','common'],['C003','final_before',3,'…이건 회사에서 절대 말하면 안 돼.','Y',2,'새침','char001-office-01','common']
-].map(r=>({id:r[0],key:r[1],stage:r[2],text:r[3],voice:r[4],w:r[5],arch:r[6],ch:r[7],game:r[8]}));
-let TALK={1:{q:'…진짜 재킷 벗어야 돼?',c:[['약속은 약속이지','치사해… 알았어.','proceed'],['그럼 한 판 더 해','좋아, 이번엔 이긴다!','rematch_bonus'],['한 판으로 끝내자','흥, 후회하지 마.','sudden_death']]},
- 2:{q:'또 이겼어…? 이건 진짜 마지막이야.',c:[['약속은 약속이지','…너무해.','proceed'],['보너스로 한 판 더','이번엔 안 져!','rematch_bonus'],['한 판으로 끝내자','좋아, 끝장 보자.','sudden_death']]}};
+// 대사 DB (시트 '대사'·'단계 대화'와 같은 내용, 오픈 팩 3종)
+let LINES=[["BF001", "start", 0, "야, 비 그칠 때까지 이거나 하자.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF002", "start", 0, "우리 이런 거 하는 거 처음이지?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF003", "start", 0, "{닉네임}, 봐주는 거 없다?", "N", 1, "장난", "bff-motel-01", "common"], ["BF004", "rps_bluff", 0, "나 주먹 낸다. 진짜야.", "Y", 1, "장난", "bff-motel-01", "rps"], ["BF005", "rps_bluff", 0, "너 맨날 가위 내잖아. 알아.", "Y", 1, "장난", "bff-motel-01", "rps"], ["BF006", "rps_bluff", 0, "이번엔 보. 친구끼리 거짓말 안 해.", "Y", 1, "장난", "bff-motel-01", "rps"], ["BF007", "rps_bluff", 0, "표정 다 보여. 뭐 낼지.", "Y", 1, "장난", "bff-motel-01", "rps"], ["BF008", "p_win", 1, "아 뭐야, 언제 늘었어?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF009", "p_win", 1, "방금 거 연습했지? 솔직히 말해.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF010", "p_win", 1, "한 번은 봐준 거다.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF011", "p_win", 2, "잠깐, 이러다 진짜 큰일 나는데?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF012", "p_win", 2, "야… 친구한테 너무한 거 아냐?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF013", "p_win", 2, "너 오늘 왜 이렇게 잘해?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF014", "p_win", 3, "…진짜 그만 이겨. 이상해진단 말이야.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF015", "p_win", 3, "이런 얼굴, 너한테만 보여 주는 거야.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF016", "p_win", 3, "보지 마. 아니, 그냥… 봐도 돼.", "Y", 2, "장난", "bff-motel-01", "common"], ["BF017", "p_lose", 1, "그렇지! 역시 너는 너야.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF018", "p_lose", 1, "십 년 봤는데 그걸 모를까 봐?", "Y", 2, "장난", "bff-motel-01", "common"], ["BF019", "p_lose", 1, "약 오르지? 표정 웃기다.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF020", "p_lose", 2, "휴, 살았다. 이제 내 차례야.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF021", "p_lose", 2, "봐, 결국 내가 이긴다니까.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF022", "p_lose", 2, "아까 그 기세 어디 갔어?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF023", "p_lose", 3, "아직 안 끝났어. 쉽게는 안 줘.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF024", "p_lose", 3, "그렇게 보고 싶었어? 아깝네~", "Y", 1, "장난", "bff-motel-01", "common"], ["BF025", "p_lose", 3, "…이번 건 진짜 다행이다.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF026", "draw", 0, "따라 하지 마, 너 진짜.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF027", "draw", 0, "이것도 통하네, 우리.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF028", "draw", 0, "다시. 이번엔 다르게 내.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF029", "p_streak2", 0, "잠깐, 너 몰래 연습했지?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF030", "p_streak2", 0, "{연승}연승? 나 지금 좀 무서운데.", "N", 1, "장난", "bff-motel-01", "common"], ["BF031", "p_streak2", 0, "너 내 손 보고 있지? 다 알아.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF032", "c_streak", 0, "오늘 운은 내가 다 가져왔나 봐.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF033", "c_streak", 0, "계속 져 줄 거면 고맙고.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF034", "c_streak", 0, "야, 정신 차려. 재미없잖아.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF035", "idle_wait", 0, "뭐 해? 졸려?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF036", "idle_wait", 0, "고민해 봤자 내가 이겨.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF037", "idle_wait", 0, "…왜 그렇게 쳐다봐.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF038", "ceiling", 0, "됐어, 이번만 넘어가 줄게. 친구니까.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF039", "ceiling", 0, "불쌍해서 봐준다. 갚아라?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF040", "continue", 0, "또 해? 끈질긴 건 여전하네.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF041", "continue", 0, "좋아. 끝까지 상대해 준다.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF042", "continue", 0, "그래, 이래야 너답지.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF043", "stage_clear", 1, "…집업 정도는 뭐. 별거 아니야.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF044", "stage_clear", 1, "이상한 생각 하지 마라?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF045", "stage_clear", 2, "야, 이건 좀 많이 부끄러운데…", "Y", 1, "장난", "bff-motel-01", "common"], ["BF046", "stage_clear", 2, "우리 친구… 맞지?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF047", "stage_clear", 3, "…알았어. 약속은 지킬게.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF048", "stage_clear", 3, "끝까지 왔네. 너 진짜 대단하다.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF049", "final_before", 3, "…이제 그냥 친구는 아니겠다, 우리.", "Y", 2, "장난", "bff-motel-01", "common"], ["BF050", "final_before", 3, "여기까지야. 오늘은 진짜로.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF051", "final_before", 3, "눈 감으라고 해도 안 감을 거지?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF052", "end_win", 0, "다음엔 무조건 내가 이겨.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF053", "end_win", 0, "오늘 일, 아무한테도 말하지 마.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF054", "end_lose", 0, "이번엔 내가 이겼다. …아쉬워?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF055", "end_lose", 0, "다음엔 이거 말고, 다른 걸로 붙자.", "Y", 2, "장난", "bff-motel-01", "common"], ["BF056", "end_lose", 0, "우산 하나뿐인데… 같이 쓸래?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF057", "revisit_won", 0, "지난번엔 그냥 운이었어. 인정 못 해.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF058", "revisit_won", 0, "또 왔네. 기다린 거 아니거든?", "Y", 1, "장난", "bff-motel-01", "common"], ["BF059", "revisit_lost", 0, "설욕하러 왔냐? 귀엽네.", "Y", 1, "장난", "bff-motel-01", "common"], ["BF060", "revisit_lost", 0, "지난번처럼 쉽게 끝날걸?", "Y", 1, "장난", "bff-motel-01", "common"], ["AR001", "start", 0, "과제 끝날 때까지만 상대해 줄게.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR002", "start", 0, "실습실엔 이제 우리 둘뿐이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR003", "start", 0, "{닉네임}, 데이터는 이미 다 모았어.", "N", 1, "승부욕", "areum-lab-01", "common"], ["AR004", "rps_bluff", 0, "다음 손은 주먹. 이미 정했어.", "Y", 1, "승부욕", "areum-lab-01", "rps"], ["AR005", "rps_bluff", 0, "너 패턴 분석 끝났거든? 가위지?", "Y", 1, "승부욕", "areum-lab-01", "rps"], ["AR006", "rps_bluff", 0, "보 낼 거야. 믿든 말든.", "Y", 1, "승부욕", "areum-lab-01", "rps"], ["AR007", "rps_bluff", 0, "계산 끝. 넌 이미 읽혔어.", "Y", 1, "승부욕", "areum-lab-01", "rps"], ["AR008", "p_win", 1, "…변수가 있었네. 다시.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR009", "p_win", 1, "방금 건 측정 오차야.", "Y", 2, "승부욕", "areum-lab-01", "common"], ["AR010", "p_win", 1, "흥, 한 번은 샘플로 쳐 줄게.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR011", "p_win", 2, "이상해. 내 계산이 틀릴 리 없는데.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR012", "p_win", 2, "잠깐, 재검토 좀 하자.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR013", "p_win", 2, "너… 무슨 공식 쓰는 거야?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR014", "p_win", 3, "이건 실험 범위 밖이야…!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR015", "p_win", 3, "보지 마. 기록하지도 마.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR016", "p_win", 3, "이런 결과는… 처음이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR017", "p_lose", 1, "예상대로. 가설 입증.", "Y", 2, "승부욕", "areum-lab-01", "common"], ["AR018", "p_lose", 1, "공대생 이기려면 멀었어.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR019", "p_lose", 1, "그 정도 패턴은 교양 수준이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR020", "p_lose", 2, "후, 데이터가 다시 내 편이네.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR021", "p_lose", 2, "봤지? 결국 수렴한다고.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR022", "p_lose", 2, "방심했지? 그게 네 오차야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR023", "p_lose", 3, "마지막 검증은 내가 통과할 거야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR024", "p_lose", 3, "그렇게 아쉬운 얼굴, 기록해 둘게.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR025", "p_lose", 3, "…다행이다. 진짜로.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR026", "draw", 0, "동일한 결과. 재실험.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR027", "draw", 0, "따라 하지 마. 표절이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR028", "draw", 0, "이건 무효. 다시.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR029", "p_streak2", 0, "연속 결과는 우연일 수 없어.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR030", "p_streak2", 0, "{연승}연승…? 이건 검토 대상이야.", "N", 1, "승부욕", "areum-lab-01", "common"], ["AR031", "p_streak2", 0, "너 혹시 내 노트 봤어?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR032", "c_streak", 0, "이게 바로 학점 비결이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR033", "c_streak", 0, "재현성 확인 완료.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR034", "c_streak", 0, "계속 이러면 레포트 써 준다?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR035", "idle_wait", 0, "시간 제한 있는 거 알지?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR036", "idle_wait", 0, "고민하는 시간도 다 기록돼.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR037", "idle_wait", 0, "…왜 그렇게 빤히 봐.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR038", "ceiling", 0, "…이번만 가산점 준다. 딱 이번만.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR039", "ceiling", 0, "구제는 한 번뿐이야. 알지?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR040", "continue", 0, "재시험? 좋아, 받아 줄게.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR041", "continue", 0, "포기 안 하는 건 높게 평가해.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR042", "continue", 0, "다시 해. 이번엔 제대로.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR043", "stage_clear", 1, "과잠 정도는 뭐… 더웠어.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR044", "stage_clear", 1, "이건 실험 조건 변경일 뿐이야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR045", "stage_clear", 2, "잠깐, 이건 계획에 없었어…", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR046", "stage_clear", 2, "너 일부러 그러는 거지?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR047", "stage_clear", 3, "…알았어. 결과는 인정할게.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR048", "stage_clear", 3, "끝까지 왔네. 이건 기록 못 해.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR049", "final_before", 3, "이건 진짜 비밀이야. 내 학점 비결보다.", "Y", 2, "승부욕", "areum-lab-01", "common"], ["AR050", "final_before", 3, "…불 좀 끄면 안 돼? 부끄러워.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR051", "final_before", 3, "그렇게 보면… 집중이 안 되잖아.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR052", "end_win", 0, "다음 학기엔 내가 이긴다.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR053", "end_win", 0, "오늘 데이터는… 지워 줘.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR054", "end_lose", 0, "가설대로네. 내가 이겼어.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR055", "end_lose", 0, "다음엔 다른 실험으로 붙어 볼까?", "Y", 2, "승부욕", "areum-lab-01", "common"], ["AR056", "end_lose", 0, "…다음에도 실습실 비어 있을 거야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR057", "revisit_won", 0, "지난번 결과는 재현 안 될걸.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR058", "revisit_won", 0, "설마 또 올 줄은 계산 못 했네.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR059", "revisit_lost", 0, "재수강하러 왔구나?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["AR060", "revisit_lost", 0, "지난번 데이터 그대로 갈 거야.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["LZ001", "start", 0, "으음… 누워서 해도 되지?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ002", "start", 0, "귀찮은데… 너니까 해 준다.", "Y", 2, "나른", "lazy-home-01", "common"], ["LZ003", "start", 0, "{닉네임}… 빨리 끝내고 자자.", "N", 1, "나른", "lazy-home-01", "common"], ["LZ004", "rps_bluff", 0, "주먹… 손 펴기 귀찮아.", "Y", 1, "나른", "lazy-home-01", "rps"], ["LZ005", "rps_bluff", 0, "가위 낼 거야. 아마도…", "Y", 1, "나른", "lazy-home-01", "rps"], ["LZ006", "rps_bluff", 0, "보… 아니 몰라. 그냥 해.", "Y", 1, "나른", "lazy-home-01", "rps"], ["LZ007", "rps_bluff", 0, "생각하기 귀찮으니까 대충 낼래.", "Y", 1, "나른", "lazy-home-01", "rps"], ["LZ008", "p_win", 1, "…아. 졌네. 뭐 어때.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ009", "p_win", 1, "으음… 너 오늘 열심이다?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ010", "p_win", 1, "한 번쯤은 져 주는 거야…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ011", "p_win", 2, "잠깐… 이러다 진짜 다 벗겠다.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ012", "p_win", 2, "너무 빨라… 좀 천천히 하자.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ013", "p_win", 2, "…눈 좀 떠졌어. 너 때문에.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ014", "p_win", 3, "…이불 줘. 이불.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ015", "p_win", 3, "그렇게 보면… 잠이 깨잖아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ016", "p_win", 3, "오늘은… 귀찮은 게 하나도 없네.", "Y", 2, "나른", "lazy-home-01", "common"], ["LZ017", "p_lose", 1, "후후… 대충 내도 이기네.", "Y", 2, "나른", "lazy-home-01", "common"], ["LZ018", "p_lose", 1, "힘 빼, 어차피 내가 이겨.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ019", "p_lose", 1, "…자, 이제 쉬어도 되지?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ020", "p_lose", 2, "휴… 살았다. 계속 누워 있을래.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ021", "p_lose", 2, "봐, 서두르니까 지잖아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ022", "p_lose", 2, "천천히 해. 우린 시간 많아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ023", "p_lose", 3, "…아깝지? 조금만 더 기다려.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ024", "p_lose", 3, "쉽게는 안 줘. 귀찮게 해 줄 거야.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ025", "p_lose", 3, "…다행이다. 아직 이불 안이야.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ026", "draw", 0, "…똑같네. 다시 하기 귀찮은데.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ027", "draw", 0, "우리 손발이 너무 잘 맞아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ028", "draw", 0, "으음… 한 번 더.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ029", "p_streak2", 0, "…너 오늘 왜 이렇게 부지런해?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ030", "p_streak2", 0, "{연승}연승…? 나 진짜 깼어.", "N", 1, "나른", "lazy-home-01", "common"], ["LZ031", "p_streak2", 0, "잠깐… 반칙 아니지?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ032", "c_streak", 0, "가만히 있어도 이기네… 좋다.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ033", "c_streak", 0, "계속 져 주면 업어 줄게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ034", "c_streak", 0, "…너도 졸려?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ035", "idle_wait", 0, "…자? 나 먼저 잔다?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ036", "idle_wait", 0, "천천히 해도 돼… 기다릴게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ037", "idle_wait", 0, "…왜 그렇게 쳐다봐. 부끄럽게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ038", "ceiling", 0, "…됐어, 그냥 넘어가자. 귀찮아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ039", "ceiling", 0, "이번만 봐줄게. 대신 팔베개.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ040", "continue", 0, "또 해…? 좋아, 누워서.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ041", "continue", 0, "끈질기네… 그런 거 싫지 않아.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ042", "continue", 0, "그래… 한 번 더 해 줄게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ043", "stage_clear", 1, "가디건? …벗겨 주면 안 돼?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ044", "stage_clear", 1, "어차피 더웠어. 그냥 벗을게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ045", "stage_clear", 2, "…이건 좀 귀찮지 않은데.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ046", "stage_clear", 2, "너 오늘 진짜 끝까지 갈 거야?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ047", "stage_clear", 3, "…알았어. 천천히 볼 거지?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ048", "stage_clear", 3, "끝까지 왔네… 칭찬해 줄게.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ049", "final_before", 3, "…오늘은 여기까지. 나머진 다음에.", "Y", 2, "나른", "lazy-home-01", "common"], ["LZ050", "final_before", 3, "불 끌까… 아니, 그냥 둘래.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ051", "final_before", 3, "그렇게 빤히 보면… 졸음이 달아나.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ052", "end_win", 0, "다음엔 이불 속에서 해. 그럼 이겨.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ053", "end_win", 0, "…수고했어. 이제 진짜 자자.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ054", "end_lose", 0, "…졌으니까 오늘은 그냥 자.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ055", "end_lose", 0, "다음엔… 다른 놀이 생각해 둘게.", "Y", 2, "나른", "lazy-home-01", "common"], ["LZ056", "end_lose", 0, "내일 아침에… 또 하자, 응?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ057", "revisit_won", 0, "…또 왔어? 오늘은 안 져.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ058", "revisit_won", 0, "지난번엔 내가 졸렸던 거야.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ059", "revisit_lost", 0, "또 지러 왔구나… 누워.", "Y", 1, "나른", "lazy-home-01", "common"], ["LZ060", "revisit_lost", 0, "지난번처럼 대충 해도 이길걸.", "Y", 1, "나른", "lazy-home-01", "common"], ["BFX01", "p_win_ex", 1, "아 뭐야?!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX02", "p_win_ex", 1, "에이~!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX03", "p_win_ex", 2, "어, 어?!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX04", "p_win_ex", 2, "잠깐만!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX05", "p_win_ex", 3, "으아…!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX06", "p_win_ex", 3, "아, 안 돼!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX07", "p_lose_ex", 0, "앗싸!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX08", "p_lose_ex", 0, "예스!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX09", "p_lose_ex", 0, "봤냐?", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX10", "p_lose_ex", 0, "히히!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX11", "draw_ex", 0, "어?", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX12", "draw_ex", 0, "또?!", "Y", 1, "장난", "bff-motel-01", "common"], ["BFX13", "draw_ex", 0, "흐음?", "Y", 1, "장난", "bff-motel-01", "common"], ["ARX01", "p_win_ex", 1, "칫!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX02", "p_win_ex", 1, "뭐?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX03", "p_win_ex", 2, "말도 안 돼!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX04", "p_win_ex", 2, "오차야!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX05", "p_win_ex", 3, "으읏…!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX06", "p_win_ex", 3, "그만…!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX07", "p_lose_ex", 0, "예측대로!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX08", "p_lose_ex", 0, "후훗.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX09", "p_lose_ex", 0, "당연하지.", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX10", "p_lose_ex", 0, "됐다!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX11", "draw_ex", 0, "동점?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX12", "draw_ex", 0, "어라?", "Y", 1, "승부욕", "areum-lab-01", "common"], ["ARX13", "draw_ex", 0, "다시!", "Y", 1, "승부욕", "areum-lab-01", "common"], ["LZX01", "p_win_ex", 1, "아…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX02", "p_win_ex", 1, "으음?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX03", "p_win_ex", 2, "어머…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX04", "p_win_ex", 2, "잠깐…!", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX05", "p_win_ex", 3, "히익…!", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX06", "p_win_ex", 3, "으앙…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX07", "p_lose_ex", 0, "후후~", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX08", "p_lose_ex", 0, "이겼다~", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX09", "p_lose_ex", 0, "아싸…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX10", "p_lose_ex", 0, "헤헤…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX11", "draw_ex", 0, "응?", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX12", "draw_ex", 0, "어…", "Y", 1, "나른", "lazy-home-01", "common"], ["LZX13", "draw_ex", 0, "또?", "Y", 1, "나른", "lazy-home-01", "common"]].map(r=>({id:r[0],key:r[1],stage:r[2],text:r[3],voice:r[4],w:r[5],arch:r[6],ch:r[7],game:r[8]}));
+let TALKS={"bff-motel-01": {"1": {"q": "…진짜 집업 벗어야 돼?", "c": [["약속은 약속이지", "치사해… 알았어.", "proceed"], ["한 판만 더 하자", "좋아, 이번엔 내가 이겨!", "rematch_bonus"], ["한 판으로 끝내자", "흥, 후회하지 마.", "sudden_death"]]}, "2": {"q": "너 오늘 좀 이상하다? …나도.", "c": [["약속은 약속이지", "…너무해, 진짜.", "proceed"], ["보너스로 한 판 더", "이번엔 안 져!", "rematch_bonus"], ["한 판으로 끝내자", "좋아, 끝장 보자.", "sudden_death"]]}}, "areum-lab-01": {"1": {"q": "…진짜 과잠 벗으라고?", "c": [["약속은 약속이지", "…조건 변경, 인정.", "proceed"], ["한 판 더 검증하자", "좋아, 재현해 보자고!", "rematch_bonus"], ["한 판으로 끝내자", "흥, 후회하게 해 줄게.", "sudden_death"]]}, "2": {"q": "이건 실험 범위 밖인데…", "c": [["약속은 약속이지", "…너무해.", "proceed"], ["보너스로 한 판 더", "이번엔 안 진다!", "rematch_bonus"], ["한 판으로 끝내자", "좋아, 최종 검증.", "sudden_death"]]}}, "lazy-home-01": {"1": {"q": "…가디건 벗는 거, 귀찮은데.", "c": [["약속은 약속이지", "…으음, 알았어.", "proceed"], ["한 판만 더 하자", "좋아… 이번엔 이긴다.", "rematch_bonus"], ["한 판으로 끝내자", "흥… 후회하지 마.", "sudden_death"]]}, "2": {"q": "…이건 진짜 마지막이야.", "c": [["약속은 약속이지", "…너무해.", "proceed"], ["보너스로 한 판 더", "이번엔 안 져.", "rematch_bonus"], ["한 판으로 끝내자", "좋아, 끝내자.", "sudden_death"]]}}};
+let TALK=null;
 const FREQ={rps_bluff:.3,p_win:.6,p_lose:.6,draw:.5};
+const RECENT={p_win_ex:2,p_lose_ex:2,draw_ex:2};
 
-const PACK={id:'char001-office-01',name:'예시 캐릭터',age:25,archetype:'새침',cost:{game:20,continue:5,bonus:5,skip:30},hasBonus:true,files:{}};
-const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트'};
+const PACKS=[
+ {id:'bff-motel-01',work:'절친이 내남친',name:'절친',place:'비 오는 밤, 모텔 방',archetype:'장난',outfits:['후드 집업','티셔츠','3단계 의상(레이 화보 기준)'],colors:['#3f5a78','#e8e2da','#c98aa0'],room:['#2f3446','#0e1018']},
+ {id:'areum-lab-01',work:'공대 아름이의 학점 비결',name:'아름',place:'밤 11시, 빈 공대 실습실',archetype:'승부욕',outfits:['과잠','니트','3단계 의상(레이 화보 기준)'],colors:['#7a2f3a','#c9b48f','#c98aa0'],room:['#23323a','#0b1114']},
+ {id:'lazy-home-01',work:'귀차니즘 여자친구와 느릿느릿 슬로우 섹스',name:'여자친구',place:'그녀의 원룸, 침대 위',archetype:'나른',outfits:['수면 가디건','잠옷','3단계 의상(레이 화보 기준)'],colors:['#8c7fb0','#a9c4d6','#c98aa0'],room:['#3a2a3c','#120c14']}];
+const PACK={cost:{game:20,continue:5,bonus:5,skip:30},hasBonus:true,files:{}};
+function setPack(i){const p=PACKS[i];Object.assign(PACK,{idx:i,id:p.id,work:p.work,name:p.name,place:p.place,archetype:p.archetype,outfits:p.outfits});OUTFIT=['',...p.colors];TALK=TALKS[p.id];document.documentElement.style.setProperty('--room1',p.room[0]);document.documentElement.style.setProperty('--room2',p.room[1]);S.recent={};}
+
+const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{}};
 let T=0;
 
 // ---------- 소리 (임시 효과음) ----------
 let AC=null;
-function sfx(k){if(S.muted)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;const m={tick:[660,.07],input:[880,.05],reveal:[520,.12],win:[990,.25],lose:[180,.3],clear:[1320,.35],coin:[1500,.08]}[k]||[440,.1];o.type=k==='lose'?'sawtooth':'triangle';o.frequency.setValueAtTime(m[0],t);if(k==='win'||k==='clear')o.frequency.exponentialRampToValueAtTime(m[0]*1.5,t+m[1]);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+m[1]);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+m[1]+.02)}catch(e){}}
+function sfx(k){if(S.muted)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;const m={tick:[660,.07],input:[880,.05],reveal:[520,.12],win:[990,.25],lose:[180,.3],clear:[1320,.35],coin:[1500,.08],exl:[300,.18],exw:[1100,.16],exd:[700,.1]}[k]||[440,.1];o.type=k==='lose'?'sawtooth':'triangle';o.frequency.setValueAtTime(m[0],t);if(k==='win'||k==='clear')o.frequency.exponentialRampToValueAtTime(m[0]*1.5,t+m[1]);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+m[1]);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+m[1]+.02)}catch(e){}}
 
 // ---------- 화면 갱신 ----------
 function hud(){
@@ -227,10 +231,10 @@ function hud(){
  $('coinN').textContent=S.coins;$('rCoins').textContent=S.coins;
  $('mode').style.display=S.mode==='sudden'?'block':'none';
  document.documentElement.style.setProperty('--outfit',OUTFIT[S.stage]||OUTFIT[1]);
- $('phTag').textContent='임시 실루엣 · 의상 '+S.stage+'단계';
+ $('phTag').textContent=(PACK.place?PACK.place+' · ':'')+'임시 실루엣 · '+S.stage+'단계 '+(PACK.outfits?PACK.outfits[S.stage-1]:'');
  $('lSteps').innerHTML=[1,2,3].map(n=>`<div class="step ${n<S.stage?'done':n===S.stage&&S.phase!=='TITLE'?'now':''}"><span>${n}단계</span><span>${n<S.stage?'클리어':n===S.stage?(S.phase==='TITLE'?'대기':'진행 중 · 실패 '+S.fails[n]+'회'):'—'}</span></div>`).join('');
  $('lWon').textContent=S.record.won+'회';$('lLost').textContent=S.record.lost+'회';$('lSpent').textContent=S.spent;
- $('lName').textContent=PACK.name;$('lAge').textContent=PACK.age+'세';$('lArch').textContent=PACK.archetype;$('lPack').textContent=PACK.id;
+ $('lName').textContent=PACK.name;$('lWork').textContent=PACK.work;$('lPlace').textContent=PACK.place;$('lArch').textContent=PACK.archetype;$('lPack').textContent=PACK.id;
 }
 function logEv(name,data){console.log('[log]',name,data||{})}
 
@@ -240,6 +244,7 @@ function pickLine(key,stage){
  const base=LINES.filter(l=>l.key===key&&(l.game==='common'||l.game==='rps'));
  let own=base.filter(l=>l.ch===PACK.id),com=base.filter(l=>!l.ch&&l.arch===PACK.archetype);
  let pool=(own.length&&(Math.random()<.5||!com.length))?own:com;
+ if(own.length&&!LINES.some(x=>!x.ch&&x.arch===PACK.archetype))pool=own;
  if(!pool.length)return null;
  const ex=pool.filter(l=>l.stage===stage);pool=ex.length?ex:pool.filter(l=>l.stage===0);
  if(!pool.length)return null;
@@ -249,18 +254,20 @@ function pickLine(key,stage){
 function say(key,stage=S.stage,force=false){
  if(!force&&FREQ[key]!==undefined&&Math.random()>FREQ[key])return;
  const l=pickLine(key,stage);if(!l)return;
- const rec=S.recent[key]=(S.recent[key]||[]);rec.push(l.id);if(rec.length>3)rec.shift();
+ const rec=S.recent[key]=(S.recent[key]||[]);rec.push(l.id);if(rec.length>(RECENT[key]||3))rec.shift();
  const txt=l.text.replace('{닉네임}',S.nick).replace('{연승}',S.sp);
  const b=$('bubble');b.textContent=txt;b.classList.add('on');
  const my=++bubT;setTimeout(()=>{if(my===bubT)b.classList.remove('on')},l.voice==='Y'?1900:1500);
  const d=document.createElement('div');d.innerHTML=`${esc(txt)}<small>${esc(l.key)} · ${esc(l.id)}${l.voice==='Y'?' · 음성':''}</small>`;$('log').prepend(d);
 }
+function exclaim(key){const l=pickLine(key,S.stage);if(!l)return;const rec=S.recent[key]=(S.recent[key]||[]);rec.push(l.id);if(rec.length>2)rec.shift();const e=$('exc');e.textContent=l.text;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');sfx(key==='p_lose_ex'?'exw':key==='draw_ex'?'exd':'exl');const dv=document.createElement('div');dv.innerHTML=`<b>${esc(l.text)}</b><small>감탄사 · ${esc(l.key)} · ${esc(l.id)} · 음성</small>`;$('log').prepend(dv)}
 function sayText(t){const b=$('bubble');b.textContent=t;b.classList.add('on');const my=++bubT;setTimeout(()=>{if(my===bubT)b.classList.remove('on')},1800);const d=document.createElement('div');d.innerHTML=`${esc(t)}<small>단계 대화</small>`;$('log').prepend(d)}
 
 // ---------- 클립 (영상 또는 임시 연출) ----------
 let cur='va',skipFn=null;
-function clipUrl(name){const f=PACK.files,pc=matchMedia('(min-width:1024px) and (orientation:landscape)').matches;return f[name+(pc?'_1080':'_720')]||f[name+(pc?'_720':'_1080')]||f[name]||null}
-const CLIPDUR={idle:0,char_win:2400,char_lose:2400,to:3800,final:6000};
+function clipUrl(name){const f=PACK.files,pc=matchMedia('(min-width:1024px) and (orientation:landscape)').matches;return f[name+(pc?'_pc':'_m')]||f[name+(pc?'_m':'_pc')]||f[name]||f[name+(pc?'_1080':'_720')]||f[name+(pc?'_720':'_1080')]||null}
+let lastVar={};function variant(base){const opts=[base,base+'2'].filter((n,i)=>i===0||clipUrl(n)||!Object.keys(PACK.files).length);const pick=opts.length>1?opts.filter(n=>n!==lastVar[base]):opts;const n=pick[rnd(pick.length)];lastVar[base]=n;return n}
+const CLIPDUR={idle:0,char_win:2000,char_lose:2000,draw:1500,to:4200,final:5000,lose_end:5000};
 async function play(name,{loop=false,skip=false,dur=2400,cls=''}={}){
  const url=clipUrl(name);logEv('clip_switch',{clip:name,t0:performance.now()});
  const tag=$('clipTag');
@@ -295,10 +302,13 @@ function short(n){overlay(`<h1 class="disp">코인 부족</h1><p>${n}코인이 �
 function overlay(html,btns=[]){$('ovCard').innerHTML=html+`<div class="row" style="--n:${Math.min(btns.length||1,2)}">${btns.map((b,i)=>`<button class="bt ${b.c||''}" data-i="${i}" ${b.off?'disabled':''}>${esc(b.t)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('')}</div>`;[...$('ovCard').querySelectorAll('.row:last-child .bt')].forEach((el,i)=>el.onclick=()=>btns[i].f&&btns[i].f());$('ov').classList.add('on')}
 function closeOv(){$('ov').classList.remove('on')}
 function title(){S.phase='TITLE';hud();clearBand();idle();
- overlay(`<h1 class="disp">스피드 가위바위보</h1><p>${esc(PACK.name)} · ${esc(PACK.age)}세 · ${esc(PACK.archetype)}</p>
+ const rec=S.records[PACK.id]||{won:0,lost:0};
+ overlay(`<h1 class="disp">스피드 가위바위보</h1><p>캐릭터를 바꾸면 다른 게임이 됩니다</p>
+ <div class="packs">${PACKS.map((p,i)=>`<button data-p="${i}" class="${i===PACK.idx?'on':''}">${esc(p.work)}<small>${esc(p.place)} · ${esc(p.archetype)}</small></button>`).join('')}</div>
  <ul class="rules"><li>한 단계는 3판 2선승, 모두 3단계입니다.</li><li>판마다 이길 확률은 1/2이고, 비기면 다시 합니다.</li><li>같은 단계에서 세 번째로 실패하면 무료로 클리어됩니다.</li><li>게임 보상으로 코인은 지급되지 않습니다.</li></ul>
- <p class="sm">프로토타입 · 회색 실루엣과 효과음은 임시입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
- [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}])}
+ <p class="sm">프로토타입 · 실루엣·효과음은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
+ [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}]);
+ $('ovCard').querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{setPack(Number(b.dataset.p));PACK.files={};title()});}
 
 // ---------- 게임 흐름 ----------
 function startGame(){
@@ -306,6 +316,7 @@ function startGame(){
  if(!spend(PACK.cost.game,'game'))return;
  closeOv();Object.assign(S,{stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:PACK.cost.game});
  logEv('game_start',{pack:PACK.id});hud();idle();
+ S.record=S.records[PACK.id]=S.records[PACK.id]||{won:0,lost:0,last:null};hud();
  if(S.record.last==='won')say('revisit_won',0,true);else if(S.record.last==='lost')say('revisit_lost',0,true);else say('start',0,true);
  setTimeout(round,1400);
 }
@@ -331,18 +342,19 @@ async function round(bonus=false){
  logEv('round_result',{stage:S.stage,me:p,cpu:c,res,auto});
  S.phase='REVEAL';$('rHand').textContent=HANDS[c];$('rRes').textContent=res===0?'비김!':res===1?(auto?'자동 선택 · 승리!':'승리!'):(auto?'자동 선택 · 패배':'패배');
  const rv=$('reveal');rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');sfx('reveal');
+ exclaim(res===0?'draw_ex':res===1?'p_win_ex':'p_lose_ex');
  const v=$(cur);if(!v.paused){v.pause();setTimeout(()=>v.play().catch(()=>{}),80)}
  await sleep(650);if(t!==T)return;
  rv.classList.remove('pop');S.phase='RESULT';
- if(res===0){say('draw',0);await sleep(900);if(t!==T)return;return round(bonus)}
+ if(res===0){say('draw',0);clearBand();await play('s'+S.stage+'_draw',{skip:true,dur:CLIPDUR.draw,cls:'react-draw'});idle();if(t!==T)return;return round(bonus)}
  if(res===1){S.sp++;S.sc=0;if(!bonus)S.me++;$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');$('char').classList.remove('punch');void $('char').offsetWidth;$('char').classList.add('punch');sfx('win')}
  else{S.sc++;S.sp=0;if(!bonus)S.cpu++;$('char').classList.add('shake');setTimeout(()=>$('char').classList.remove('shake'),450);sfx('lose')}
- hud();
+ hud();await sleep(450);if(t!==T)return;
  const need=S.mode==='sudden'?1:2;
  const willClear=!bonus&&S.me>=need,willFail=!bonus&&S.cpu>=need;
  if(bonus){
-  if(res===1){S.gallery.push({id:'s'+S.stage+'_bonus',name:S.stage+'단계 보너스 스틸'});say('p_win')}else say('p_lose');
-  clearBand();await play('s'+S.stage+(res===1?'_char_lose':'_char_win'),{skip:true,cls:res===1?'react-lose':'react-win'});idle();
+  if(res===1){S.gallery.push({id:'bonus_s'+S.stage,name:S.stage+'단계 보너스 스틸'});say('p_win')}else say('p_lose');
+  clearBand();await react(res);idle();
   if(res===1)await flashNote('보너스 컷 해금 · 갤러리에 저장');
   return transition('normal');
  }
@@ -350,12 +362,13 @@ async function round(bonus=false){
   if(res===1){S.sp>=2?say('p_streak2',0,true):say('p_win')}else{S.sc>=2?say('c_streak',0,true):say('p_lose')}
  }
  clearBand();
- await play('s'+S.stage+(res===1?'_char_lose':'_char_win'),{skip:true,cls:res===1?'react-lose':'react-win'});idle();
+ await react(res);idle();
  if(t!==T)return;
  if(willClear)return stageClear();
  if(willFail)return stageFail();
  round();
 }
+async function react(res){const base='s'+S.stage+(res===1?'_char_lose':'_char_win');const n=variant(base);const two=n.endsWith('2');await play(n,{skip:true,dur:CLIPDUR.char_win,cls:(res===1?'react-lose':'react-win')+(two?'2':'')})}
 function choose(i,el){if(S.phase!=='INPUT'||!resolvePick)return;sfx('input');el&&el.classList.add('pressed');resolvePick(i)}
 async function flashNote(t){sayText(t);await psleep(1300)}
 
@@ -398,15 +411,25 @@ async function cont(){
 async function skipStage(){if(!spend(PACK.cost.skip,'skip'))return;clearBand();if(S.stage<3)transition('normal');else final()}
 async function final(){
  S.phase='FINAL';clearBand();say('final_before',3,true);await psleep(1800);
- S.gallery.push({id:'final',name:'최종 보상 영상'});
- await play('final',{dur:CLIPDUR.final});endGame(true);
+ S.gallery.push({id:'final',name:'최종 보상 영상'},{id:'bonus_s3',name:'3단계 보너스 스틸 (클리어 보상)'},{id:'final_still',name:'최종 스틸'});
+ $('clipName').textContent='';await play('final',{dur:CLIPDUR.final});endGame(true);
 }
 function endGame(won){
  T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';
- logEv('game_end',{won,stage:S.stage,spent:S.spent});say(won?'end_win':'end_lose',0,true);hud();
- S.lastWon=won;setTimeout(()=>endOverlay(won),900);
+ logEv('game_end',{won,stage:S.stage,spent:S.spent});hud();S.lastWon=won;
+ if(won){say('end_win',0,true);setTimeout(()=>endOverlay(true),900);return}
+ loseEnding();
 }
-function endOverlay(won){overlay(`<h1 class="disp">${won?'완주!':'게임 종료'}</h1><p>${won?'세 단계를 모두 깼습니다.':S.stage+'단계에서 나갔습니다.'}</p><div class="kv" style="text-align:left;margin:0 auto"><b>쓴 코인</b><span>${S.spent}</span><b>이어하기</b><span>${S.conts.reduce((a,b)=>a+b,0)}번</span><b>갤러리</b><span>${S.gallery.length}개</span></div><p class="sm">채팅 이어가기는 게임↔채팅 연동(5월) 이후 동작합니다.</p>`,
+async function loseEnding(){
+ S.phase='LOSE_END';S.gallery.push({id:'lose_still',name:'완패 엔딩 스틸'});
+ $('dark').style.opacity=.35;document.documentElement.style.setProperty('--outfit',OUTFIT[1]);
+ const p=play('lose_end',{skip:true,dur:CLIPDUR.lose_end,cls:'react-end'});
+ await sleep(500);const pool=LINES.filter(l=>l.key==='end_lose'&&l.ch===PACK.id);const tease=pool.find(l=>l.w>1)||pool[0];
+ const first=pool.filter(l=>l!==tease);if(first.length){sayText(first[rnd(first.length)].text);await sleep(2000)}
+ if(tease)sayText(tease.text);await p;$('dark').style.opacity=0;S.phase='END';endOverlay(false);
+}
+function josa(w,a,b){const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?b:a)}
+function endOverlay(won){$('bubble').classList.remove('on');bubT++;overlay(`<h1 class="disp">${won?'완주!':'다음에 또'}</h1><p>${won?'세 단계를 모두 깼습니다.':S.stage+'단계에서 나갔습니다.'}</p>${won?'':`<div class="teaser"><b>다음 만남 · 곧 공개</b><br>${esc(josa(PACK.name,'와','과'))}의 승부는 다른 게임에서 이어집니다.</div>`}<div class="kv" style="text-align:left;margin:0 auto"><b>쓴 코인</b><span>${S.spent}</span><b>이어하기</b><span>${S.conts.reduce((a,b)=>a+b,0)}번</span><b>갤러리</b><span>${S.gallery.length}개</span></div><p class="sm">채팅 이어가기는 게임↔채팅 연동(5월) 이후 동작합니다.</p>`,
  [{t:'다시 하기',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'갤러리',c:'alt',f:gallery},{t:'채팅 이어가기',c:'alt',off:true},{t:'처음 화면',c:'alt',f:title}]);
 }
 function gallery(){overlay(`<h1 class="disp">갤러리</h1><div class="gal">${S.gallery.length?S.gallery.map(g=>`<div><span>${esc(g.name)}</span><small class="sm">${esc(g.id)}</small></div>`).join(''):'<p>아직 해금한 영상이 없습니다.</p>'}</div><p class="sm">해금한 영상과 스틸은 무료로 다시 볼 수 있습니다.</p>`,[{t:'돌아가기',c:'alt',f:()=>S.phase==='END'?endOverlay(S.lastWon):title()}])}
@@ -432,11 +455,11 @@ $('pick').onchange=async e=>{
  const map={};let pj=null,lj=null;
  for(const f of files){const n=f.name.toLowerCase(),base=n.replace(/\.(mp4|webm|webp|png|jpg)$/,'');
   if(n==='pack.json')pj=f;else if(n==='lines.json')lj=f;else if(/\.(mp4|webm)$/.test(n))map[base]=URL.createObjectURL(f)}
- if(pj){try{const j=JSON.parse(await pj.text());Object.assign(PACK,{id:j.id||PACK.id,name:j.name||PACK.name,age:j.age||PACK.age,archetype:j.archetype||PACK.archetype,cost:Object.assign({},PACK.cost,j.cost||{}),hasBonus:!!(j.stages&&j.stages[0]&&j.stages[0].bonus)})}catch(err){console.warn('pack.json',err)}}
+ if(pj){try{const j=JSON.parse(await pj.text());const k=PACKS.findIndex(x=>x.id===j.id);if(k>=0)setPack(k);Object.assign(PACK,{id:j.id||PACK.id,name:j.name||PACK.name,work:j.work||PACK.work,place:j.place||PACK.place,archetype:j.archetype||PACK.archetype,cost:Object.assign({},PACK.cost,j.cost||{}),hasBonus:!!(j.stages&&j.stages[0]&&j.stages[0].bonus)})}catch(err){console.warn('pack.json',err)}}
  if(lj){try{const a=JSON.parse(await lj.text());if(Array.isArray(a)&&a.length)LINES=a.map(l=>({id:String(l.id),key:String(l.key),stage:Number(l.stage)||0,text:String(l.text),voice:l.voice==='N'?'N':'Y',w:Number(l.w||l.weight)||1,arch:String(l.arch||l.archetype||''),ch:String(l.ch||l.character_id||''),game:String(l.game||'common')}))}catch(err){console.warn('lines.json',err)}}
  PACK.files=map;const n=Object.keys(map).length;
- title();
- sayText(n?`영상 ${n}개를 불러왔습니다`:'영상 파일을 찾지 못했습니다. 이름이 s1_idle_720.mp4처럼 되어 있는지 확인하세요');
+ title();PACK.files=map;
+ sayText(n?`영상 ${n}개를 불러왔습니다`:'영상 파일을 찾지 못했습니다. 이름이 s1_idle.mp4처럼 되어 있는지 확인하세요');
  e.target.value='';
 };
 
@@ -453,8 +476,8 @@ addEventListener('keydown',e=>{
 });
 
 // ---------- 시작 ----------
-const boot=d=>{if(d&&typeof d.coins==='number'){S.coins=d.coins;S.record=d.record||S.record;S.gallery=d.gallery||[]}title()};
-window.claude?.hot?.snapshot?.(()=>({coins:S.coins,record:S.record,gallery:S.gallery}));
+const boot=d=>{setPack(0);if(d&&typeof d.coins==='number'){S.coins=d.coins;S.records=d.records||{};S.gallery=d.gallery||[]}S.record=S.records[PACK.id]||S.record;title()};
+window.claude?.hot?.snapshot?.(()=>({coins:S.coins,records:S.records,gallery:S.gallery}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
