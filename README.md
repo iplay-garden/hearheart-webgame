@@ -34,18 +34,28 @@
 3. '테스트 도구'로 다음 판 결과(승·패·비김)와 임시 클립 길이를 바꿀 수 있습니다.
 4. 실제 영상 확인: PC 크롬·엣지에서 '팩 폴더 불러오기'로 팩 폴더를 고르면 `s1_idle.mp4`처럼 이름이 맞는 영상이 실루엣 대신 재생됩니다.
 
-## 원본 위치
+## 바로 보기
 
-PDF·CSV는 공유용 사본입니다. 수정은 아래 원본에서 하고, 확정되면 이 저장소의 사본을 갱신합니다.
+팀원은 아래 링크로 보면 됩니다. 로그인 없이 열리고 내려받을 수 있습니다.
+
+| 자료 | 보기 |
+| --- | --- |
+| 게임 기획서 (PDF) | [docs/01_스피드가위바위보_게임기획서_v1.1.pdf](docs/01_%EC%8A%A4%ED%94%BC%EB%93%9C%EA%B0%80%EC%9C%84%EB%B0%94%EC%9C%84%EB%B3%B4_%EA%B2%8C%EC%9E%84%EA%B8%B0%ED%9A%8D%EC%84%9C_v1.1.pdf) |
+| 캐릭터 팩 제작 가이드 (PDF) | [docs/02_캐릭터팩_제작가이드_v1.1.pdf](docs/02_%EC%BA%90%EB%A6%AD%ED%84%B0%ED%8C%A9_%EC%A0%9C%EC%9E%91%EA%B0%80%EC%9D%B4%EB%93%9C_v1.1.pdf) |
+| 대사 DB (엑셀) | [dialogue-db/히어하트_웹게임_대사DB.xlsx](dialogue-db/%ED%9E%88%EC%96%B4%ED%95%98%ED%8A%B8_%EC%9B%B9%EA%B2%8C%EC%9E%84_%EB%8C%80%EC%82%ACDB.xlsx) |
+| 프로토타입 (바로 실행) | https://claude.ai/artifact/UC1qHYJEoeJSmoLK3e3ECd |
+
+전체를 한 번에 받으려면 저장소 첫 화면의 초록색 **Code** 버튼 → **Download ZIP**을 누르세요.
+
+## 편집 원본 (PD 전용)
+
+수정은 아래 Claude 원본에서 하고, 확정되면 이 저장소의 사본을 갱신합니다. 이 링크는 소유자만 열 수 있으니 팀원은 위 '바로 보기'를 쓰세요.
 
 | 자료 | 원본 (Claude) |
 | --- | --- |
 | 게임 기획서 | https://claude.ai/artifact/MrPAn13rUjfmDeXg6XYCt7 |
 | 캐릭터 팩 제작 가이드 | https://claude.ai/artifact/Gi9H45WzPK5pSyRQBdrUiy |
 | 대사 DB | https://claude.ai/artifact/Q6MnPDSmwgkA6FRYYuuAJL |
-| 프로토타입 | https://claude.ai/artifact/UC1qHYJEoeJSmoLK3e3ECd |
-
-원본 링크는 소유자가 공유해야 열립니다. 열리지 않으면 PD에게 요청하세요.
 
 ## 커밋 규칙
 
