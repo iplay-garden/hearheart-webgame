@@ -119,8 +119,10 @@ def parse_data(path):
     return rows
 
 SPICY=["벗","브라","가슴","몸","속옷","알몸","흥분","침대","뜨거","달아올","다 봤","다 보여","보여 주","가릴","숨길","끈","포즈","여자로","변태","대담","짐승","한 겹","책임"]
+SPICY3=["몸이","몸도","몸을","내 몸","이 몸","벗기고","침 삼","변태","달아올","만져","알몸","다 벗","대담","흥분","여자로","너 보라고","유출 금지","가릴 게","가슴","브라","속옷","반응해","반응하잖아"]
 def spice(r):
     if r["spice_hint"]==3: return 3
+    if any(s in r["text"] for s in SPICY3): return 3
     t=r["text"]; base=1
     if any(s in t for s in SPICY): base=2
     if r["stage"]==3 and r["key"].split(".")[0] in ("w","l","f","g","d"): base=max(base,2)
@@ -433,7 +435,7 @@ def write_all(lines_all, by_pack, talks):
           "리액션 영상(필수/전체)":f"{sum(1 for c in clips if c['팩ID']==pack and c['필수/권장']=='필수')}/{sum(1 for c in clips if c['팩ID']==pack)}",
           "표정 컷인":sum(1 for f in faces if f["팩ID"]==pack),
           "녹음 컷":sum(1 for s in script if s["팩ID"]==pack),
-          "상태":"v1.2 목표 규모" if len(L)>400 else "v1.1 대사를 새 키로 옮김. 확장 예정"})
+          "상태":"v1.2 목표 규모" if sum(1 for r in L if r["종류"] in ("대사","기억 대사"))>=400 else "확장 중"})
     wcsv("pack_status.csv",status)
     # xlsx
     from openpyxl import Workbook
