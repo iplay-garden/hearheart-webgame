@@ -1,279 +1,778 @@
-﻿대사ID,상황 키,단계,대사,음성,가중치,성격 유형,캐릭터ID,게임
-L001,start,0,오늘은 안 봐줄 거야.,Y,1,새침,,common
-L002,start,0,"흥, 또 왔어? 각오는 됐지?",Y,1,새침,,common
-L003,start,0,"{닉네임}, 이번엔 내가 이길 거야.",N,1,새침,,common
-L004,rps_bluff,0,난 바위 낼 거야~ 진짜로.,Y,1,새침,,rps
-L005,rps_bluff,0,가위 낼 거니까 알아서 해.,Y,1,새침,,rps
-L006,rps_bluff,0,이번엔 보. 믿든지 말든지.,Y,1,새침,,rps
-L007,rps_bluff,0,"뭐 낼지 다 보여, 너.",Y,1,새침,,rps
-L008,p_win,1,칫…! 운이 좋았을 뿐이야.,Y,1,새침,,common
-L009,p_win,1,방금 건 봐준 거거든?,Y,1,새침,,common
-L010,p_win,1,한 번 이긴 걸로 우쭐하지 마.,Y,1,새침,,common
-L011,p_win,2,"잠, 잠깐…! 왜 또 이겨?",Y,1,새침,,common
-L012,p_win,2,이상하네… 이럴 리가 없는데.,Y,1,새침,,common
-L013,p_win,2,"그, 그만 좀 이겨!",Y,1,새침,,common
-L014,p_win,3,…진짜 너무하는 거 아냐?,Y,1,새침,,common
-L015,p_win,3,"이, 이제 그만 봐…!",Y,1,새침,,common
-L016,p_win,3,얼굴 보지 마. 부끄럽단 말이야.,Y,1,새침,,common
-L017,p_lose,1,또 졌어? 귀엽네.,Y,2,새침,,common
-L018,p_lose,1,역시 내가 한 수 위지.,Y,1,새침,,common
-L019,p_lose,1,그 정도로 날 이기려고?,Y,1,새침,,common
-L020,p_lose,2,"휴, 이제야 좀 살겠네.",Y,1,새침,,common
-L021,p_lose,2,방심했지? 이번엔 내 차례야.,Y,1,새침,,common
-L022,p_lose,2,"흥, 이 정도는 돼야지.",Y,1,새침,,common
-L023,p_lose,3,후후… 아직 끝난 거 아니거든?,Y,1,새침,,common
-L024,p_lose,3,마지막까지 쉽게는 안 줘.,Y,1,새침,,common
-L025,p_lose,3,그렇게 보고 싶었어? 아깝네.,Y,1,새침,,common
-L026,draw,0,따라 하지 마!,Y,1,새침,,common
-L027,draw,0,"뭐야, 똑같잖아.",Y,1,새침,,common
-L028,draw,0,다시! 이번엔 진짜야.,Y,1,새침,,common
-L029,p_streak2,0,"잠깐, 너 좀 하는데…?",Y,1,새침,,common
-L030,p_streak2,0,{연승}연승이라고? 말도 안 돼.,N,1,새침,,common
-L031,p_streak2,0,혹시… 내 손 보고 있어?,Y,1,새침,,common
-L032,c_streak,0,오늘은 내 날인가 봐.,Y,1,새침,,common
-L033,c_streak,0,계속 져 줘도 돼. 난 좋거든.,Y,1,새침,,common
-L034,c_streak,0,포기하는 게 어때?,Y,1,새침,,common
-L035,idle_wait,0,뭐 해? 빨리 골라.,Y,1,새침,,common
-L036,idle_wait,0,고민해도 소용없어.,Y,1,새침,,common
-L037,idle_wait,0,…혹시 나 보고 있었어?,Y,1,새침,,common
-L038,ceiling,0,…이번만 봐준다? 딱 이번만.,Y,1,새침,,common
-L039,ceiling,0,"흥, 불쌍해서 넘어가 주는 거야.",Y,1,새침,,common
-L040,continue,0,또 하겠다고? 끈질기네.,Y,1,새침,,common
-L041,continue,0,"좋아, 한 번 더 상대해 줄게.",Y,1,새침,,common
-L042,continue,0,포기 안 하는 건 인정.,Y,1,새침,,common
-L043,stage_clear,1,…설마 진짜 벗으라는 건 아니지?,Y,1,새침,,common
-L044,stage_clear,1,약속은… 했지만.,Y,1,새침,,common
-L045,stage_clear,2,또? 이번엔 진짜 안 돼…,Y,1,새침,,common
-L046,stage_clear,2,너 일부러 그러는 거지?,Y,1,새침,,common
-L047,stage_clear,3,…알았어. 약속은 지킬게.,Y,1,새침,,common
-L048,stage_clear,3,"끝까지 왔네… 대단하다, 너.",Y,1,새침,,common
-L049,final_before,3,…눈 감으라고 해도 안 감을 거지?,Y,1,새침,,common
-L050,final_before,3,이번만이야. 진짜로.,Y,1,새침,,common
-L051,final_before,3,그렇게 빤히 보면… 곤란하다고.,Y,1,새침,,common
-L052,end_win,0,다음엔 절대 안 져.,Y,1,새침,,common
-L053,end_win,0,기억해 둬. 복수할 거니까.,Y,1,새침,,common
-L054,end_lose,0,오늘은 여기까지. …다음엔 다른 걸로 해 볼래?,Y,1,새침,,common
-L055,end_lose,0,"흥, 다음엔 다른 데서 붙어 보자.",Y,1,새침,,common
-L056,revisit_won,0,지난번엔 운이 좋았던 거야.,Y,1,새침,,common
-L057,revisit_won,0,또 왔네. 이번엔 안 봐줘.,Y,1,새침,,common
-L058,revisit_lost,0,또 지러 왔어?,Y,1,새침,,common
-L059,revisit_lost,0,지난번 기억나? 이번에도 똑같을걸.,Y,1,새침,,common
-BF001,start,0,"야, 비 그칠 때까지 이거나 하자.",Y,1,장난,bff-motel-01,common
-BF002,start,0,우리 이런 거 하는 거 처음이지?,Y,1,장난,bff-motel-01,common
-BF003,start,0,"{닉네임}, 봐주는 거 없다?",N,1,장난,bff-motel-01,common
-BF004,rps_bluff,0,나 주먹 낸다. 진짜야.,Y,1,장난,bff-motel-01,rps
-BF005,rps_bluff,0,너 맨날 가위 내잖아. 알아.,Y,1,장난,bff-motel-01,rps
-BF006,rps_bluff,0,이번엔 보. 친구끼리 거짓말 안 해.,Y,1,장난,bff-motel-01,rps
-BF007,rps_bluff,0,표정 다 보여. 뭐 낼지.,Y,1,장난,bff-motel-01,rps
-BF008,p_win,1,"아 뭐야, 언제 늘었어?",Y,1,장난,bff-motel-01,common
-BF009,p_win,1,방금 거 연습했지? 솔직히 말해.,Y,1,장난,bff-motel-01,common
-BF010,p_win,1,한 번은 봐준 거다.,Y,1,장난,bff-motel-01,common
-BF011,p_win,2,"잠깐, 이러다 진짜 큰일 나는데?",Y,1,장난,bff-motel-01,common
-BF012,p_win,2,야… 친구한테 너무한 거 아냐?,Y,1,장난,bff-motel-01,common
-BF013,p_win,2,너 오늘 왜 이렇게 잘해?,Y,1,장난,bff-motel-01,common
-BF014,p_win,3,…진짜 그만 이겨. 이상해진단 말이야.,Y,1,장난,bff-motel-01,common
-BF015,p_win,3,"이런 얼굴, 너한테만 보여 주는 거야.",Y,1,장난,bff-motel-01,common
-BF016,p_win,3,"보지 마. 아니, 그냥… 봐도 돼.",Y,2,장난,bff-motel-01,common
-BF017,p_lose,1,그렇지! 역시 너는 너야.,Y,1,장난,bff-motel-01,common
-BF018,p_lose,1,십 년 봤는데 그걸 모를까 봐?,Y,2,장난,bff-motel-01,common
-BF019,p_lose,1,약 오르지? 표정 웃기다.,Y,1,장난,bff-motel-01,common
-BF020,p_lose,2,"휴, 살았다. 이제 내 차례야.",Y,1,장난,bff-motel-01,common
-BF021,p_lose,2,"봐, 결국 내가 이긴다니까.",Y,1,장난,bff-motel-01,common
-BF022,p_lose,2,아까 그 기세 어디 갔어?,Y,1,장난,bff-motel-01,common
-BF023,p_lose,3,아직 안 끝났어. 쉽게는 안 줘.,Y,1,장난,bff-motel-01,common
-BF024,p_lose,3,그렇게 보고 싶었어? 아깝네~,Y,1,장난,bff-motel-01,common
-BF025,p_lose,3,…이번 건 진짜 다행이다.,Y,1,장난,bff-motel-01,common
-BF026,draw,0,"따라 하지 마, 너 진짜.",Y,1,장난,bff-motel-01,common
-BF027,draw,0,"이것도 통하네, 우리.",Y,1,장난,bff-motel-01,common
-BF028,draw,0,다시. 이번엔 다르게 내.,Y,1,장난,bff-motel-01,common
-BF029,p_streak2,0,"잠깐, 너 몰래 연습했지?",Y,1,장난,bff-motel-01,common
-BF030,p_streak2,0,{연승}연승? 나 지금 좀 무서운데.,N,1,장난,bff-motel-01,common
-BF031,p_streak2,0,너 내 손 보고 있지? 다 알아.,Y,1,장난,bff-motel-01,common
-BF032,c_streak,0,오늘 운은 내가 다 가져왔나 봐.,Y,1,장난,bff-motel-01,common
-BF033,c_streak,0,계속 져 줄 거면 고맙고.,Y,1,장난,bff-motel-01,common
-BF034,c_streak,0,"야, 정신 차려. 재미없잖아.",Y,1,장난,bff-motel-01,common
-BF035,idle_wait,0,뭐 해? 졸려?,Y,1,장난,bff-motel-01,common
-BF036,idle_wait,0,고민해 봤자 내가 이겨.,Y,1,장난,bff-motel-01,common
-BF037,idle_wait,0,…왜 그렇게 쳐다봐.,Y,1,장난,bff-motel-01,common
-BF038,ceiling,0,"됐어, 이번만 넘어가 줄게. 친구니까.",Y,1,장난,bff-motel-01,common
-BF039,ceiling,0,불쌍해서 봐준다. 갚아라?,Y,1,장난,bff-motel-01,common
-BF040,continue,0,또 해? 끈질긴 건 여전하네.,Y,1,장난,bff-motel-01,common
-BF041,continue,0,좋아. 끝까지 상대해 준다.,Y,1,장난,bff-motel-01,common
-BF042,continue,0,"그래, 이래야 너답지.",Y,1,장난,bff-motel-01,common
-BF043,stage_clear,1,…집업 정도는 뭐. 별거 아니야.,Y,1,장난,bff-motel-01,common
-BF044,stage_clear,1,이상한 생각 하지 마라?,Y,1,장난,bff-motel-01,common
-BF045,stage_clear,2,"야, 이건 좀 많이 부끄러운데…",Y,1,장난,bff-motel-01,common
-BF046,stage_clear,2,우리 친구… 맞지?,Y,1,장난,bff-motel-01,common
-BF047,stage_clear,3,…알았어. 약속은 지킬게.,Y,1,장난,bff-motel-01,common
-BF048,stage_clear,3,끝까지 왔네. 너 진짜 대단하다.,Y,1,장난,bff-motel-01,common
-BF049,final_before,3,"…이제 그냥 친구는 아니겠다, 우리.",Y,2,장난,bff-motel-01,common
-BF050,final_before,3,여기까지야. 오늘은 진짜로.,Y,1,장난,bff-motel-01,common
-BF051,final_before,3,눈 감으라고 해도 안 감을 거지?,Y,1,장난,bff-motel-01,common
-BF052,end_win,0,다음엔 무조건 내가 이겨.,Y,1,장난,bff-motel-01,common
-BF053,end_win,0,"오늘 일, 아무한테도 말하지 마.",Y,1,장난,bff-motel-01,common
-BF054,end_lose,0,이번엔 내가 이겼다. …아쉬워?,Y,1,장난,bff-motel-01,common
-BF055,end_lose,0,"다음엔 이거 말고, 다른 걸로 붙자.",Y,2,장난,bff-motel-01,common
-BF056,end_lose,0,우산 하나뿐인데… 같이 쓸래?,Y,1,장난,bff-motel-01,common
-BF057,revisit_won,0,지난번엔 그냥 운이었어. 인정 못 해.,Y,1,장난,bff-motel-01,common
-BF058,revisit_won,0,또 왔네. 기다린 거 아니거든?,Y,1,장난,bff-motel-01,common
-BF059,revisit_lost,0,설욕하러 왔냐? 귀엽네.,Y,1,장난,bff-motel-01,common
-BF060,revisit_lost,0,지난번처럼 쉽게 끝날걸?,Y,1,장난,bff-motel-01,common
-AR001,start,0,과제 끝날 때까지만 상대해 줄게.,Y,1,승부욕,areum-lab-01,common
-AR002,start,0,실습실엔 이제 우리 둘뿐이야.,Y,1,승부욕,areum-lab-01,common
-AR003,start,0,"{닉네임}, 데이터는 이미 다 모았어.",N,1,승부욕,areum-lab-01,common
-AR004,rps_bluff,0,다음 손은 주먹. 이미 정했어.,Y,1,승부욕,areum-lab-01,rps
-AR005,rps_bluff,0,너 패턴 분석 끝났거든? 가위지?,Y,1,승부욕,areum-lab-01,rps
-AR006,rps_bluff,0,보 낼 거야. 믿든 말든.,Y,1,승부욕,areum-lab-01,rps
-AR007,rps_bluff,0,계산 끝. 넌 이미 읽혔어.,Y,1,승부욕,areum-lab-01,rps
-AR008,p_win,1,…변수가 있었네. 다시.,Y,1,승부욕,areum-lab-01,common
-AR009,p_win,1,방금 건 측정 오차야.,Y,2,승부욕,areum-lab-01,common
-AR010,p_win,1,"흥, 한 번은 샘플로 쳐 줄게.",Y,1,승부욕,areum-lab-01,common
-AR011,p_win,2,이상해. 내 계산이 틀릴 리 없는데.,Y,1,승부욕,areum-lab-01,common
-AR012,p_win,2,"잠깐, 재검토 좀 하자.",Y,1,승부욕,areum-lab-01,common
-AR013,p_win,2,너… 무슨 공식 쓰는 거야?,Y,1,승부욕,areum-lab-01,common
-AR014,p_win,3,이건 실험 범위 밖이야…!,Y,1,승부욕,areum-lab-01,common
-AR015,p_win,3,보지 마. 기록하지도 마.,Y,1,승부욕,areum-lab-01,common
-AR016,p_win,3,이런 결과는… 처음이야.,Y,1,승부욕,areum-lab-01,common
-AR017,p_lose,1,예상대로. 가설 입증.,Y,2,승부욕,areum-lab-01,common
-AR018,p_lose,1,공대생 이기려면 멀었어.,Y,1,승부욕,areum-lab-01,common
-AR019,p_lose,1,그 정도 패턴은 교양 수준이야.,Y,1,승부욕,areum-lab-01,common
-AR020,p_lose,2,"후, 데이터가 다시 내 편이네.",Y,1,승부욕,areum-lab-01,common
-AR021,p_lose,2,봤지? 결국 수렴한다고.,Y,1,승부욕,areum-lab-01,common
-AR022,p_lose,2,방심했지? 그게 네 오차야.,Y,1,승부욕,areum-lab-01,common
-AR023,p_lose,3,마지막 검증은 내가 통과할 거야.,Y,1,승부욕,areum-lab-01,common
-AR024,p_lose,3,"그렇게 아쉬운 얼굴, 기록해 둘게.",Y,1,승부욕,areum-lab-01,common
-AR025,p_lose,3,…다행이다. 진짜로.,Y,1,승부욕,areum-lab-01,common
-AR026,draw,0,동일한 결과. 재실험.,Y,1,승부욕,areum-lab-01,common
-AR027,draw,0,따라 하지 마. 표절이야.,Y,1,승부욕,areum-lab-01,common
-AR028,draw,0,이건 무효. 다시.,Y,1,승부욕,areum-lab-01,common
-AR029,p_streak2,0,연속 결과는 우연일 수 없어.,Y,1,승부욕,areum-lab-01,common
-AR030,p_streak2,0,{연승}연승…? 이건 검토 대상이야.,N,1,승부욕,areum-lab-01,common
-AR031,p_streak2,0,너 혹시 내 노트 봤어?,Y,1,승부욕,areum-lab-01,common
-AR032,c_streak,0,이게 바로 학점 비결이야.,Y,1,승부욕,areum-lab-01,common
-AR033,c_streak,0,재현성 확인 완료.,Y,1,승부욕,areum-lab-01,common
-AR034,c_streak,0,계속 이러면 레포트 써 준다?,Y,1,승부욕,areum-lab-01,common
-AR035,idle_wait,0,시간 제한 있는 거 알지?,Y,1,승부욕,areum-lab-01,common
-AR036,idle_wait,0,고민하는 시간도 다 기록돼.,Y,1,승부욕,areum-lab-01,common
-AR037,idle_wait,0,…왜 그렇게 빤히 봐.,Y,1,승부욕,areum-lab-01,common
-AR038,ceiling,0,…이번만 가산점 준다. 딱 이번만.,Y,1,승부욕,areum-lab-01,common
-AR039,ceiling,0,구제는 한 번뿐이야. 알지?,Y,1,승부욕,areum-lab-01,common
-AR040,continue,0,"재시험? 좋아, 받아 줄게.",Y,1,승부욕,areum-lab-01,common
-AR041,continue,0,포기 안 하는 건 높게 평가해.,Y,1,승부욕,areum-lab-01,common
-AR042,continue,0,다시 해. 이번엔 제대로.,Y,1,승부욕,areum-lab-01,common
-AR043,stage_clear,1,과잠 정도는 뭐… 더웠어.,Y,1,승부욕,areum-lab-01,common
-AR044,stage_clear,1,이건 실험 조건 변경일 뿐이야.,Y,1,승부욕,areum-lab-01,common
-AR045,stage_clear,2,"잠깐, 이건 계획에 없었어…",Y,1,승부욕,areum-lab-01,common
-AR046,stage_clear,2,너 일부러 그러는 거지?,Y,1,승부욕,areum-lab-01,common
-AR047,stage_clear,3,…알았어. 결과는 인정할게.,Y,1,승부욕,areum-lab-01,common
-AR048,stage_clear,3,끝까지 왔네. 이건 기록 못 해.,Y,1,승부욕,areum-lab-01,common
-AR049,final_before,3,이건 진짜 비밀이야. 내 학점 비결보다.,Y,2,승부욕,areum-lab-01,common
-AR050,final_before,3,…불 좀 끄면 안 돼? 부끄러워.,Y,1,승부욕,areum-lab-01,common
-AR051,final_before,3,그렇게 보면… 집중이 안 되잖아.,Y,1,승부욕,areum-lab-01,common
-AR052,end_win,0,다음 학기엔 내가 이긴다.,Y,1,승부욕,areum-lab-01,common
-AR053,end_win,0,오늘 데이터는… 지워 줘.,Y,1,승부욕,areum-lab-01,common
-AR054,end_lose,0,가설대로네. 내가 이겼어.,Y,1,승부욕,areum-lab-01,common
-AR055,end_lose,0,다음엔 다른 실험으로 붙어 볼까?,Y,2,승부욕,areum-lab-01,common
-AR056,end_lose,0,…다음에도 실습실 비어 있을 거야.,Y,1,승부욕,areum-lab-01,common
-AR057,revisit_won,0,지난번 결과는 재현 안 될걸.,Y,1,승부욕,areum-lab-01,common
-AR058,revisit_won,0,설마 또 올 줄은 계산 못 했네.,Y,1,승부욕,areum-lab-01,common
-AR059,revisit_lost,0,재수강하러 왔구나?,Y,1,승부욕,areum-lab-01,common
-AR060,revisit_lost,0,지난번 데이터 그대로 갈 거야.,Y,1,승부욕,areum-lab-01,common
-LZ001,start,0,으음… 누워서 해도 되지?,Y,1,나른,lazy-home-01,common
-LZ002,start,0,귀찮은데… 너니까 해 준다.,Y,2,나른,lazy-home-01,common
-LZ003,start,0,{닉네임}… 빨리 끝내고 자자.,N,1,나른,lazy-home-01,common
-LZ004,rps_bluff,0,주먹… 손 펴기 귀찮아.,Y,1,나른,lazy-home-01,rps
-LZ005,rps_bluff,0,가위 낼 거야. 아마도…,Y,1,나른,lazy-home-01,rps
-LZ006,rps_bluff,0,보… 아니 몰라. 그냥 해.,Y,1,나른,lazy-home-01,rps
-LZ007,rps_bluff,0,생각하기 귀찮으니까 대충 낼래.,Y,1,나른,lazy-home-01,rps
-LZ008,p_win,1,…아. 졌네. 뭐 어때.,Y,1,나른,lazy-home-01,common
-LZ009,p_win,1,으음… 너 오늘 열심이다?,Y,1,나른,lazy-home-01,common
-LZ010,p_win,1,한 번쯤은 져 주는 거야…,Y,1,나른,lazy-home-01,common
-LZ011,p_win,2,잠깐… 이러다 진짜 다 벗겠다.,Y,1,나른,lazy-home-01,common
-LZ012,p_win,2,너무 빨라… 좀 천천히 하자.,Y,1,나른,lazy-home-01,common
-LZ013,p_win,2,…눈 좀 떠졌어. 너 때문에.,Y,1,나른,lazy-home-01,common
-LZ014,p_win,3,…이불 줘. 이불.,Y,1,나른,lazy-home-01,common
-LZ015,p_win,3,그렇게 보면… 잠이 깨잖아.,Y,1,나른,lazy-home-01,common
-LZ016,p_win,3,오늘은… 귀찮은 게 하나도 없네.,Y,2,나른,lazy-home-01,common
-LZ017,p_lose,1,후후… 대충 내도 이기네.,Y,2,나른,lazy-home-01,common
-LZ018,p_lose,1,"힘 빼, 어차피 내가 이겨.",Y,1,나른,lazy-home-01,common
-LZ019,p_lose,1,"…자, 이제 쉬어도 되지?",Y,1,나른,lazy-home-01,common
-LZ020,p_lose,2,휴… 살았다. 계속 누워 있을래.,Y,1,나른,lazy-home-01,common
-LZ021,p_lose,2,"봐, 서두르니까 지잖아.",Y,1,나른,lazy-home-01,common
-LZ022,p_lose,2,천천히 해. 우린 시간 많아.,Y,1,나른,lazy-home-01,common
-LZ023,p_lose,3,…아깝지? 조금만 더 기다려.,Y,1,나른,lazy-home-01,common
-LZ024,p_lose,3,쉽게는 안 줘. 귀찮게 해 줄 거야.,Y,1,나른,lazy-home-01,common
-LZ025,p_lose,3,…다행이다. 아직 이불 안이야.,Y,1,나른,lazy-home-01,common
-LZ026,draw,0,…똑같네. 다시 하기 귀찮은데.,Y,1,나른,lazy-home-01,common
-LZ027,draw,0,우리 손발이 너무 잘 맞아.,Y,1,나른,lazy-home-01,common
-LZ028,draw,0,으음… 한 번 더.,Y,1,나른,lazy-home-01,common
-LZ029,p_streak2,0,…너 오늘 왜 이렇게 부지런해?,Y,1,나른,lazy-home-01,common
-LZ030,p_streak2,0,{연승}연승…? 나 진짜 깼어.,N,1,나른,lazy-home-01,common
-LZ031,p_streak2,0,잠깐… 반칙 아니지?,Y,1,나른,lazy-home-01,common
-LZ032,c_streak,0,가만히 있어도 이기네… 좋다.,Y,1,나른,lazy-home-01,common
-LZ033,c_streak,0,계속 져 주면 업어 줄게.,Y,1,나른,lazy-home-01,common
-LZ034,c_streak,0,…너도 졸려?,Y,1,나른,lazy-home-01,common
-LZ035,idle_wait,0,…자? 나 먼저 잔다?,Y,1,나른,lazy-home-01,common
-LZ036,idle_wait,0,천천히 해도 돼… 기다릴게.,Y,1,나른,lazy-home-01,common
-LZ037,idle_wait,0,…왜 그렇게 쳐다봐. 부끄럽게.,Y,1,나른,lazy-home-01,common
-LZ038,ceiling,0,"…됐어, 그냥 넘어가자. 귀찮아.",Y,1,나른,lazy-home-01,common
-LZ039,ceiling,0,이번만 봐줄게. 대신 팔베개.,Y,1,나른,lazy-home-01,common
-LZ040,continue,0,"또 해…? 좋아, 누워서.",Y,1,나른,lazy-home-01,common
-LZ041,continue,0,끈질기네… 그런 거 싫지 않아.,Y,1,나른,lazy-home-01,common
-LZ042,continue,0,그래… 한 번 더 해 줄게.,Y,1,나른,lazy-home-01,common
-LZ043,stage_clear,1,가디건? …벗겨 주면 안 돼?,Y,1,나른,lazy-home-01,common
-LZ044,stage_clear,1,어차피 더웠어. 그냥 벗을게.,Y,1,나른,lazy-home-01,common
-LZ045,stage_clear,2,…이건 좀 귀찮지 않은데.,Y,1,나른,lazy-home-01,common
-LZ046,stage_clear,2,너 오늘 진짜 끝까지 갈 거야?,Y,1,나른,lazy-home-01,common
-LZ047,stage_clear,3,…알았어. 천천히 볼 거지?,Y,1,나른,lazy-home-01,common
-LZ048,stage_clear,3,끝까지 왔네… 칭찬해 줄게.,Y,1,나른,lazy-home-01,common
-LZ049,final_before,3,…오늘은 여기까지. 나머진 다음에.,Y,2,나른,lazy-home-01,common
-LZ050,final_before,3,"불 끌까… 아니, 그냥 둘래.",Y,1,나른,lazy-home-01,common
-LZ051,final_before,3,그렇게 빤히 보면… 졸음이 달아나.,Y,1,나른,lazy-home-01,common
-LZ052,end_win,0,다음엔 이불 속에서 해. 그럼 이겨.,Y,1,나른,lazy-home-01,common
-LZ053,end_win,0,…수고했어. 이제 진짜 자자.,Y,1,나른,lazy-home-01,common
-LZ054,end_lose,0,…졌으니까 오늘은 그냥 자.,Y,1,나른,lazy-home-01,common
-LZ055,end_lose,0,다음엔… 다른 놀이 생각해 둘게.,Y,2,나른,lazy-home-01,common
-LZ056,end_lose,0,"내일 아침에… 또 하자, 응?",Y,1,나른,lazy-home-01,common
-LZ057,revisit_won,0,…또 왔어? 오늘은 안 져.,Y,1,나른,lazy-home-01,common
-LZ058,revisit_won,0,지난번엔 내가 졸렸던 거야.,Y,1,나른,lazy-home-01,common
-LZ059,revisit_lost,0,또 지러 왔구나… 누워.,Y,1,나른,lazy-home-01,common
-LZ060,revisit_lost,0,지난번처럼 대충 해도 이길걸.,Y,1,나른,lazy-home-01,common
-BFX01,p_win_ex,1,아 뭐야?!,Y,1,장난,bff-motel-01,common
-BFX02,p_win_ex,1,에이~!,Y,1,장난,bff-motel-01,common
-BFX03,p_win_ex,2,"어, 어?!",Y,1,장난,bff-motel-01,common
-BFX04,p_win_ex,2,잠깐만!,Y,1,장난,bff-motel-01,common
-BFX05,p_win_ex,3,으아…!,Y,1,장난,bff-motel-01,common
-BFX06,p_win_ex,3,"아, 안 돼!",Y,1,장난,bff-motel-01,common
-BFX07,p_lose_ex,0,앗싸!,Y,1,장난,bff-motel-01,common
-BFX08,p_lose_ex,0,예스!,Y,1,장난,bff-motel-01,common
-BFX09,p_lose_ex,0,봤냐?,Y,1,장난,bff-motel-01,common
-BFX10,p_lose_ex,0,히히!,Y,1,장난,bff-motel-01,common
-BFX11,draw_ex,0,어?,Y,1,장난,bff-motel-01,common
-BFX12,draw_ex,0,또?!,Y,1,장난,bff-motel-01,common
-BFX13,draw_ex,0,흐음?,Y,1,장난,bff-motel-01,common
-ARX01,p_win_ex,1,칫!,Y,1,승부욕,areum-lab-01,common
-ARX02,p_win_ex,1,뭐?,Y,1,승부욕,areum-lab-01,common
-ARX03,p_win_ex,2,말도 안 돼!,Y,1,승부욕,areum-lab-01,common
-ARX04,p_win_ex,2,오차야!,Y,1,승부욕,areum-lab-01,common
-ARX05,p_win_ex,3,으읏…!,Y,1,승부욕,areum-lab-01,common
-ARX06,p_win_ex,3,그만…!,Y,1,승부욕,areum-lab-01,common
-ARX07,p_lose_ex,0,예측대로!,Y,1,승부욕,areum-lab-01,common
-ARX08,p_lose_ex,0,후훗.,Y,1,승부욕,areum-lab-01,common
-ARX09,p_lose_ex,0,당연하지.,Y,1,승부욕,areum-lab-01,common
-ARX10,p_lose_ex,0,됐다!,Y,1,승부욕,areum-lab-01,common
-ARX11,draw_ex,0,동점?,Y,1,승부욕,areum-lab-01,common
-ARX12,draw_ex,0,어라?,Y,1,승부욕,areum-lab-01,common
-ARX13,draw_ex,0,다시!,Y,1,승부욕,areum-lab-01,common
-LZX01,p_win_ex,1,아…,Y,1,나른,lazy-home-01,common
-LZX02,p_win_ex,1,으음?,Y,1,나른,lazy-home-01,common
-LZX03,p_win_ex,2,어머…,Y,1,나른,lazy-home-01,common
-LZX04,p_win_ex,2,잠깐…!,Y,1,나른,lazy-home-01,common
-LZX05,p_win_ex,3,히익…!,Y,1,나른,lazy-home-01,common
-LZX06,p_win_ex,3,으앙…,Y,1,나른,lazy-home-01,common
-LZX07,p_lose_ex,0,후후~,Y,1,나른,lazy-home-01,common
-LZX08,p_lose_ex,0,이겼다~,Y,1,나른,lazy-home-01,common
-LZX09,p_lose_ex,0,아싸…,Y,1,나른,lazy-home-01,common
-LZX10,p_lose_ex,0,헤헤…,Y,1,나른,lazy-home-01,common
-LZX11,draw_ex,0,응?,Y,1,나른,lazy-home-01,common
-LZX12,draw_ex,0,어…,Y,1,나른,lazy-home-01,common
-LZX13,draw_ex,0,또?,Y,1,나른,lazy-home-01,common
+﻿대사ID,팩ID,성격 유형,상황 키,단계,종류,대사,감정,강도,수위,희귀도,가중치,음성,녹음 등급,목표 길이(초),사용 테이크 수,연기 메모,게임,출처,이전 ID
+ARX001,areum-lab-01,승부욕,ex.w,1,감탄사,칫!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX01
+ARX002,areum-lab-01,승부욕,ex.w,1,감탄사,뭐?,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX02
+ARX003,areum-lab-01,승부욕,ex.w,2,감탄사,말도 안 돼!,당황,2,1,N,1,Y,A,0.5,3,,common,v1.1에서 옮김,ARX03
+ARX004,areum-lab-01,승부욕,ex.w,2,감탄사,오차야!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX04
+ARX005,areum-lab-01,승부욕,ex.w,3,감탄사,으읏…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX05
+ARX006,areum-lab-01,승부욕,ex.w,3,감탄사,그만…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX06
+ARX007,areum-lab-01,승부욕,ex.l,0,감탄사,예측대로!,도발,1,1,N,1,Y,A,0.5,3,,common,v1.1에서 옮김,ARX07
+ARX008,areum-lab-01,승부욕,ex.l,0,감탄사,후훗.,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX08
+ARX009,areum-lab-01,승부욕,ex.l,0,감탄사,당연하지.,도발,1,1,N,1,Y,A,0.5,3,,common,v1.1에서 옮김,ARX09
+ARX010,areum-lab-01,승부욕,ex.l,0,감탄사,됐다!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX10
+ARX011,areum-lab-01,승부욕,ex.d,0,감탄사,동점?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX11
+ARX012,areum-lab-01,승부욕,ex.d,0,감탄사,어라?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX12
+ARX013,areum-lab-01,승부욕,ex.d,0,감탄사,다시!,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,ARX13
+AR0001,areum-lab-01,승부욕,w.clinch,1,대사,과잠 정도는 뭐… 더웠어.,분함,3,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,AR043
+AR0002,areum-lab-01,승부욕,w.clinch,1,대사,이건 실험 조건 변경일 뿐이야.,분함,3,1,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,AR044
+AR0003,areum-lab-01,승부욕,w.clinch,2,대사,"잠깐, 이건 계획에 없었어…",당황,3,1,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,AR045
+AR0004,areum-lab-01,승부욕,w.clinch,2,대사,너 일부러 그러는 거지?,당황,3,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,AR046
+AR0005,areum-lab-01,승부욕,w.clinch,3,대사,…알았어. 결과는 인정할게.,부끄러움,3,2,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,AR047
+AR0006,areum-lab-01,승부욕,w.clinch,3,대사,끝까지 왔네. 이건 기록 못 해.,부끄러움,3,2,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,AR048
+AR0007,areum-lab-01,승부욕,w.base,1,대사,…변수가 있었네. 다시.,분함,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,AR008
+AR0008,areum-lab-01,승부욕,w.base,1,대사,방금 건 측정 오차야.,분함,1,1,N,2,Y,B,1.5,1,,common,v1.1에서 옮김,AR009
+AR0009,areum-lab-01,승부욕,w.base,1,대사,"흥, 한 번은 샘플로 쳐 줄게.",분함,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR010
+AR0010,areum-lab-01,승부욕,w.base,2,대사,이상해. 내 계산이 틀릴 리 없는데.,당황,2,1,N,1,Y,B,2.3,1,,common,v1.1에서 옮김,AR011
+AR0011,areum-lab-01,승부욕,w.base,2,대사,"잠깐, 재검토 좀 하자.",당황,2,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,AR012
+AR0012,areum-lab-01,승부욕,w.base,2,대사,너… 무슨 공식 쓰는 거야?,당황,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR013
+AR0013,areum-lab-01,승부욕,w.base,3,대사,이건 실험 범위 밖이야…!,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR014
+AR0014,areum-lab-01,승부욕,w.base,3,대사,보지 마. 기록하지도 마.,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR015
+AR0015,areum-lab-01,승부욕,w.base,3,대사,이런 결과는… 처음이야.,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR016
+AR0016,areum-lab-01,승부욕,l.base,1,대사,예상대로. 가설 입증.,도발,1,1,N,2,Y,B,1.5,1,,common,v1.1에서 옮김,AR017
+AR0017,areum-lab-01,승부욕,l.base,1,대사,공대생 이기려면 멀었어.,도발,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR018
+AR0018,areum-lab-01,승부욕,l.base,1,대사,그 정도 패턴은 교양 수준이야.,도발,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,AR019
+AR0019,areum-lab-01,승부욕,l.base,2,대사,"후, 데이터가 다시 내 편이네.",안도,2,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,AR020
+AR0020,areum-lab-01,승부욕,l.base,2,대사,봤지? 결국 수렴한다고.,안도,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR021
+AR0021,areum-lab-01,승부욕,l.base,2,대사,방심했지? 그게 네 오차야.,안도,2,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR022
+AR0022,areum-lab-01,승부욕,l.base,3,대사,마지막 검증은 내가 통과할 거야.,안도,2,2,N,1,Y,B,2.3,1,,common,v1.1에서 옮김,AR023
+AR0023,areum-lab-01,승부욕,l.base,3,대사,"그렇게 아쉬운 얼굴, 기록해 둘게.",안도,2,2,N,1,Y,B,2.3,1,,common,v1.1에서 옮김,AR024
+AR0024,areum-lab-01,승부욕,l.base,3,대사,…다행이다. 진짜로.,안도,2,2,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,AR025
+AR0025,areum-lab-01,승부욕,f.hot,0,대사,연속 결과는 우연일 수 없어.,놀람,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,AR029
+AR0026,areum-lab-01,승부욕,f.hot,0,대사,{연승}연승…? 이건 검토 대상이야.,놀람,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,AR030
+AR0027,areum-lab-01,승부욕,f.hot,0,대사,너 혹시 내 노트 봤어?,놀람,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,AR031
+AR0028,areum-lab-01,승부욕,f.cold,0,대사,이게 바로 학점 비결이야.,신남,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR032
+AR0029,areum-lab-01,승부욕,f.cold,0,대사,재현성 확인 완료.,신남,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,AR033
+AR0030,areum-lab-01,승부욕,f.cold,0,대사,계속 이러면 레포트 써 준다?,신남,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,AR034
+AR0031,areum-lab-01,승부욕,d.normal,0,대사,동일한 결과. 재실험.,의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,AR026
+AR0032,areum-lab-01,승부욕,d.normal,0,대사,따라 하지 마. 표절이야.,의아,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR027
+AR0033,areum-lab-01,승부욕,d.normal,0,대사,이건 무효. 다시.,의아,1,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,AR028
+AR0034,areum-lab-01,승부욕,g.start,0,대사,과제 끝날 때까지만 상대해 줄게.,여유,1,1,N,1,Y,A,2.3,1,,common,v1.1에서 옮김,AR001
+AR0035,areum-lab-01,승부욕,g.start,0,대사,실습실엔 이제 우리 둘뿐이야.,여유,1,1,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,AR002
+AR0036,areum-lab-01,승부욕,g.start,0,대사,"{닉네임}, 데이터는 이미 다 모았어.",여유,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,AR003
+AR0037,areum-lab-01,승부욕,g.bluff,0,대사,다음 손은 주먹. 이미 정했어.,도발,1,1,N,1,Y,B,2.0,1,,rps,v1.1에서 옮김,AR004
+AR0038,areum-lab-01,승부욕,g.bluff,0,대사,너 패턴 분석 끝났거든? 가위지?,도발,1,1,N,1,Y,B,2.1,1,,rps,v1.1에서 옮김,AR005
+AR0039,areum-lab-01,승부욕,g.bluff,0,대사,보 낼 거야. 믿든 말든.,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,AR006
+AR0040,areum-lab-01,승부욕,g.bluff,0,대사,계산 끝. 넌 이미 읽혔어.,도발,1,1,N,1,Y,B,1.7,1,,rps,v1.1에서 옮김,AR007
+AR0041,areum-lab-01,승부욕,g.idle,0,대사,시간 제한 있는 거 알지?,의아,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR035
+AR0042,areum-lab-01,승부욕,g.idle,0,대사,고민하는 시간도 다 기록돼.,의아,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,AR036
+AR0043,areum-lab-01,승부욕,g.idle,0,대사,…왜 그렇게 빤히 봐.,의아,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,AR037
+AR0044,areum-lab-01,승부욕,g.continue1,0,대사,"재시험? 좋아, 받아 줄게.",여유,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR040
+AR0045,areum-lab-01,승부욕,g.continue1,0,대사,포기 안 하는 건 높게 평가해.,여유,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,AR041
+AR0046,areum-lab-01,승부욕,g.continue1,0,대사,다시 해. 이번엔 제대로.,여유,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR042
+AR0047,areum-lab-01,승부욕,g.ceiling,0,대사,…이번만 가산점 준다. 딱 이번만.,다정,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,AR038
+AR0048,areum-lab-01,승부욕,g.ceiling,0,대사,구제는 한 번뿐이야. 알지?,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR039
+AR0049,areum-lab-01,승부욕,g.final_before,3,대사,이건 진짜 비밀이야. 내 학점 비결보다.,부끄러움,2,2,N,2,Y,A,2.6,1,,common,v1.1에서 옮김,AR049
+AR0050,areum-lab-01,승부욕,g.final_before,3,대사,…불 좀 끄면 안 돼? 부끄러워.,부끄러움,2,2,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,AR050
+AR0051,areum-lab-01,승부욕,g.final_before,3,대사,그렇게 보면… 집중이 안 되잖아.,부끄러움,2,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,AR051
+AR0052,areum-lab-01,승부욕,g.end_win,0,대사,다음 학기엔 내가 이긴다.,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,AR052
+AR0053,areum-lab-01,승부욕,g.end_win,0,대사,오늘 데이터는… 지워 줘.,다정,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,AR053
+AR0054,areum-lab-01,승부욕,g.end_lose,0,대사,가설대로네. 내가 이겼어.,아쉬움,1,1,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,AR054
+AR0055,areum-lab-01,승부욕,g.end_lose,0,대사,다음엔 다른 실험으로 붙어 볼까?,아쉬움,1,1,N,2,Y,A,2.3,1,,common,v1.1에서 옮김,AR055
+AR0056,areum-lab-01,승부욕,g.end_lose,0,대사,…다음에도 실습실 비어 있을 거야.,아쉬움,1,1,N,1,Y,A,2.3,1,,common,v1.1에서 옮김,AR056
+AR0057,areum-lab-01,승부욕,m.back_won,0,기억 대사,지난번 결과는 재현 안 될걸.,도발,1,1,N,1,Y,C,2.0,1,,common,v1.1에서 옮김,AR057
+AR0058,areum-lab-01,승부욕,m.back_won,0,기억 대사,설마 또 올 줄은 계산 못 했네.,도발,1,1,N,1,Y,C,2.0,1,,common,v1.1에서 옮김,AR058
+AR0059,areum-lab-01,승부욕,m.back_lost,0,기억 대사,재수강하러 왔구나?,도발,1,1,N,1,Y,C,1.5,1,,common,v1.1에서 옮김,AR059
+AR0060,areum-lab-01,승부욕,m.back_lost,0,기억 대사,지난번 데이터 그대로 갈 거야.,도발,1,1,N,1,Y,C,2.1,1,,common,v1.1에서 옮김,AR060
+BFX001,bff-motel-01,장난,ex.w,1,감탄사,아 뭐야?!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX01
+BFX002,bff-motel-01,장난,ex.w,1,감탄사,에이~!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX02
+BFX003,bff-motel-01,장난,ex.w,1,감탄사,에이씨!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX004,bff-motel-01,장난,ex.w,1,감탄사,헐?!,놀람,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX005,bff-motel-01,장난,ex.w,1,감탄사,아 진짜!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX006,bff-motel-01,장난,ex.w,1,감탄사,말도 안 돼!,놀람,1,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX007,bff-motel-01,장난,ex.w,1,감탄사,야아!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX008,bff-motel-01,장난,ex.w,1,감탄사,뭐야 뭐야?,놀람,1,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX009,bff-motel-01,장난,ex.w,1,감탄사,으악!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX010,bff-motel-01,장난,ex.w,1,감탄사,에엑?!,놀람,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX011,bff-motel-01,장난,ex.w,2,감탄사,"어, 어?!",당황,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX03
+BFX012,bff-motel-01,장난,ex.w,2,감탄사,잠깐만!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX04
+BFX013,bff-motel-01,장난,ex.w,2,감탄사,아니 왜?!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX014,bff-motel-01,장난,ex.w,2,감탄사,어떡해?!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX015,bff-motel-01,장난,ex.w,2,감탄사,히익!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX016,bff-motel-01,장난,ex.w,2,감탄사,거짓말!,놀람,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX017,bff-motel-01,장난,ex.w,2,감탄사,"야, 야!",당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX018,bff-motel-01,장난,ex.w,2,감탄사,으앗!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX019,bff-motel-01,장난,ex.w,2,감탄사,안 돼애!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX020,bff-motel-01,장난,ex.w,3,감탄사,으아…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX05
+BFX021,bff-motel-01,장난,ex.w,3,감탄사,"아, 안 돼!",부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX06
+BFX022,bff-motel-01,장난,ex.w,3,감탄사,아…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX023,bff-motel-01,장난,ex.w,3,감탄사,으으…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX024,bff-motel-01,장난,ex.w,3,감탄사,히잉…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX025,bff-motel-01,장난,ex.w,3,감탄사,또야…?,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX026,bff-motel-01,장난,ex.w,3,감탄사,…거짓말.,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX027,bff-motel-01,장난,ex.w,3,감탄사,흐에…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX028,bff-motel-01,장난,ex.w,3,감탄사,읏…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX029,bff-motel-01,장난,ex.w,3,감탄사,…바보.,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX030,bff-motel-01,장난,ex.w,3,감탄사,으아앙…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX031,bff-motel-01,장난,ex.w.big,0,감탄사,역전?!,놀람,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX032,bff-motel-01,장난,ex.w.big,0,감탄사,말도 안 돼애!,분함,3,1,N,1,Y,A,0.7,3,,common,v1.2 신규,
+BFX033,bff-motel-01,장난,ex.w.big,0,감탄사,너 뭐야?!,놀람,3,1,R,1,Y,C,0.4,3,,common,v1.2 신규,
+BFX034,bff-motel-01,장난,ex.w.big,1,감탄사,아 망했다!,분함,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX035,bff-motel-01,장난,ex.w.big,1,감탄사,"와, 완패?!",놀람,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX036,bff-motel-01,장난,ex.w.big,1,감탄사,졌다아!,분함,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX037,bff-motel-01,장난,ex.w.big,2,감탄사,끄아아!,당황,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX038,bff-motel-01,장난,ex.w.big,2,감탄사,이게 되네?!,놀람,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX039,bff-motel-01,장난,ex.w.big,2,감탄사,아 진짜 미쳐!,당황,3,1,N,1,Y,A,0.7,3,,common,v1.2 신규,
+BFX040,bff-motel-01,장난,ex.w.big,3,감탄사,…졌다아.,부끄러움,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX041,bff-motel-01,장난,ex.w.big,3,감탄사,흐아앙…!,부끄러움,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX042,bff-motel-01,장난,ex.w.big,3,감탄사,"아, 진짜…!",부끄러움,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX043,bff-motel-01,장난,ex.l,0,감탄사,앗싸!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX07
+BFX044,bff-motel-01,장난,ex.l,0,감탄사,예스!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX08
+BFX045,bff-motel-01,장난,ex.l,0,감탄사,봤냐?,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX09
+BFX046,bff-motel-01,장난,ex.l,0,감탄사,히히!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX10
+BFX047,bff-motel-01,장난,ex.l,1,감탄사,나이스!,신남,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX048,bff-motel-01,장난,ex.l,1,감탄사,오예~,신남,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX049,bff-motel-01,장난,ex.l,1,감탄사,그렇지!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX050,bff-motel-01,장난,ex.l,1,감탄사,아싸라비아!,신남,1,1,N,1,Y,A,0.7,3,,common,v1.2 신규,
+BFX051,bff-motel-01,장난,ex.l,1,감탄사,히힛!,도발,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX052,bff-motel-01,장난,ex.l,2,감탄사,휴우!,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX053,bff-motel-01,장난,ex.l,2,감탄사,살았다!,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX054,bff-motel-01,장난,ex.l,2,감탄사,앗싸아!,신남,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX055,bff-motel-01,장난,ex.l,2,감탄사,됐다아!,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX056,bff-motel-01,장난,ex.l,2,감탄사,후아~,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX057,bff-motel-01,장난,ex.l,2,감탄사,럭키!,신남,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX058,bff-motel-01,장난,ex.l,2,감탄사,봤지?,도발,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX059,bff-motel-01,장난,ex.l,3,감탄사,휴…,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX060,bff-motel-01,장난,ex.l,3,감탄사,"다, 다행…",안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX061,bff-motel-01,장난,ex.l,3,감탄사,…앗싸.,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX062,bff-motel-01,장난,ex.l,3,감탄사,흐흥~,도발,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX063,bff-motel-01,장난,ex.l,3,감탄사,안 들켰다…,안도,2,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX064,bff-motel-01,장난,ex.l,3,감탄사,헤헤…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX065,bff-motel-01,장난,ex.l,3,감탄사,휴우…!,안도,2,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX066,bff-motel-01,장난,ex.l.big,0,감탄사,내가 이겼다!,신남,3,1,N,1,Y,A,0.7,3,,common,v1.2 신규,
+BFX067,bff-motel-01,장난,ex.l.big,0,감탄사,완승이다!,신남,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX068,bff-motel-01,장난,ex.l.big,0,감탄사,역시 나지!,도발,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX069,bff-motel-01,장난,ex.l.big,0,감탄사,끝났다~!,신남,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX070,bff-motel-01,장난,ex.l.big,0,감탄사,역전이다!,신남,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX071,bff-motel-01,장난,ex.l.big,0,감탄사,이게 우정이다!,신남,3,1,R,1,Y,C,0.8,3,,common,v1.2 신규,
+BFX072,bff-motel-01,장난,ex.l.big,2,감탄사,살았다아!,안도,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX073,bff-motel-01,장난,ex.l.big,3,감탄사,…지켰다.,안도,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX074,bff-motel-01,장난,ex.l.big,3,감탄사,"휴, 겨우…",안도,3,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX075,bff-motel-01,장난,ex.l.big,3,감탄사,아슬아슬!,안도,3,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX076,bff-motel-01,장난,ex.d,0,감탄사,어?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX11
+BFX077,bff-motel-01,장난,ex.d,0,감탄사,또?!,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX12
+BFX078,bff-motel-01,장난,ex.d,0,감탄사,흐음?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,BFX13
+BFX079,bff-motel-01,장난,ex.d,0,감탄사,따라 하지 마!,분함,1,1,N,1,Y,A,0.7,3,,common,v1.2 신규,
+BFX080,bff-motel-01,장난,ex.d,0,감탄사,뭐야?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX081,bff-motel-01,장난,ex.d,0,감탄사,같네?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX082,bff-motel-01,장난,ex.d,0,감탄사,어라?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX083,bff-motel-01,장난,ex.d,0,감탄사,흥!,분함,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX084,bff-motel-01,장난,ex.d,0,감탄사,똑같잖아!,분함,1,1,N,1,Y,A,0.5,3,,common,v1.2 신규,
+BFX085,bff-motel-01,장난,ex.d,0,감탄사,통했다?,신남,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFX086,bff-motel-01,장난,ex.d,0,감탄사,헐.,의아,1,1,N,1,Y,A,0.4,3,,common,v1.2 신규,
+BFN01,bff-motel-01,장난,nv.laugh,0,비언어,(깔깔 웃음),도발,1,1,N,1,Y,A,1.0,3,손가락질하며 크게,common,v1.2 신규,
+BFN02,bff-motel-01,장난,nv.laugh,0,비언어,(킥킥 웃음),도발,1,1,N,1,Y,A,1.0,3,참으려다 새어 나오는,common,v1.2 신규,
+BFN03,bff-motel-01,장난,nv.laugh,0,비언어,"(흥, 코웃음)",여유,1,1,N,1,Y,A,1.0,3,짧게,common,v1.2 신규,
+BFN04,bff-motel-01,장난,nv.laugh,0,비언어,(헤헤 웃음),신남,1,1,N,1,Y,A,1.0,3,들뜬,common,v1.2 신규,
+BFN05,bff-motel-01,장난,nv.sigh,0,비언어,(아쉬운 한숨),분함,1,1,N,1,Y,A,1.0,3,"크게, 과장되게",common,v1.2 신규,
+BFN06,bff-motel-01,장난,nv.sigh,0,비언어,"(휴, 안도의 한숨)",안도,1,1,N,1,Y,A,1.0,3,길게 내쉬기,common,v1.2 신규,
+BFN07,bff-motel-01,장난,nv.sigh,0,비언어,(작은 한숨),부끄러움,1,1,N,1,Y,A,1.0,3,"3단계용, 숨소리 가깝게",common,v1.2 신규,
+BFN08,bff-motel-01,장난,nv.shy,0,비언어,(숨 들이켜는 소리),부끄러움,1,1,N,1,Y,A,1.0,3,놀라 움찔하는,common,v1.2 신규,
+BFN09,bff-motel-01,장난,nv.shy,0,비언어,(으응… 웅얼거림),부끄러움,1,1,N,1,Y,A,1.0,3,말끝을 흐리는,common,v1.2 신규,
+BFN10,bff-motel-01,장난,nv.shy,0,비언어,(작게 키득),부끄러움,1,1,N,1,Y,A,1.0,3,부끄러워서 웃음,common,v1.2 신규,
+BFN11,bff-motel-01,장난,nv.tease,0,비언어,(메롱 하는 소리),도발,1,1,N,1,Y,A,1.0,3,혀 내밀며,common,v1.2 신규,
+BFN12,bff-motel-01,장난,nv.hum,0,비언어,(콧노래 짧게),여유,1,1,N,1,Y,A,1.0,3,"대기 화면용, 2초 이내",common,v1.2 신규,
+BF0001,bff-motel-01,장난,w.first,1,대사,"아 뭐야, 시작부터?",분함,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0002,bff-motel-01,장난,w.first,1,대사,몸 푼 거야. 이제 시작이야.,오기,1,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0003,bff-motel-01,장난,w.first,1,대사,첫 판은 원래 져 주는 거야.,오기,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0004,bff-motel-01,장난,w.first,1,대사,"어쭈, 좀 하네?",놀람,1,1,N,1,Y,B,1.1,1,,common,v1.2 신규,
+BF0005,bff-motel-01,장난,w.first,1,대사,"야, 방금 반칙 아니야?",분함,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0006,bff-motel-01,장난,w.first,1,대사,선빵 맞았네. 기억해 둔다.,오기,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0007,bff-motel-01,장난,w.first,2,대사,또 첫 판부터…? 진짜 왜 이래.,당황,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0008,bff-motel-01,장난,w.first,2,대사,"잠깐, 나 아직 준비 안 됐어.",당황,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0009,bff-motel-01,장난,w.first,2,대사,이러다 진짜 큰일 나겠는데…,당황,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0010,bff-motel-01,장난,w.first,2,대사,너 오늘 손이 왜 이렇게 빨라?,놀람,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0011,bff-motel-01,장난,w.first,2,대사,"첫 판은 무효. …아, 안 되지?",분함,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0012,bff-motel-01,장난,w.first,2,대사,숨 좀 고르자. 너무 몰아친다.,당황,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0013,bff-motel-01,장난,w.first,2,대사,티셔츠 한 장 남았는데… 너 그거 노리지?,부끄러움,2,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0014,bff-motel-01,장난,w.first,2,대사,이겼다고 눈빛 변한 거 봐. 짐승이야?,도발,2,3,N,1,Y,B,2.5,1,,common,v1.2 신규,
+BF0015,bff-motel-01,장난,w.first,3,대사,…또 너야? 시작부터?,부끄러움,2,2,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0016,bff-motel-01,장난,w.first,3,대사,이 차림으로 지니까 더 창피해.,부끄러움,2,2,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0017,bff-motel-01,장난,w.first,3,대사,보지 말라니까… 손만 봐.,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0018,bff-motel-01,장난,w.first,3,대사,아직 한 판이야. 아직이야.,오기,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0019,bff-motel-01,장난,w.first,3,대사,너 지금 웃었지? 봤어.,분함,2,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0020,bff-motel-01,장난,w.first,3,대사,심장 소리 들리면 어떡해…,부끄러움,2,2,R,1,Y,C,1.8,1,속삭이듯 가깝게,common,v1.2 신규,
+BF0021,bff-motel-01,장난,w.first,3,대사,속옷 차림으로 지는 기분 알아? 몰라도 돼.,부끄러움,2,2,N,1,Y,B,2.8,1,,common,v1.2 신규,
+BF0022,bff-motel-01,장난,w.first,3,대사,"브라 끈 보지 마… 아니, 그냥 봐.",부끄러움,2,3,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0023,bff-motel-01,장난,w.first,3,대사,지는데 왜 몸이 뜨거워지지…,부끄러움,2,3,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0024,bff-motel-01,장난,w.equalize,1,대사,"아, 따라왔네? 좀 치는데.",놀람,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0025,bff-motel-01,장난,w.equalize,1,대사,"오케이, 이제 진짜 승부다.",오기,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0026,bff-motel-01,장난,w.equalize,1,대사,방심했다. 인정.,분함,1,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0027,bff-motel-01,장난,w.equalize,1,대사,한 판 이겼다고 웃지 마.,분함,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0028,bff-motel-01,장난,w.equalize,1,대사,"흥, 이래야 재밌지.",여유,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0029,bff-motel-01,장난,w.equalize,1,대사,1대1이네. 긴장되냐?,오기,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0030,bff-motel-01,장난,w.equalize,2,대사,"어, 어? 동점이야?",당황,2,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0031,bff-motel-01,장난,w.equalize,2,대사,다 잡았는데 왜 따라와…,분함,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0032,bff-motel-01,장난,w.equalize,2,대사,이번 판은 진짜 내 거야.,오기,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0033,bff-motel-01,장난,w.equalize,2,대사,"야, 숨 좀 쉬게 해 줘.",당황,2,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0034,bff-motel-01,장난,w.equalize,2,대사,너 지금 집중한 얼굴 무섭다.,놀람,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0035,bff-motel-01,장난,w.equalize,2,대사,왜 이럴 때만 잘해?,분함,2,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0036,bff-motel-01,장난,w.equalize,2,대사,너 지금 내 가슴 쳐다봤지? 다 알아.,부끄러움,2,3,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0037,bff-motel-01,장난,w.equalize,3,대사,…따라오지 마. 진짜로.,부끄러움,2,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0038,bff-motel-01,장난,w.equalize,3,대사,마지막 판이야. 알지?,오기,2,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0039,bff-motel-01,장난,w.equalize,3,대사,손 떨리는 거 아니야. 추워서야.,부끄러움,2,2,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0040,bff-motel-01,장난,w.equalize,3,대사,"이번엔 봐줘… 아니, 봐주지 마.",부끄러움,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0041,bff-motel-01,장난,w.equalize,3,대사,왜 이렇게 끝까지 오는데…,당황,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0042,bff-motel-01,장난,w.equalize,3,대사,눈 감고 해. 반칙 아니야.,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0043,bff-motel-01,장난,w.equalize,3,대사,이거 지면… 나 진짜 다 보여 주는 거야?,부끄러움,2,2,N,1,Y,B,2.5,1,,common,v1.2 신규,
+BF0044,bff-motel-01,장난,w.equalize,3,대사,"지면 이거 마저 벗는 거, 알지…?",부끄러움,2,3,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0045,bff-motel-01,장난,w.equalize,3,대사,이상하다… 지는 게 싫지가 않아.,부끄러움,2,3,R,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0046,bff-motel-01,장난,w.clinch_sweep,1,대사,2대0? 진짜 실화야?,놀람,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0047,bff-motel-01,장난,w.clinch_sweep,1,대사,아 망했다. 집업 각이네.,분함,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0048,bff-motel-01,장난,w.clinch_sweep,1,대사,한 판도 못 이겼어… 말이 돼?,분함,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0049,bff-motel-01,장난,w.clinch_sweep,1,대사,"알았어, 알았어. 졌어.",분함,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0050,bff-motel-01,장난,w.clinch_sweep,1,대사,너 오늘 뭐 먹었냐?,놀람,3,1,N,1,Y,A,1.4,1,,common,v1.2 신규,
+BF0051,bff-motel-01,장난,w.clinch_sweep,1,대사,이건 우정 파괴야.,분함,3,1,N,1,Y,A,1.4,1,,common,v1.2 신규,
+BF0052,bff-motel-01,장난,w.clinch_sweep,2,대사,완패… 티셔츠까지 가는 거야?,당황,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0053,bff-motel-01,장난,w.clinch_sweep,2,대사,"잠깐, 이렇게 빨리 끝나면 안 되지.",당황,3,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0054,bff-motel-01,장난,w.clinch_sweep,2,대사,나 한 판도 못 이겼어…,당황,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0055,bff-motel-01,장난,w.clinch_sweep,2,대사,너 진짜 작정했구나.,놀람,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0056,bff-motel-01,장난,w.clinch_sweep,2,대사,이건 너무 빠르잖아…,당황,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0057,bff-motel-01,장난,w.clinch_sweep,2,대사,…눈 감아. 일단 눈부터.,부끄러움,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0058,bff-motel-01,장난,w.clinch_sweep,2,대사,티셔츠 벗으면… 안에 별거 없다?,부끄러움,3,2,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0059,bff-motel-01,장난,w.clinch_sweep,2,대사,너 방금 침 삼켰지? 소리 다 들렸어.,도발,3,2,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0060,bff-motel-01,장난,w.clinch_sweep,2,대사,벗을게. 대신 눈 피하지 마. 제대로 봐.,부끄러움,3,3,N,1,Y,A,2.5,1,,common,v1.2 신규,
+BF0061,bff-motel-01,장난,w.clinch_sweep,2,대사,티셔츠 벗기는 거… 상상 많이 했지?,부끄러움,3,3,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0062,bff-motel-01,장난,w.clinch_sweep,3,대사,…다 졌어. 한 판도 못 이기고.,부끄러움,3,2,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0063,bff-motel-01,장난,w.clinch_sweep,3,대사,너한테 이런 모습 보일 줄은…,부끄러움,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0064,bff-motel-01,장난,w.clinch_sweep,3,대사,웃지 마. 진짜 웃으면 죽어.,부끄러움,3,2,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0065,bff-motel-01,장난,w.clinch_sweep,3,대사,…너무 빨랐어. 마음의 준비가…,부끄러움,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0066,bff-motel-01,장난,w.clinch_sweep,3,대사,이제 숨을 데도 없네.,부끄러움,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0067,bff-motel-01,장난,w.clinch_sweep,3,대사,"…이겼으니까, 좀 다정하게 해.",다정,3,2,R,1,Y,C,2.0,1,"작게, 고개 돌린 채",common,v1.2 신규,
+BF0068,bff-motel-01,장난,w.clinch_sweep,3,대사,…이제 가릴 게 손밖에 없잖아.,부끄러움,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0069,bff-motel-01,장난,w.clinch_sweep,3,대사,그렇게 빤히 보면… 나도 이상해진단 말이야.,부끄러움,3,2,N,1,Y,A,2.9,1,,common,v1.2 신규,
+BF0070,bff-motel-01,장난,w.clinch_sweep,3,대사,…다 봤어? 그럼 이제 네가 책임져.,부끄러움,3,3,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0071,bff-motel-01,장난,w.clinch_sweep,3,대사,"친구 몸 보고 그런 얼굴 하는 거, 반칙이야.",부끄러움,3,3,R,1,Y,C,2.8,1,,common,v1.2 신규,
+BF0072,bff-motel-01,장난,w.clinch_close,1,대사,아깝다! 진짜 거의 다 왔는데.,분함,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0073,bff-motel-01,장난,w.clinch_close,1,대사,마지막에 그걸 내냐…,분함,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0074,bff-motel-01,장난,w.clinch_close,1,대사,좋은 승부였다. 인정할게.,여유,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0075,bff-motel-01,장난,w.clinch_close,1,대사,알았어. 약속은 약속이니까.,분함,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0076,bff-motel-01,장난,w.clinch_close,1,대사,끝까지 쫄깃했네. 졌다.,분함,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0077,bff-motel-01,장난,w.clinch_close,2,대사,결승에서 지는 게 제일 아파…,분함,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0078,bff-motel-01,장난,w.clinch_close,2,대사,한 끗 차이였어. 진짜로.,분함,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0079,bff-motel-01,장난,w.clinch_close,2,대사,"끝까지 왔는데… 아, 진짜.",당황,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0080,bff-motel-01,장난,w.clinch_close,2,대사,너 마지막에 표정 바뀐 거 봤어.,놀람,3,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0081,bff-motel-01,장난,w.clinch_close,2,대사,이거 다시 하면 내가 이겨.,오기,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0082,bff-motel-01,장난,w.clinch_close,2,대사,하… 벗는 동안 숨 참지 마. 다 들려.,부끄러움,3,3,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0083,bff-motel-01,장난,w.clinch_close,3,대사,…끝까지 버텼는데.,부끄러움,3,2,N,1,Y,A,1.4,1,,common,v1.2 신규,
+BF0084,bff-motel-01,장난,w.clinch_close,3,대사,마지막 판에서 지는 건 반칙이야…,부끄러움,3,2,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0085,bff-motel-01,장난,w.clinch_close,3,대사,이 정도면 운명인가…,부끄러움,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0086,bff-motel-01,장난,w.clinch_close,3,대사,…좋아. 너니까 지는 거야.,다정,3,2,SR,1,Y,C,1.7,1,"희귀 연출. 숨 한 번 쉬고, 진심으로",common,v1.2 신규,
+BF0087,bff-motel-01,장난,w.clinch_close,3,대사,다 봤으면 말 좀 해 봐…,부끄러움,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0088,bff-motel-01,장난,w.clinch_close,3,대사,마지막까지 졌네… 이제 숨길 데가 없어.,부끄러움,3,3,N,1,Y,A,2.6,1,,common,v1.2 신규,
+BF0089,bff-motel-01,장난,w.clinch_comeback,1,대사,역전? 나 이긴 판이었는데!,분함,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0090,bff-motel-01,장난,w.clinch_comeback,1,대사,다 이긴 걸 놓쳤네… 내 탓이다.,분함,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0091,bff-motel-01,장난,w.clinch_comeback,1,대사,너 원래 뒷심 있었냐?,놀람,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0092,bff-motel-01,장난,w.clinch_comeback,1,대사,"역전은 반칙이지, 진짜.",분함,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0093,bff-motel-01,장난,w.clinch_comeback,1,대사,와… 이건 좀 멋있었다.,놀람,3,1,R,1,Y,C,1.5,1,,common,v1.2 신규,
+BF0094,bff-motel-01,장난,w.clinch_comeback,2,대사,이겼다고 좋아했던 1분 전의 나…,당황,3,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0095,bff-motel-01,장난,w.clinch_comeback,2,대사,역전당했어… 나 지금 엄청 창피해.,당황,3,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0096,bff-motel-01,장난,w.clinch_comeback,2,대사,너 일부러 첫 판 져 줬지?,분함,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0097,bff-motel-01,장난,w.clinch_comeback,2,대사,어떻게 거기서 뒤집어…,놀람,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0098,bff-motel-01,장난,w.clinch_comeback,2,대사,방심한 내가 바보지.,분함,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0099,bff-motel-01,장난,w.clinch_comeback,3,대사,…다 이긴 줄 알았는데.,부끄러움,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0100,bff-motel-01,장난,w.clinch_comeback,3,대사,역전이라니… 더 부끄럽잖아.,부끄러움,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0101,bff-motel-01,장난,w.clinch_comeback,3,대사,"너 진짜, 끝까지 포기 안 하네.",다정,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0102,bff-motel-01,장난,w.clinch_comeback,3,대사,…그렇게까지 보고 싶었어?,부끄러움,3,2,R,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0103,bff-motel-01,장난,w.clinch_comeback,3,대사,이번엔 진짜 이길 줄 알았단 말이야.,부끄러움,3,2,N,1,Y,A,2.5,1,,common,v1.2 신규,
+BF0104,bff-motel-01,장난,w.clinch_comeback,3,대사,역전당해서 벗는 거… 더 부끄럽고 더 이상해.,부끄러움,3,3,N,1,Y,A,2.9,1,,common,v1.2 신규,
+BF0105,bff-motel-01,장난,w.clinch,1,대사,…집업 정도는 뭐. 별거 아니야.,분함,3,1,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,BF043
+BF0106,bff-motel-01,장난,w.clinch,1,대사,이상한 생각 하지 마라?,분함,3,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,BF044
+BF0107,bff-motel-01,장난,w.clinch,2,대사,"야, 이건 좀 많이 부끄러운데…",당황,3,1,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,BF045
+BF0108,bff-motel-01,장난,w.clinch,2,대사,우리 친구… 맞지?,당황,3,1,N,1,Y,A,1.2,1,,common,v1.1에서 옮김,BF046
+BF0109,bff-motel-01,장난,w.clinch,3,대사,…알았어. 약속은 지킬게.,부끄러움,3,2,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,BF047
+BF0110,bff-motel-01,장난,w.clinch,3,대사,끝까지 왔네. 너 진짜 대단하다.,부끄러움,3,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,BF048
+BF0111,bff-motel-01,장난,w.base,1,대사,"아 뭐야, 언제 늘었어?",분함,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,BF008
+BF0112,bff-motel-01,장난,w.base,1,대사,방금 거 연습했지? 솔직히 말해.,분함,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,BF009
+BF0113,bff-motel-01,장난,w.base,1,대사,한 번은 봐준 거다.,분함,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,BF010
+BF0114,bff-motel-01,장난,w.base,2,대사,"잠깐, 이러다 진짜 큰일 나는데?",당황,2,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,BF011
+BF0115,bff-motel-01,장난,w.base,2,대사,야… 친구한테 너무한 거 아냐?,당황,2,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,BF012
+BF0116,bff-motel-01,장난,w.base,2,대사,너 오늘 왜 이렇게 잘해?,당황,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF013
+BF0117,bff-motel-01,장난,w.base,3,대사,…진짜 그만 이겨. 이상해진단 말이야.,부끄러움,2,2,N,1,Y,B,2.5,1,,common,v1.1에서 옮김,BF014
+BF0118,bff-motel-01,장난,w.base,3,대사,"이런 얼굴, 너한테만 보여 주는 거야.",부끄러움,2,2,N,1,Y,B,2.5,1,,common,v1.1에서 옮김,BF015
+BF0119,bff-motel-01,장난,w.base,3,대사,"보지 마. 아니, 그냥… 봐도 돼.",부끄러움,2,2,N,2,Y,B,1.8,1,,common,v1.1에서 옮김,BF016
+BF0120,bff-motel-01,장난,l.first,1,대사,첫 판은 내 거. 출발 좋다~,도발,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0121,bff-motel-01,장난,l.first,1,대사,역시 손이 정직하다니까.,여유,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0122,bff-motel-01,장난,l.first,1,대사,벌써 표정 굳었어? 귀엽네.,도발,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0123,bff-motel-01,장난,l.first,1,대사,오늘 감 좋은데?,신남,1,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0124,bff-motel-01,장난,l.first,1,대사,집업 지키기 쉽겠는데?,도발,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0125,bff-motel-01,장난,l.first,1,대사,천천히 해. 비 오잖아.,여유,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0126,bff-motel-01,장난,l.first,2,대사,"휴, 이번엔 내가 먼저다.",안도,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0127,bff-motel-01,장난,l.first,2,대사,봤지? 아까는 실수였어.,신남,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0128,bff-motel-01,장난,l.first,2,대사,티셔츠는 못 가져가. 절대.,도발,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0129,bff-motel-01,장난,l.first,2,대사,"살 것 같다, 진짜.",안도,2,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0130,bff-motel-01,장난,l.first,2,대사,선취점이 이렇게 소중할 줄이야.,여유,2,1,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0131,bff-motel-01,장난,l.first,2,대사,"왜, 아까처럼 잘 안 되지?",도발,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0132,bff-motel-01,장난,l.first,2,대사,아쉬워? 티셔츠 속 궁금해서 미치겠지?,도발,2,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0133,bff-motel-01,장난,l.first,3,대사,…다행이다. 진짜로.,안도,2,2,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0134,bff-motel-01,장난,l.first,3,대사,보고 싶은 거 다 티 나.,도발,2,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0135,bff-motel-01,장난,l.first,3,대사,한 판 벌었다… 휴.,안도,2,2,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0136,bff-motel-01,장난,l.first,3,대사,그렇게 쳐다봐도 안 이겨져.,도발,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0137,bff-motel-01,장난,l.first,3,대사,이긴 건데 왜 내가 더 떨리지.,부끄러움,2,2,R,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0138,bff-motel-01,장난,l.first,3,대사,"조금만 더 버티면 돼, 나.",여유,2,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0139,bff-motel-01,장난,l.first,3,대사,이 차림인데 이겼어. 아쉽지? 많이.,도발,2,2,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0140,bff-motel-01,장난,l.first,3,대사,눈이 자꾸 아래로 가네? 다 보여.,도발,2,2,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0141,bff-motel-01,장난,l.first,3,대사,보고 싶어서 손 떨리는 거 다 보여.,도발,2,3,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0142,bff-motel-01,장난,l.first,3,대사,그렇게 보면 나 진짜 흥분한다?,도발,2,3,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0143,bff-motel-01,장난,l.equalize,1,대사,따라잡았다~ 이제 시작이지?,도발,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0144,bff-motel-01,장난,l.equalize,1,대사,1대1! 이래야 재밌지.,신남,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0145,bff-motel-01,장난,l.equalize,1,대사,한 판 앞섰다고 신났었지?,여유,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0146,bff-motel-01,장난,l.equalize,1,대사,웃음기 싹 사라졌네?,도발,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0147,bff-motel-01,장난,l.equalize,1,대사,"봐라, 안 진다고 했지.",오기,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0148,bff-motel-01,장난,l.equalize,1,대사,"자, 진짜 마지막 판이다.",신남,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0149,bff-motel-01,장난,l.equalize,2,대사,동점… 숨 좀 쉬겠다.,안도,2,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0150,bff-motel-01,장난,l.equalize,2,대사,"됐다, 원점이야!",신남,2,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0151,bff-motel-01,장난,l.equalize,2,대사,아까 그 자신감은 어디 두고 왔어?,도발,2,1,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0152,bff-motel-01,장난,l.equalize,2,대사,이제 진짜 집중한다.,오기,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0153,bff-motel-01,장난,l.equalize,2,대사,"아슬아슬했다, 방금.",안도,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0154,bff-motel-01,장난,l.equalize,2,대사,"마지막 판, 떨리지?",도발,2,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0155,bff-motel-01,장난,l.equalize,3,대사,…아직 안 끝났어. 다행이다.,안도,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0156,bff-motel-01,장난,l.equalize,3,대사,이번 판만은 절대 안 져.,오기,2,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0157,bff-motel-01,장난,l.equalize,3,대사,왜 이렇게 숨이 차지…,부끄러움,2,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0158,bff-motel-01,장난,l.equalize,3,대사,마지막이야. 자신 있어?,도발,2,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0159,bff-motel-01,장난,l.equalize,3,대사,"휴, 한 번은 막았다.",안도,2,2,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0160,bff-motel-01,장난,l.equalize,3,대사,끝까지 해 보자. 너랑이니까.,다정,2,2,R,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0161,bff-motel-01,장난,l.equalize,3,대사,이기면 뭐 해 줄 건데? 말해 봐.,도발,2,3,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0162,bff-motel-01,장난,l.clinch_sweep,1,대사,"2대0! 완벽하다, 나.",신남,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0163,bff-motel-01,장난,l.clinch_sweep,1,대사,집업은 내 거야. 영원히.,도발,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0164,bff-motel-01,장난,l.clinch_sweep,1,대사,너 오늘 컨디션 별로구나?,도발,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0165,bff-motel-01,장난,l.clinch_sweep,1,대사,이게 실력 차이라는 거야.,여유,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0166,bff-motel-01,장난,l.clinch_sweep,1,대사,깔끔하게 끝! 다시 할래?,신남,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0167,bff-motel-01,장난,l.clinch_sweep,1,대사,약 오르지? 얼굴 빨개졌어.,도발,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0168,bff-motel-01,장난,l.clinch_sweep,2,대사,휴… 이번 단계는 지켰다.,안도,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0169,bff-motel-01,장난,l.clinch_sweep,2,대사,완승! 아까 진 거 갚았다.,신남,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0170,bff-motel-01,장난,l.clinch_sweep,2,대사,티셔츠는 오늘 안 벗는 걸로~,도발,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0171,bff-motel-01,장난,l.clinch_sweep,2,대사,"봐, 정신 차리면 이렇다니까.",여유,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0172,bff-motel-01,장난,l.clinch_sweep,2,대사,아쉬워하는 얼굴 처음 본다.,도발,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0173,bff-motel-01,장난,l.clinch_sweep,2,대사,진짜 다행이다. 진짜로.,안도,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0174,bff-motel-01,장난,l.clinch_sweep,2,대사,오늘 밤엔 상상으로만 만족해.,도발,3,3,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0175,bff-motel-01,장난,l.clinch_sweep,3,대사,…지켰다. 끝까지.,안도,3,2,N,1,Y,A,1.2,1,,common,v1.2 신규,
+BF0176,bff-motel-01,장난,l.clinch_sweep,3,대사,아쉽지? 많이 아쉽지?,도발,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0177,bff-motel-01,장난,l.clinch_sweep,3,대사,휴우… 심장 터지는 줄.,안도,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0178,bff-motel-01,장난,l.clinch_sweep,3,대사,이긴 건데 얼굴은 왜 이렇게 뜨겁지…,부끄러움,3,2,N,1,Y,A,2.5,1,,common,v1.2 신규,
+BF0179,bff-motel-01,장난,l.clinch_sweep,3,대사,그렇게 쉽게 줄 줄 알았어?,도발,3,2,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0180,bff-motel-01,장난,l.clinch_sweep,3,대사,다음에 해. 오늘은 여기까지.,다정,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0181,bff-motel-01,장난,l.clinch_sweep,3,대사,더 보고 싶었지? 표정에 다 써 있어.,도발,3,2,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0182,bff-motel-01,장난,l.clinch_sweep,3,대사,"이 몸, 오늘은 못 가져가. 아쉽지?",도발,3,3,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0183,bff-motel-01,장난,l.clinch_sweep,3,대사,침대까지 가는 길은 아직 멀었어.,도발,3,3,R,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0184,bff-motel-01,장난,l.clinch_close,1,대사,결승은 내가 강하지!,신남,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0185,bff-motel-01,장난,l.clinch_close,1,대사,마지막에 쫄았지? 다 보였어.,도발,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0186,bff-motel-01,장난,l.clinch_close,1,대사,좋은 승부였어. 내가 이겼지만.,여유,3,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0187,bff-motel-01,장난,l.clinch_close,1,대사,아 짜릿해! 한 판 더 할래?,신남,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0188,bff-motel-01,장난,l.clinch_close,1,대사,"따라오긴 했는데, 거기까지.",도발,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0189,bff-motel-01,장난,l.clinch_close,2,대사,끝까지 갔다… 이겼다.,안도,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0190,bff-motel-01,장난,l.clinch_close,2,대사,마지막 판은 원래 내 거야.,신남,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0191,bff-motel-01,장난,l.clinch_close,2,대사,아까운 거 알아. 그래서 더 좋아.,도발,3,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0192,bff-motel-01,장난,l.clinch_close,2,대사,"다리 힘 풀린다, 진짜.",안도,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0193,bff-motel-01,장난,l.clinch_close,2,대사,따라온 건 칭찬해 줄게.,여유,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0194,bff-motel-01,장난,l.clinch_close,3,대사,…이겼다. 끝까지 지켰어.,안도,3,2,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0195,bff-motel-01,장난,l.clinch_close,3,대사,"마지막 판, 나 손 떨렸어.",부끄러움,3,2,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0196,bff-motel-01,장난,l.clinch_close,3,대사,끝까지 와서 놓치니까 아깝지?,도발,3,2,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0197,bff-motel-01,장난,l.clinch_close,3,대사,휴… 진짜 마지막이었어.,안도,3,2,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0198,bff-motel-01,장난,l.clinch_close,3,대사,…너 진짜 끝까지 오더라.,다정,3,2,R,1,Y,C,1.7,1,,common,v1.2 신규,
+BF0199,bff-motel-01,장난,l.clinch_comeback,1,대사,"역전이다! 봤냐, 이게 나야.",신남,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0200,bff-motel-01,장난,l.clinch_comeback,1,대사,1대0에서 웃던 사람 누구더라?,도발,3,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0201,bff-motel-01,장난,l.clinch_comeback,1,대사,뒤집었다! 오늘 나 좀 치네.,신남,3,1,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0202,bff-motel-01,장난,l.clinch_comeback,1,대사,"김칫국 마시더니, 쌤통이다.",도발,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0203,bff-motel-01,장난,l.clinch_comeback,1,대사,역전승이 제일 맛있다니까.,여유,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0204,bff-motel-01,장난,l.clinch_comeback,2,대사,"역전! 와, 나 방금 소름 돋았어.",신남,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0205,bff-motel-01,장난,l.clinch_comeback,2,대사,졌다고 생각했는데… 살았다.,안도,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0206,bff-motel-01,장난,l.clinch_comeback,2,대사,다 이긴 줄 알았지? 아쉽게 됐네.,도발,3,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0207,bff-motel-01,장난,l.clinch_comeback,2,대사,이게 우정의 힘이다!,신남,3,1,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0208,bff-motel-01,장난,l.clinch_comeback,2,대사,"휴, 진짜 끝난 줄 알았어.",안도,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0209,bff-motel-01,장난,l.clinch_comeback,3,대사,…뒤집었다. 나 진짜 대단하다.,안도,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0210,bff-motel-01,장난,l.clinch_comeback,3,대사,다 보일 뻔했는데… 휴.,부끄러움,3,2,N,1,Y,A,1.5,1,,common,v1.2 신규,
+BF0211,bff-motel-01,장난,l.clinch_comeback,3,대사,막판에 방심했지? 귀엽게.,도발,3,2,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0212,bff-motel-01,장난,l.clinch_comeback,3,대사,심장이 아직도 쿵쾅거려.,안도,3,2,N,1,Y,A,1.8,1,,common,v1.2 신규,
+BF0213,bff-motel-01,장난,l.clinch_comeback,3,대사,역전승! 오늘은 내가 지켰다.,신남,3,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0214,bff-motel-01,장난,l.clinch_comeback,3,대사,"다 벗길 뻔했지? 그 표정, 오늘 밤 꿈에 나오겠다.",도발,3,3,N,1,Y,A,3.1,1,,common,v1.2 신규,
+BF0215,bff-motel-01,장난,l.base,1,대사,그렇지! 역시 너는 너야.,도발,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF017
+BF0216,bff-motel-01,장난,l.base,1,대사,십 년 봤는데 그걸 모를까 봐?,도발,1,1,N,2,Y,B,2.0,1,,common,v1.1에서 옮김,BF018
+BF0217,bff-motel-01,장난,l.base,1,대사,약 오르지? 표정 웃기다.,도발,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF019
+BF0218,bff-motel-01,장난,l.base,2,대사,"휴, 살았다. 이제 내 차례야.",안도,2,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF020
+BF0219,bff-motel-01,장난,l.base,2,대사,"봐, 결국 내가 이긴다니까.",안도,2,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF021
+BF0220,bff-motel-01,장난,l.base,2,대사,아까 그 기세 어디 갔어?,안도,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF022
+BF0221,bff-motel-01,장난,l.base,3,대사,아직 안 끝났어. 쉽게는 안 줘.,안도,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,BF023
+BF0222,bff-motel-01,장난,l.base,3,대사,그렇게 보고 싶었어? 아깝네~,안도,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,BF024
+BF0223,bff-motel-01,장난,l.base,3,대사,…이번 건 진짜 다행이다.,안도,2,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF025
+BF0224,bff-motel-01,장난,f.hot,0,대사,"잠깐, 너 몰래 연습했지?",놀람,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF029
+BF0225,bff-motel-01,장난,f.hot,0,대사,{연승}연승? 나 지금 좀 무서운데.,놀람,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,BF030
+BF0226,bff-motel-01,장난,f.hot,0,대사,너 내 손 보고 있지? 다 알아.,놀람,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF031
+BF0227,bff-motel-01,장난,f.hot,1,대사,"잠깐, 몇 판째야 이게?",놀람,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0228,bff-motel-01,장난,f.hot,1,대사,너 오늘 손에 뭐 붙었어?,놀람,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0229,bff-motel-01,장난,f.hot,1,대사,"이건 실력 아니야. 운이야, 운.",분함,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0230,bff-motel-01,장난,f.hot,1,대사,한 번만 져 줘. 딱 한 번만.,당황,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0231,bff-motel-01,장난,f.hot,1,대사,이러다 오늘 다 털리겠는데?,당황,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0232,bff-motel-01,장난,f.hot,2,대사,계속 지니까 이제 무서워…,당황,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0233,bff-motel-01,장난,f.hot,2,대사,"야, 숨 좀 쉬자. 연속은 반칙이야.",당황,2,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0234,bff-motel-01,장난,f.hot,2,대사,너 내 손 읽는 거 맞지?,놀람,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0235,bff-motel-01,장난,f.hot,2,대사,오늘 운이 다 너한테 갔나 봐.,분함,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0236,bff-motel-01,장난,f.hot,2,대사,제발 한 번만… 응?,당황,2,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0237,bff-motel-01,장난,f.hot,2,대사,이러다 진짜 알몸 되겠어… 책임질 거야?,부끄러움,2,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0238,bff-motel-01,장난,f.hot,3,대사,…이렇게 계속 지면 나 어떡해.,부끄러움,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0239,bff-motel-01,장난,f.hot,3,대사,너 오늘 왜 이렇게 안 봐줘?,분함,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0240,bff-motel-01,장난,f.hot,3,대사,"연속으로 지는 얼굴, 그만 봐.",부끄러움,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0241,bff-motel-01,장난,f.hot,3,대사,…혹시 이게 다 계획이었어?,놀람,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0242,bff-motel-01,장난,f.hot,3,대사,봐줄 생각은 아예 없구나.,부끄러움,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0243,bff-motel-01,장난,f.hot,3,대사,계속 이기면… 나 진짜 남는 게 없어.,부끄러움,2,2,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0244,bff-motel-01,장난,f.hot,3,대사,계속 이기는 너 보니까… 나 좀 이상해져.,부끄러움,2,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0245,bff-motel-01,장난,f.cold,0,대사,오늘 운은 내가 다 가져왔나 봐.,신남,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,BF032
+BF0246,bff-motel-01,장난,f.cold,0,대사,계속 져 줄 거면 고맙고.,신남,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF033
+BF0247,bff-motel-01,장난,f.cold,0,대사,"야, 정신 차려. 재미없잖아.",신남,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF034
+BF0248,bff-motel-01,장난,f.cold,1,대사,오늘 내가 좀 되는 날인가 봐.,신남,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0249,bff-motel-01,장난,f.cold,1,대사,너 괜찮아? 손이 굳었는데?,도발,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0250,bff-motel-01,장난,f.cold,1,대사,연승 중이다~ 막아 봐.,신남,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0251,bff-motel-01,장난,f.cold,1,대사,이러다 집업 평생 안 벗겠다.,여유,1,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0252,bff-motel-01,장난,f.cold,1,대사,응원해 줄까? 힘내라~,도발,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0253,bff-motel-01,장난,f.cold,2,대사,나 이제 질 것 같지가 않아.,신남,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0254,bff-motel-01,장난,f.cold,2,대사,흐름 탔다. 이제 안 놔줘.,신남,2,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0255,bff-motel-01,장난,f.cold,2,대사,"어쩌지, 너무 쉬운데.",도발,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0256,bff-motel-01,장난,f.cold,2,대사,너 혹시 일부러 져 주는 거야?,여유,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0257,bff-motel-01,장난,f.cold,2,대사,계속 이러면 나 우쭐해진다?,여유,2,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0258,bff-motel-01,장난,f.cold,2,대사,티셔츠 벗기고 싶어서 안달 난 얼굴이네.,도발,2,2,N,1,Y,B,2.8,1,,common,v1.2 신규,
+BF0259,bff-motel-01,장난,f.cold,3,대사,…이대로면 오늘 내가 이기겠다.,안도,2,2,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0260,bff-motel-01,장난,f.cold,3,대사,연승이니까 봐주는 건 없어.,도발,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0261,bff-motel-01,장난,f.cold,3,대사,"아쉬운 얼굴, 은근 귀엽다.",도발,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0262,bff-motel-01,장난,f.cold,3,대사,"휴, 운이 내 편이라 다행이야.",안도,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0263,bff-motel-01,장난,f.cold,3,대사,그렇게 보고 싶으면 이겨 봐.,도발,2,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0264,bff-motel-01,장난,f.cold,3,대사,보고 싶으면 더 간절하게 해 봐.,도발,2,3,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0265,bff-motel-01,장난,f.break_hot,1,대사,드디어! 연승 끊었다!,신남,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0266,bff-motel-01,장난,f.break_hot,1,대사,봤지? 계속 질 리가 없잖아.,오기,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0267,bff-motel-01,장난,f.break_hot,1,대사,하… 이제야 숨 좀 쉬겠다.,안도,3,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0268,bff-motel-01,장난,f.break_hot,1,대사,연승 끝~ 아쉬워?,도발,3,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0269,bff-motel-01,장난,f.break_hot,1,대사,기세는 이제 내 거야.,신남,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0270,bff-motel-01,장난,f.break_hot,2,대사,끊었다…! 진짜 끊었어!,신남,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0271,bff-motel-01,장난,f.break_hot,2,대사,"휴, 이대로 다 벗는 줄 알았어.",안도,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0272,bff-motel-01,장난,f.break_hot,2,대사,너 너무 신났었지? 반성해.,도발,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0273,bff-motel-01,장난,f.break_hot,2,대사,이게 버티는 사람의 힘이야.,오기,3,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0274,bff-motel-01,장난,f.break_hot,2,대사,드디어 이겼다… 눈물 날 뻔.,안도,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0275,bff-motel-01,장난,f.break_hot,3,대사,…드디어 한 번 이겼다.,안도,3,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0276,bff-motel-01,장난,f.break_hot,3,대사,연승은 여기까지야. 알았지?,도발,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0277,bff-motel-01,장난,f.break_hot,3,대사,이제 좀 덜 부끄럽다…,부끄러움,3,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0278,bff-motel-01,장난,f.break_hot,3,대사,끝까지 지기만 할 줄 알았지?,오기,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0279,bff-motel-01,장난,f.break_hot,3,대사,휴… 손 떨리는 거 이제 멈췄다.,안도,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0280,bff-motel-01,장난,f.break_cold,1,대사,"아, 연승 끊겼다…",분함,3,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0281,bff-motel-01,장난,f.break_cold,1,대사,좋았는데! 왜 하필 지금이야.,분함,3,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0282,bff-motel-01,장난,f.break_cold,1,대사,드디어 이겼네? 축하는 안 해 줘.,분함,3,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0283,bff-motel-01,장난,f.break_cold,1,대사,한 번 이긴 걸로 신나지 마.,분함,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0284,bff-motel-01,장난,f.break_cold,1,대사,"어쭈, 살아났네?",놀람,3,1,N,1,Y,B,1.2,1,,common,v1.2 신규,
+BF0285,bff-motel-01,장난,f.break_cold,2,대사,흐름 끊겼다… 아 불안해.,당황,3,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0286,bff-motel-01,장난,f.break_cold,2,대사,계속 이길 줄 알았는데…,당황,3,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0287,bff-motel-01,장난,f.break_cold,2,대사,이제 정신 차렸어? 늦었거든?,오기,3,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0288,bff-motel-01,장난,f.break_cold,2,대사,왜 하필 지금 살아나는데…,당황,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0289,bff-motel-01,장난,f.break_cold,2,대사,기세 뺏겼다… 진짜 싫다.,분함,3,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0290,bff-motel-01,장난,f.break_cold,3,대사,…방심했다. 진짜로.,부끄러움,3,2,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0291,bff-motel-01,장난,f.break_cold,3,대사,연승하다 지니까 더 창피해.,부끄러움,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0292,bff-motel-01,장난,f.break_cold,3,대사,다 이긴 흐름이었는데…,당황,3,2,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0293,bff-motel-01,장난,f.break_cold,3,대사,너 이제부터 진짜 하는 거야?,놀람,3,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0294,bff-motel-01,장난,f.break_cold,3,대사,…이러면 또 떨리잖아.,부끄러움,3,2,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0295,bff-motel-01,장난,f.break_cold,3,대사,하필 이 차림에서 지다니… 너 일부러 그랬지?,부끄러움,3,3,N,1,Y,B,2.9,1,,common,v1.2 신규,
+BF0296,bff-motel-01,장난,d.normal,0,대사,"따라 하지 마, 너 진짜.",의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,BF026
+BF0297,bff-motel-01,장난,d.normal,0,대사,"이것도 통하네, 우리.",의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,BF027
+BF0298,bff-motel-01,장난,d.normal,0,대사,다시. 이번엔 다르게 내.,의아,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF028
+BF0299,bff-motel-01,장난,d.normal,1,대사,역시 우린 통한다니까.,의아,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0300,bff-motel-01,장난,d.normal,1,대사,또 같은 거 냈어? 웃기다.,신남,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0301,bff-motel-01,장난,d.normal,1,대사,"생각하는 게 똑같네, 우리.",다정,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0302,bff-motel-01,장난,d.normal,2,대사,같은 걸 내면 어떡해…,당황,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0303,bff-motel-01,장난,d.normal,2,대사,다시! 이번엔 진짜 따로 내.,오기,2,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0304,bff-motel-01,장난,d.normal,2,대사,너랑은 이게 문제야. 너무 통해.,의아,2,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0305,bff-motel-01,장난,d.normal,3,대사,…같은 거 냈네. 다행인 건가.,부끄러움,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0306,bff-motel-01,장난,d.normal,3,대사,비긴 거 맞지? 한숨 돌렸다.,안도,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0307,bff-motel-01,장난,d.normal,3,대사,"너랑 나, 진짜 너무 똑같다.",다정,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0308,bff-motel-01,장난,d.normal,3,대사,비겼으니까… 이대로 조금만 더 봐도 돼.,다정,2,2,R,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0309,bff-motel-01,장난,d.decider,0,대사,결승에서 비기냐… 심장 아파.,당황,3,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0310,bff-motel-01,장난,d.decider,0,대사,한 번 더. 진짜 마지막이야.,오기,3,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0311,bff-motel-01,장난,d.decider,0,대사,"이 긴장감 뭐야, 진짜.",놀람,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0312,bff-motel-01,장난,d.decider,0,대사,같은 거 내지 마. 제발.,당황,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0313,bff-motel-01,장난,d.decider,0,대사,숨 멈추는 줄 알았네.,안도,3,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0314,bff-motel-01,장난,d.decider,0,대사,"숨소리 거칠어진 거 너야, 나야?",도발,3,3,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0315,bff-motel-01,장난,d.chain,0,대사,또?! 우리 텔레파시 있냐?,놀람,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0316,bff-motel-01,장난,d.chain,0,대사,이쯤 되면 운명 아니야?,다정,1,1,R,1,Y,C,1.7,1,,common,v1.2 신규,
+BF0317,bff-motel-01,장난,d.chain,0,대사,"몇 번째야, 이거. 웃겨 죽겠다.",신남,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0318,bff-motel-01,장난,d.chain,0,대사,따라 하지 말라고 몇 번 말해!,분함,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0319,bff-motel-01,장난,d.chain,0,대사,…너 내 마음 다 읽지?,부끄러움,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0320,bff-motel-01,장난,d.chain,0,대사,손까지 똑같으면… 몸도 잘 맞으려나.,부끄러움,1,3,R,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0321,bff-motel-01,장난,w.sudden,0,대사,한 판으로 끝내자더니… 졌네.,분함,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0322,bff-motel-01,장난,w.sudden,0,대사,단판 승부에서 지는 게 제일 아파.,분함,3,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0323,bff-motel-01,장난,w.sudden,0,대사,너 이런 거에 강하구나…,놀람,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0324,bff-motel-01,장난,w.sudden,0,대사,…알았어. 깔끔하게 인정.,부끄러움,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0325,bff-motel-01,장난,l.sudden,0,대사,단판은 내 거지!,신남,3,1,N,1,Y,A,1.2,1,,common,v1.2 신규,
+BF0326,bff-motel-01,장난,l.sudden,0,대사,한 판으로 끝내자며? 끝났네~,도발,3,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0327,bff-motel-01,장난,l.sudden,0,대사,"휴, 단판이라 다행이다.",안도,3,1,N,1,Y,A,1.7,1,,common,v1.2 신규,
+BF0328,bff-motel-01,장난,l.sudden,0,대사,급하게 가면 이렇게 된다니까.,여유,3,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0329,bff-motel-01,장난,w.bonus,0,대사,보너스까지 가져가? 욕심쟁이.,분함,1,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0330,bff-motel-01,장난,w.bonus,0,대사,…그 사진은 너만 봐.,부끄러움,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0331,bff-motel-01,장난,w.bonus,0,대사,한 판 더 하자는 게 이거였어?,놀람,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0332,bff-motel-01,장난,w.bonus,0,대사,"알았어, 특별히 보여 준다.",부끄러움,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0333,bff-motel-01,장난,w.bonus,0,대사,"…이 사진, 혼자 볼 때만 꺼내 봐.",부끄러움,1,2,R,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0334,bff-motel-01,장난,w.bonus,0,대사,"이 포즈, 너 보라고 찍은 거야. 너만.",부끄러움,1,3,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0335,bff-motel-01,장난,l.bonus,0,대사,욕심부리다 이렇게 된다~,도발,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0336,bff-motel-01,장난,l.bonus,0,대사,보너스는 없어. 아쉽지?,도발,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0337,bff-motel-01,장난,l.bonus,0,대사,한 판 더는 내가 이겼다!,신남,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0338,bff-motel-01,장난,l.bonus,0,대사,다음 단계나 신경 써.,여유,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0339,bff-motel-01,장난,l.bonus,0,대사,보너스는 상상으로 대신해. 야한 걸로.,도발,1,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0340,bff-motel-01,장난,g.start,0,대사,"야, 비 그칠 때까지 이거나 하자.",여유,1,1,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,BF001
+BF0341,bff-motel-01,장난,g.start,0,대사,우리 이런 거 하는 거 처음이지?,여유,1,1,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,BF002
+BF0342,bff-motel-01,장난,g.start,0,대사,"{닉네임}, 봐주는 거 없다?",여유,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,BF003
+BF0343,bff-motel-01,장난,g.start,0,대사,비 그칠 때까지만이야. 진짜로.,여유,1,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0344,bff-motel-01,장난,g.start,0,대사,"모텔까지 와서 할 게 이거냐, 우리.",신남,1,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0345,bff-motel-01,장난,g.start,0,대사,지는 사람이 약속 지키기. 알지?,도발,1,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0346,bff-motel-01,장난,g.start,0,대사,"둘만 있으니까 좀 어색하다, 그치?",부끄러움,1,1,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0347,bff-motel-01,장난,g.bluff,0,대사,나 주먹 낸다. 진짜야.,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,BF004
+BF0348,bff-motel-01,장난,g.bluff,0,대사,너 맨날 가위 내잖아. 알아.,도발,1,1,N,1,Y,B,1.8,1,,rps,v1.1에서 옮김,BF005
+BF0349,bff-motel-01,장난,g.bluff,0,대사,이번엔 보. 친구끼리 거짓말 안 해.,도발,1,1,N,1,Y,B,2.3,1,,rps,v1.1에서 옮김,BF006
+BF0350,bff-motel-01,장난,g.bluff,0,대사,표정 다 보여. 뭐 낼지.,도발,1,2,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,BF007
+BF0351,bff-motel-01,장난,g.bluff,1,대사,주먹. 주먹 낸다. 믿어.,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.2 신규,
+BF0352,bff-motel-01,장난,g.bluff,1,대사,나 가위 낼 거야~ 아마도?,여유,1,1,N,1,Y,B,1.7,1,,rps,v1.2 신규,
+BF0353,bff-motel-01,장난,g.bluff,2,대사,"이번엔… 보. 진짜야, 진짜.",당황,2,1,N,1,Y,B,1.7,1,,rps,v1.2 신규,
+BF0354,bff-motel-01,장난,g.bluff,2,대사,내 손 보지 마. 얼굴도 보지 마.,당황,2,1,N,1,Y,B,2.0,1,,rps,v1.2 신규,
+BF0355,bff-motel-01,장난,g.bluff,2,대사,가위 낸다고 하면 믿을 거야?,도발,2,1,N,1,Y,B,2.0,1,,rps,v1.2 신규,
+BF0356,bff-motel-01,장난,g.bluff,2,대사,주먹 낼게. 이기면 내가 벗겨 줄 수도 있고.,도발,2,3,N,1,Y,B,2.8,1,,rps,v1.2 신규,
+BF0357,bff-motel-01,장난,g.bluff,3,대사,…주먹 낼 거야. 그러니까 봐줘.,부끄러움,2,2,N,1,Y,B,2.0,1,,rps,v1.2 신규,
+BF0358,bff-motel-01,장난,g.bluff,3,대사,보 낼게. 이번만 믿어 줘.,부끄러움,2,2,N,1,Y,B,1.7,1,,rps,v1.2 신규,
+BF0359,bff-motel-01,장난,g.bluff,3,대사,나 뭐 낼지 알면… 모른 척해 줘.,부끄러움,2,2,N,1,Y,B,2.0,1,,rps,v1.2 신규,
+BF0360,bff-motel-01,장난,g.bluff,3,대사,보 낼게. 손바닥만 봐. 다른 데 말고.,도발,2,2,N,1,Y,B,2.3,1,,rps,v1.2 신규,
+BF0361,bff-motel-01,장난,g.bluff,3,대사,가위 낼게… 이번엔 네가 벗어 볼래?,부끄러움,2,3,N,1,Y,B,2.3,1,,rps,v1.2 신규,
+BF0362,bff-motel-01,장난,g.idle,0,대사,뭐 해? 졸려?,의아,1,1,N,1,Y,B,0.9,1,,common,v1.1에서 옮김,BF035
+BF0363,bff-motel-01,장난,g.idle,0,대사,고민해 봤자 내가 이겨.,의아,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,BF036
+BF0364,bff-motel-01,장난,g.idle,0,대사,…왜 그렇게 쳐다봐.,의아,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,BF037
+BF0365,bff-motel-01,장난,g.idle,1,대사,고민할 거면 빨리 해. 비 그친다.,도발,1,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0366,bff-motel-01,장난,g.idle,1,대사,"야, 자는 거 아니지?",의아,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0367,bff-motel-01,장난,g.idle,2,대사,…왜 아무것도 안 내?,당황,2,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0368,bff-motel-01,장난,g.idle,2,대사,뜸 들이지 마. 더 떨려.,당황,2,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0369,bff-motel-01,장난,g.idle,2,대사,뭘 그렇게 오래 봐? 티셔츠 뚫어지겠다.,도발,2,3,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0370,bff-motel-01,장난,g.idle,3,대사,…그렇게 보고만 있을 거야?,부끄러움,2,2,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0371,bff-motel-01,장난,g.idle,3,대사,빨리 골라. 나 추워.,부끄러움,2,2,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0372,bff-motel-01,장난,g.idle,3,대사,말없이 보니까 더 부끄럽잖아.,부끄러움,2,2,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0373,bff-motel-01,장난,g.idle,3,대사,추워… 빨리 해. 아니면 와서 데워 주든가.,도발,2,2,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0374,bff-motel-01,장난,g.idle,3,대사,가만히 보고만 있으니까… 몸이 더 달아올라.,부끄러움,2,3,N,1,Y,B,2.9,1,,common,v1.2 신규,
+BF0375,bff-motel-01,장난,g.timeout,0,대사,시간 끝! 대신 골라 줬다.,도발,1,1,N,1,Y,B,1.7,1,,common,v1.2 신규,
+BF0376,bff-motel-01,장난,g.timeout,0,대사,멍 때리면 내가 정해 준다~,도발,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0377,bff-motel-01,장난,g.timeout,0,대사,손이 안 나와? 그럼 운에 맡겨.,여유,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0378,bff-motel-01,장난,g.timeout,0,대사,…긴장했구나? 귀엽네.,도발,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0379,bff-motel-01,장난,g.continue1,0,대사,또 해? 끈질긴 건 여전하네.,여유,1,2,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF040
+BF0380,bff-motel-01,장난,g.continue1,0,대사,좋아. 끝까지 상대해 준다.,여유,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF041
+BF0381,bff-motel-01,장난,g.continue1,0,대사,"그래, 이래야 너답지.",여유,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,BF042
+BF0382,bff-motel-01,장난,g.continue1,0,대사,"한 번 더? 그래, 해 줄게.",여유,1,1,N,1,Y,B,1.5,1,,common,v1.2 신규,
+BF0383,bff-motel-01,장난,g.continue1,0,대사,"포기 안 하는 거, 그건 인정.",다정,1,1,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0384,bff-motel-01,장난,g.continue2,0,대사,또? 너 진짜 독하다.,놀람,1,1,N,1,Y,B,1.4,1,,common,v1.2 신규,
+BF0385,bff-motel-01,장난,g.continue2,0,대사,두 번째야. 이번엔 진짜 끝내.,도발,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0386,bff-motel-01,장난,g.continue2,0,대사,이렇게까지 하는 거 보면… 좀 감동인데?,다정,1,1,R,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0387,bff-motel-01,장난,g.continue2,0,대사,"끈질기긴. 좋아, 마지막이다.",오기,1,2,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0388,bff-motel-01,장난,g.ceiling,0,대사,"됐어, 이번만 넘어가 줄게. 친구니까.",다정,1,1,N,1,Y,B,2.5,1,,common,v1.1에서 옮김,BF038
+BF0389,bff-motel-01,장난,g.ceiling,0,대사,불쌍해서 봐준다. 갚아라?,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF039
+BF0390,bff-motel-01,장난,g.ceiling,0,대사,…세 번이나 졌는데 내가 미안해지잖아.,다정,1,1,N,1,Y,B,2.6,1,,common,v1.2 신규,
+BF0391,bff-motel-01,장난,g.ceiling,0,대사,"됐어, 넘어가. 대신 오늘 일은 비밀.",부끄러움,1,1,N,1,Y,B,2.3,1,,common,v1.2 신규,
+BF0392,bff-motel-01,장난,g.skip_watch,0,대사,게임 안 하고 그냥 보겠다고?,놀람,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0393,bff-motel-01,장난,g.skip_watch,0,대사,치사하게 그러기야? …알았어.,부끄러움,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0394,bff-motel-01,장난,g.skip_watch,0,대사,"그렇게 급했어? 웃긴다, 진짜.",도발,1,1,N,1,Y,B,2.0,1,,common,v1.2 신규,
+BF0395,bff-motel-01,장난,g.final_before,3,대사,"…이제 그냥 친구는 아니겠다, 우리.",부끄러움,2,2,N,2,Y,A,2.3,1,,common,v1.1에서 옮김,BF049
+BF0396,bff-motel-01,장난,g.final_before,3,대사,여기까지야. 오늘은 진짜로.,부끄러움,2,2,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,BF050
+BF0397,bff-motel-01,장난,g.final_before,3,대사,눈 감으라고 해도 안 감을 거지?,부끄러움,2,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,BF051
+BF0398,bff-motel-01,장난,g.final_before,3,대사,…이렇게 가까이 있는 거 처음이다.,다정,2,2,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0399,bff-motel-01,장난,g.final_before,3,대사,말 좀 해 봐. 조용하니까 더 떨려.,부끄러움,2,2,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0400,bff-motel-01,장난,g.final_before,3,대사,…가까이 와. 이번엔 안 도망갈게.,다정,2,2,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0401,bff-motel-01,장난,g.final_before,3,대사,친구로 보는 건 오늘이 마지막이야.,다정,2,2,N,1,Y,A,2.5,1,,common,v1.2 신규,
+BF0402,bff-motel-01,장난,g.final_before,3,대사,만져 보고 싶은 얼굴이네. …아직은 안 돼.,도발,2,2,R,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0403,bff-motel-01,장난,g.final_before,3,대사,오늘 밤엔… 친구 말고 여자로 봐 줘.,다정,2,3,N,1,Y,A,2.3,1,,common,v1.2 신규,
+BF0404,bff-motel-01,장난,g.final_before,3,대사,심장 소리 들려? 너 때문에 이래.,부끄러움,2,3,R,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0405,bff-motel-01,장난,g.end_win,0,대사,다음엔 무조건 내가 이겨.,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,BF052
+BF0406,bff-motel-01,장난,g.end_win,0,대사,"오늘 일, 아무한테도 말하지 마.",다정,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,BF053
+BF0407,bff-motel-01,장난,g.end_win,0,대사,비 그쳤다. …조금만 더 있다 갈래?,다정,1,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0408,bff-motel-01,장난,g.end_win,0,대사,너랑 이런 날이 올 줄은 몰랐어.,다정,1,1,N,1,Y,B,2.1,1,,common,v1.2 신규,
+BF0409,bff-motel-01,장난,g.end_win,0,대사,다음엔… 이 다음까지 갈지도 몰라.,도발,1,2,R,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0410,bff-motel-01,장난,g.end_win,0,대사,"오늘 본 거, 꿈에서 마저 봐.",도발,1,3,N,1,Y,B,1.8,1,,common,v1.2 신규,
+BF0411,bff-motel-01,장난,g.end_lose,0,대사,이번엔 내가 이겼다. …아쉬워?,아쉬움,1,1,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,BF054
+BF0412,bff-motel-01,장난,g.end_lose,0,대사,"다음엔 이거 말고, 다른 걸로 붙자.",아쉬움,1,1,N,2,Y,A,2.3,1,,common,v1.1에서 옮김,BF055
+BF0413,bff-motel-01,장난,g.end_lose,0,대사,우산 하나뿐인데… 같이 쓸래?,아쉬움,1,1,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,BF056
+BF0414,bff-motel-01,장난,g.end_lose,1,대사,벌써 가? 한 단계도 못 깼는데.,도발,1,1,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0415,bff-motel-01,장난,g.end_lose,1,대사,집업 하나도 못 벗기고 가네~,도발,1,2,N,1,Y,A,2.0,1,,common,v1.2 신규,
+BF0416,bff-motel-01,장난,g.end_lose,2,대사,티셔츠는 다음 기회에. 다음이 있다면.,여유,2,1,N,1,Y,A,2.6,1,,common,v1.2 신규,
+BF0417,bff-motel-01,장난,g.end_lose,2,대사,아깝다. 조금만 더 했으면 몰라.,도발,2,1,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0418,bff-motel-01,장난,g.end_lose,3,대사,…다음엔 진짜 다 보여 줄지도.,부끄러움,2,2,R,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0419,bff-motel-01,장난,g.end_lose,3,대사,여기까지 와서 가는 거야? …바보.,아쉬움,2,2,N,1,Y,A,2.1,1,,common,v1.2 신규,
+BF0420,bff-motel-01,장난,g.end_lose,3,대사,다 벗기기 직전이었는데. 밤새 생각나겠다?,도발,2,3,N,1,Y,A,2.9,1,,common,v1.2 신규,
+BF0421,bff-motel-01,장난,m.first_meet,0,기억 대사,처음이지? 규칙은 간단해. 지면 벗기.,도발,1,2,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0422,bff-motel-01,장난,m.first_meet,0,기억 대사,너랑 이런 걸 하게 될 줄이야.,부끄러움,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0423,bff-motel-01,장난,m.first_meet,0,기억 대사,긴장돼? 나도 좀 그래.,부끄러움,1,1,N,1,Y,C,1.5,1,,common,v1.2 신규,
+BF0424,bff-motel-01,장난,m.back_won,0,기억 대사,지난번엔 그냥 운이었어. 인정 못 해.,도발,1,1,N,1,Y,C,2.5,1,,common,v1.1에서 옮김,BF057
+BF0425,bff-motel-01,장난,m.back_won,0,기억 대사,또 왔네. 기다린 거 아니거든?,도발,1,1,N,1,Y,C,2.0,1,,common,v1.1에서 옮김,BF058
+BF0426,bff-motel-01,장난,m.back_won,0,기억 대사,지난번에 다 봤으면서 또 왔어?,부끄러움,1,2,N,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0427,bff-motel-01,장난,m.back_won,0,기억 대사,오늘은 다르다. 연습했거든.,오기,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0428,bff-motel-01,장난,m.back_won,0,기억 대사,"지난번에 본 거, 혼자 몇 번이나 떠올렸어?",도발,1,2,N,1,Y,C,2.8,1,,common,v1.2 신규,
+BF0429,bff-motel-01,장난,m.back_won,0,기억 대사,또 보고 싶어서 왔구나. 솔직해서 좋아.,도발,1,3,N,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0430,bff-motel-01,장난,m.back_lost,0,기억 대사,설욕하러 왔냐? 귀엽네.,도발,1,1,N,1,Y,C,1.7,1,,common,v1.1에서 옮김,BF059
+BF0431,bff-motel-01,장난,m.back_lost,0,기억 대사,지난번처럼 쉽게 끝날걸?,도발,1,1,N,1,Y,C,1.8,1,,common,v1.1에서 옮김,BF060
+BF0432,bff-motel-01,장난,m.back_lost_s1,0,기억 대사,지난번엔 집업도 못 벗기고 갔지?,도발,1,2,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0433,bff-motel-01,장난,m.back_lost_s1,0,기억 대사,1단계에서 도망간 사람 왔네~,도발,1,1,N,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0434,bff-motel-01,장난,m.back_lost_s1,0,기억 대사,오늘은 집업 정도는 벗겨 봐.,여유,1,2,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0435,bff-motel-01,장난,m.back_lost_s2,0,기억 대사,지난번엔 티셔츠 앞에서 멈췄지.,도발,1,1,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0436,bff-motel-01,장난,m.back_lost_s2,0,기억 대사,"거의 다 왔었는데, 아깝지?",여유,1,1,N,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0437,bff-motel-01,장난,m.back_lost_s2,0,기억 대사,오늘은 거기 넘을 수 있겠어?,도발,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0438,bff-motel-01,장난,m.back_lost_s3,0,기억 대사,지난번에 마지막에서 갔잖아… 왜?,아쉬움,1,1,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0439,bff-motel-01,장난,m.back_lost_s3,0,기억 대사,거기서 멈추니까 나 좀 서운했어.,다정,1,1,R,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0440,bff-motel-01,장난,m.back_lost_s3,0,기억 대사,오늘은 끝까지 올 거지?,다정,1,1,N,1,Y,C,1.7,1,,common,v1.2 신규,
+BF0441,bff-motel-01,장난,m.back_lost_s3,0,기억 대사,마지막 한 겹 앞에서 도망갔지? 오늘은 끝까지 와.,도발,1,3,N,1,Y,C,3.2,1,,common,v1.2 신규,
+BF0442,bff-motel-01,장난,m.back_long,0,기억 대사,"야, 어디 갔다 왔어? 연락도 없이.",분함,1,1,N,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0443,bff-motel-01,장난,m.back_long,0,기억 대사,오랜만이다. …보고 싶었던 건 아니고.,부끄러움,1,1,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0444,bff-motel-01,장난,m.back_long,0,기억 대사,잊은 줄 알았잖아. 너무하네.,아쉬움,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0445,bff-motel-01,장난,m.back_sameday,0,기억 대사,또 왔어? 오늘만 몇 번째야.,놀람,1,1,N,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0446,bff-motel-01,장난,m.back_sameday,0,기억 대사,너 오늘 나한테 진심이구나.,도발,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0447,bff-motel-01,장난,m.back_sameday,0,기억 대사,질리지도 않냐? …나도 안 질리지만.,다정,1,1,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0448,bff-motel-01,장난,m.clear_3,0,기억 대사,벌써 세 번째 완주야. 나 좀 억울해.,분함,1,1,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0449,bff-motel-01,장난,m.clear_3,0,기억 대사,세 번이나 다 봤으면서 또 보고 싶어?,부끄러움,1,2,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0450,bff-motel-01,장난,m.clear_10,0,기억 대사,열 번째야. 이제 나보다 날 더 잘 알겠다.,다정,1,1,N,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0451,bff-motel-01,장난,m.clear_10,0,기억 대사,"열 번이나 졌는데도 안 질려, 나.",다정,1,1,N,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0452,bff-motel-01,장난,m.clear_30,0,기억 대사,서른 번째… 우리 이거 기념해야 되는 거 아니야?,신남,1,1,R,1,Y,C,3.1,1,,common,v1.2 신규,
+BF0453,bff-motel-01,장난,m.clear_30,0,기억 대사,이쯤 되면 너한테 지는 게 습관이야.,다정,1,1,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0454,bff-motel-01,장난,m.perfect_last,0,기억 대사,지난번에 한 판도 안 졌지? 소름 돋았어.,놀람,1,1,N,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0455,bff-motel-01,장난,m.perfect_last,0,기억 대사,"무패로 가져간 사람, 오늘도 그럴 거야?",오기,1,1,N,1,Y,C,2.6,1,,common,v1.2 신규,
+BF0456,bff-motel-01,장난,m.perfect_last,0,기억 대사,오늘은 한 판은 꼭 이긴다.,오기,1,1,N,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0457,bff-motel-01,장난,m.other_pack,0,기억 대사,요즘 딴 애랑도 놀았다며?,분함,1,1,N,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0458,bff-motel-01,장난,m.other_pack,0,기억 대사,다른 데서 연습하고 왔어? 수상한데.,의아,1,1,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0459,bff-motel-01,장난,m.other_pack,0,기억 대사,나만 있는 거 아니었구나… 흥.,아쉬움,1,1,N,1,Y,C,2.0,1,,common,v1.2 신규,
+BF0460,bff-motel-01,장난,m.other_pack,0,기억 대사,딴 데서 진 거 나한테 풀러 왔어?,도발,1,1,N,1,Y,C,2.1,1,,common,v1.2 신규,
+BF0461,bff-motel-01,장난,m.habit_rock,0,기억 대사,또 주먹 낼 거지? 너 주먹파잖아.,도발,1,1,N,1,Y,C,2.1,1,,rps,v1.2 신규,
+BF0462,bff-motel-01,장난,m.habit_rock,0,기억 대사,"주먹 쥐는 버릇, 아직도 그대로네.",여유,1,1,N,1,Y,C,2.3,1,,rps,v1.2 신규,
+BF0463,bff-motel-01,장난,m.habit_scissors,0,기억 대사,너 첫 판에 가위 자주 내더라?,도발,1,1,N,1,Y,C,2.0,1,,rps,v1.2 신규,
+BF0464,bff-motel-01,장난,m.habit_scissors,0,기억 대사,가위 좋아하는 거 다 알아.,여유,1,1,N,1,Y,C,1.8,1,,rps,v1.2 신규,
+BF0465,bff-motel-01,장난,m.habit_paper,0,기억 대사,보 낼 거 다 알아. 손바닥 펴는 거 좋아하지?,도발,1,1,N,1,Y,C,2.8,1,,rps,v1.2 신규,
+BF0466,bff-motel-01,장난,m.habit_paper,0,기억 대사,넌 결정적일 때 꼭 보더라.,여유,1,1,N,1,Y,C,1.8,1,,rps,v1.2 신규,
+BF0467,bff-motel-01,장난,m.dawn,0,기억 대사,이 시간에 안 자고 뭐 해?,의아,1,1,N,1,Y,C,1.7,1,,common,v1.2 신규,
+BF0468,bff-motel-01,장난,m.dawn,0,기억 대사,새벽인데… 나만 깨어 있는 줄 알았어.,다정,1,1,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0469,bff-motel-01,장난,m.dawn,0,기억 대사,졸린데… 한 판만 하고 자자.,다정,1,1,N,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0470,bff-motel-01,장난,m.dawn,0,기억 대사,새벽에 이러는 거… 좀 위험한 거 알지?,도발,1,2,N,1,Y,C,2.5,1,,common,v1.2 신규,
+BF0471,bff-motel-01,장난,m.dawn,0,기억 대사,이 시간엔… 나도 좀 대담해지는데.,부끄러움,1,3,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0472,bff-motel-01,장난,m.morning,0,기억 대사,아침부터 이러기야? 부지런하네.,놀람,1,1,N,1,Y,C,2.3,1,,common,v1.2 신규,
+BF0473,bff-motel-01,장난,m.morning,0,기억 대사,눈 뜨자마자 생각났어? …나?,부끄러움,1,1,R,1,Y,C,1.8,1,,common,v1.2 신규,
+BF0474,bff-motel-01,장난,m.morning,0,기억 대사,아침부터 내 몸 생각났어? 변태.,도발,1,3,N,1,Y,C,2.1,1,,common,v1.2 신규,
+LZX001,lazy-home-01,나른,ex.w,1,감탄사,아…,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX01
+LZX002,lazy-home-01,나른,ex.w,1,감탄사,으음?,분함,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX02
+LZX003,lazy-home-01,나른,ex.w,2,감탄사,어머…,당황,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX03
+LZX004,lazy-home-01,나른,ex.w,2,감탄사,잠깐…!,당황,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX04
+LZX005,lazy-home-01,나른,ex.w,3,감탄사,히익…!,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX05
+LZX006,lazy-home-01,나른,ex.w,3,감탄사,으앙…,부끄러움,2,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX06
+LZX007,lazy-home-01,나른,ex.l,0,감탄사,후후~,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX07
+LZX008,lazy-home-01,나른,ex.l,0,감탄사,이겼다~,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX08
+LZX009,lazy-home-01,나른,ex.l,0,감탄사,아싸…,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX09
+LZX010,lazy-home-01,나른,ex.l,0,감탄사,헤헤…,도발,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX10
+LZX011,lazy-home-01,나른,ex.d,0,감탄사,응?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX11
+LZX012,lazy-home-01,나른,ex.d,0,감탄사,어…,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX12
+LZX013,lazy-home-01,나른,ex.d,0,감탄사,또?,의아,1,1,N,1,Y,A,0.4,3,,common,v1.1에서 옮김,LZX13
+LZ0001,lazy-home-01,나른,w.clinch,1,대사,가디건? …벗겨 주면 안 돼?,분함,3,2,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ043
+LZ0002,lazy-home-01,나른,w.clinch,1,대사,어차피 더웠어. 그냥 벗을게.,분함,3,2,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,LZ044
+LZ0003,lazy-home-01,나른,w.clinch,2,대사,…이건 좀 귀찮지 않은데.,당황,3,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ045
+LZ0004,lazy-home-01,나른,w.clinch,2,대사,너 오늘 진짜 끝까지 갈 거야?,당황,3,1,N,1,Y,A,2.0,1,,common,v1.1에서 옮김,LZ046
+LZ0005,lazy-home-01,나른,w.clinch,3,대사,…알았어. 천천히 볼 거지?,부끄러움,3,2,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ047
+LZ0006,lazy-home-01,나른,w.clinch,3,대사,끝까지 왔네… 칭찬해 줄게.,부끄러움,3,2,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,LZ048
+LZ0007,lazy-home-01,나른,w.base,1,대사,…아. 졌네. 뭐 어때.,분함,1,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,LZ008
+LZ0008,lazy-home-01,나른,w.base,1,대사,으음… 너 오늘 열심이다?,분함,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ009
+LZ0009,lazy-home-01,나른,w.base,1,대사,한 번쯤은 져 주는 거야…,분함,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ010
+LZ0010,lazy-home-01,나른,w.base,2,대사,잠깐… 이러다 진짜 다 벗겠다.,당황,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ011
+LZ0011,lazy-home-01,나른,w.base,2,대사,너무 빨라… 좀 천천히 하자.,당황,2,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ012
+LZ0012,lazy-home-01,나른,w.base,2,대사,…눈 좀 떠졌어. 너 때문에.,당황,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ013
+LZ0013,lazy-home-01,나른,w.base,3,대사,…이불 줘. 이불.,부끄러움,2,2,N,1,Y,B,1.1,1,,common,v1.1에서 옮김,LZ014
+LZ0014,lazy-home-01,나른,w.base,3,대사,그렇게 보면… 잠이 깨잖아.,부끄러움,2,2,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ015
+LZ0015,lazy-home-01,나른,w.base,3,대사,오늘은… 귀찮은 게 하나도 없네.,부끄러움,2,2,N,2,Y,B,2.1,1,,common,v1.1에서 옮김,LZ016
+LZ0016,lazy-home-01,나른,l.base,1,대사,후후… 대충 내도 이기네.,도발,1,1,N,2,Y,B,1.7,1,,common,v1.1에서 옮김,LZ017
+LZ0017,lazy-home-01,나른,l.base,1,대사,"힘 빼, 어차피 내가 이겨.",도발,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ018
+LZ0018,lazy-home-01,나른,l.base,1,대사,"…자, 이제 쉬어도 되지?",도발,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,LZ019
+LZ0019,lazy-home-01,나른,l.base,2,대사,휴… 살았다. 계속 누워 있을래.,안도,2,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ020
+LZ0020,lazy-home-01,나른,l.base,2,대사,"봐, 서두르니까 지잖아.",안도,2,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ021
+LZ0021,lazy-home-01,나른,l.base,2,대사,천천히 해. 우린 시간 많아.,안도,2,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ022
+LZ0022,lazy-home-01,나른,l.base,3,대사,…아깝지? 조금만 더 기다려.,안도,2,2,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ023
+LZ0023,lazy-home-01,나른,l.base,3,대사,쉽게는 안 줘. 귀찮게 해 줄 거야.,안도,2,2,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,LZ024
+LZ0024,lazy-home-01,나른,l.base,3,대사,…다행이다. 아직 이불 안이야.,안도,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ025
+LZ0025,lazy-home-01,나른,f.hot,0,대사,…너 오늘 왜 이렇게 부지런해?,놀람,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ029
+LZ0026,lazy-home-01,나른,f.hot,0,대사,{연승}연승…? 나 진짜 깼어.,놀람,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,LZ030
+LZ0027,lazy-home-01,나른,f.hot,0,대사,잠깐… 반칙 아니지?,놀람,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,LZ031
+LZ0028,lazy-home-01,나른,f.cold,0,대사,가만히 있어도 이기네… 좋다.,신남,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ032
+LZ0029,lazy-home-01,나른,f.cold,0,대사,계속 져 주면 업어 줄게.,신남,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,LZ033
+LZ0030,lazy-home-01,나른,f.cold,0,대사,…너도 졸려?,신남,1,1,N,1,Y,B,0.9,1,,common,v1.1에서 옮김,LZ034
+LZ0031,lazy-home-01,나른,d.normal,0,대사,…똑같네. 다시 하기 귀찮은데.,의아,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ026
+LZ0032,lazy-home-01,나른,d.normal,0,대사,우리 손발이 너무 잘 맞아.,의아,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ027
+LZ0033,lazy-home-01,나른,d.normal,0,대사,으음… 한 번 더.,의아,1,1,N,1,Y,B,1.1,1,,common,v1.1에서 옮김,LZ028
+LZ0034,lazy-home-01,나른,g.start,0,대사,으음… 누워서 해도 되지?,여유,1,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ001
+LZ0035,lazy-home-01,나른,g.start,0,대사,귀찮은데… 너니까 해 준다.,여유,1,1,N,2,Y,A,1.8,1,,common,v1.1에서 옮김,LZ002
+LZ0036,lazy-home-01,나른,g.start,0,대사,{닉네임}… 빨리 끝내고 자자.,여유,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,LZ003
+LZ0037,lazy-home-01,나른,g.bluff,0,대사,주먹… 손 펴기 귀찮아.,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,LZ004
+LZ0038,lazy-home-01,나른,g.bluff,0,대사,가위 낼 거야. 아마도…,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,LZ005
+LZ0039,lazy-home-01,나른,g.bluff,0,대사,보… 아니 몰라. 그냥 해.,도발,1,1,N,1,Y,B,1.5,1,,rps,v1.1에서 옮김,LZ006
+LZ0040,lazy-home-01,나른,g.bluff,0,대사,생각하기 귀찮으니까 대충 낼래.,도발,1,1,N,1,Y,B,2.3,1,,rps,v1.1에서 옮김,LZ007
+LZ0041,lazy-home-01,나른,g.idle,0,대사,…자? 나 먼저 잔다?,의아,1,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,LZ035
+LZ0042,lazy-home-01,나른,g.idle,0,대사,천천히 해도 돼… 기다릴게.,의아,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ036
+LZ0043,lazy-home-01,나른,g.idle,0,대사,…왜 그렇게 쳐다봐. 부끄럽게.,의아,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ037
+LZ0044,lazy-home-01,나른,g.continue1,0,대사,"또 해…? 좋아, 누워서.",여유,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,LZ040
+LZ0045,lazy-home-01,나른,g.continue1,0,대사,끈질기네… 그런 거 싫지 않아.,여유,1,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ041
+LZ0046,lazy-home-01,나른,g.continue1,0,대사,그래… 한 번 더 해 줄게.,여유,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,LZ042
+LZ0047,lazy-home-01,나른,g.ceiling,0,대사,"…됐어, 그냥 넘어가자. 귀찮아.",다정,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ038
+LZ0048,lazy-home-01,나른,g.ceiling,0,대사,이번만 봐줄게. 대신 팔베개.,다정,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,LZ039
+LZ0049,lazy-home-01,나른,g.final_before,3,대사,…오늘은 여기까지. 나머진 다음에.,부끄러움,2,2,N,2,Y,A,2.3,1,,common,v1.1에서 옮김,LZ049
+LZ0050,lazy-home-01,나른,g.final_before,3,대사,"불 끌까… 아니, 그냥 둘래.",부끄러움,2,2,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ050
+LZ0051,lazy-home-01,나른,g.final_before,3,대사,그렇게 빤히 보면… 졸음이 달아나.,부끄러움,2,2,N,1,Y,A,2.3,1,,common,v1.1에서 옮김,LZ051
+LZ0052,lazy-home-01,나른,g.end_win,0,대사,다음엔 이불 속에서 해. 그럼 이겨.,다정,1,1,N,1,Y,B,2.3,1,,common,v1.1에서 옮김,LZ052
+LZ0053,lazy-home-01,나른,g.end_win,0,대사,…수고했어. 이제 진짜 자자.,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,LZ053
+LZ0054,lazy-home-01,나른,g.end_lose,0,대사,…졌으니까 오늘은 그냥 자.,아쉬움,1,1,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,LZ054
+LZ0055,lazy-home-01,나른,g.end_lose,0,대사,다음엔… 다른 놀이 생각해 둘게.,아쉬움,1,1,N,2,Y,A,2.1,1,,common,v1.1에서 옮김,LZ055
+LZ0056,lazy-home-01,나른,g.end_lose,0,대사,"내일 아침에… 또 하자, 응?",아쉬움,1,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,LZ056
+LZ0057,lazy-home-01,나른,m.back_won,0,기억 대사,…또 왔어? 오늘은 안 져.,도발,1,1,N,1,Y,C,1.5,1,,common,v1.1에서 옮김,LZ057
+LZ0058,lazy-home-01,나른,m.back_won,0,기억 대사,지난번엔 내가 졸렸던 거야.,도발,1,1,N,1,Y,C,2.0,1,,common,v1.1에서 옮김,LZ058
+LZ0059,lazy-home-01,나른,m.back_lost,0,기억 대사,또 지러 왔구나… 누워.,도발,1,1,N,1,Y,C,1.5,1,,common,v1.1에서 옮김,LZ059
+LZ0060,lazy-home-01,나른,m.back_lost,0,기억 대사,지난번처럼 대충 해도 이길걸.,도발,1,1,N,1,Y,C,2.1,1,,common,v1.1에서 옮김,LZ060
+CM0001,,새침,w.clinch,1,대사,…설마 진짜 벗으라는 건 아니지?,분함,3,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,L043
+CM0002,,새침,w.clinch,1,대사,약속은… 했지만.,분함,3,1,N,1,Y,A,1.2,1,,common,v1.1에서 옮김,L044
+CM0003,,새침,w.clinch,2,대사,또? 이번엔 진짜 안 돼…,당황,3,1,N,1,Y,A,1.5,1,,common,v1.1에서 옮김,L045
+CM0004,,새침,w.clinch,2,대사,너 일부러 그러는 거지?,당황,3,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,L046
+CM0005,,새침,w.clinch,3,대사,…알았어. 약속은 지킬게.,부끄러움,3,2,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,L047
+CM0006,,새침,w.clinch,3,대사,"끝까지 왔네… 대단하다, 너.",부끄러움,3,2,N,1,Y,A,1.8,1,,common,v1.1에서 옮김,L048
+CM0007,,새침,w.base,1,대사,칫…! 운이 좋았을 뿐이야.,분함,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,L008
+CM0008,,새침,w.base,1,대사,방금 건 봐준 거거든?,분함,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L009
+CM0009,,새침,w.base,1,대사,한 번 이긴 걸로 우쭐하지 마.,분함,1,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,L010
+CM0010,,새침,w.base,2,대사,"잠, 잠깐…! 왜 또 이겨?",당황,2,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,L011
+CM0011,,새침,w.base,2,대사,이상하네… 이럴 리가 없는데.,당황,2,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,L012
+CM0012,,새침,w.base,2,대사,"그, 그만 좀 이겨!",당황,2,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,L013
+CM0013,,새침,w.base,3,대사,…진짜 너무하는 거 아냐?,부끄러움,2,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,L014
+CM0014,,새침,w.base,3,대사,"이, 이제 그만 봐…!",부끄러움,2,2,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,L015
+CM0015,,새침,w.base,3,대사,얼굴 보지 마. 부끄럽단 말이야.,부끄러움,2,2,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,L016
+CM0016,,새침,l.base,1,대사,또 졌어? 귀엽네.,도발,1,1,N,2,Y,B,1.2,1,,common,v1.1에서 옮김,L017
+CM0017,,새침,l.base,1,대사,역시 내가 한 수 위지.,도발,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L018
+CM0018,,새침,l.base,1,대사,그 정도로 날 이기려고?,도발,1,1,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,L019
+CM0019,,새침,l.base,2,대사,"휴, 이제야 좀 살겠네.",안도,2,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L020
+CM0020,,새침,l.base,2,대사,방심했지? 이번엔 내 차례야.,안도,2,1,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,L021
+CM0021,,새침,l.base,2,대사,"흥, 이 정도는 돼야지.",안도,2,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L022
+CM0022,,새침,l.base,3,대사,후후… 아직 끝난 거 아니거든?,안도,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,L023
+CM0023,,새침,l.base,3,대사,마지막까지 쉽게는 안 줘.,안도,2,2,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,L024
+CM0024,,새침,l.base,3,대사,그렇게 보고 싶었어? 아깝네.,안도,2,2,N,1,Y,B,2.0,1,,common,v1.1에서 옮김,L025
+CM0025,,새침,f.hot,0,대사,"잠깐, 너 좀 하는데…?",놀람,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,L029
+CM0026,,새침,f.hot,0,대사,{연승}연승이라고? 말도 안 돼.,놀람,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,L030
+CM0027,,새침,f.hot,0,대사,혹시… 내 손 보고 있어?,놀람,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L031
+CM0028,,새침,f.cold,0,대사,오늘은 내 날인가 봐.,신남,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L032
+CM0029,,새침,f.cold,0,대사,계속 져 줘도 돼. 난 좋거든.,신남,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,L033
+CM0030,,새침,f.cold,0,대사,포기하는 게 어때?,신남,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,L034
+CM0031,,새침,d.normal,0,대사,따라 하지 마!,의아,1,1,N,1,Y,B,1.1,1,,common,v1.1에서 옮김,L026
+CM0032,,새침,d.normal,0,대사,"뭐야, 똑같잖아.",의아,1,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,L027
+CM0033,,새침,d.normal,0,대사,다시! 이번엔 진짜야.,의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L028
+CM0034,,새침,g.start,0,대사,오늘은 안 봐줄 거야.,여유,1,1,N,1,Y,A,1.5,1,,common,v1.1에서 옮김,L001
+CM0035,,새침,g.start,0,대사,"흥, 또 왔어? 각오는 됐지?",여유,1,1,N,1,Y,A,1.7,1,,common,v1.1에서 옮김,L002
+CM0036,,새침,g.start,0,대사,"{닉네임}, 이번엔 내가 이길 거야.",여유,1,1,N,1,N,—,,0,,common,v1.1에서 옮김,L003
+CM0037,,새침,g.bluff,0,대사,난 바위 낼 거야~ 진짜로.,도발,1,1,N,1,Y,B,1.7,1,,rps,v1.1에서 옮김,L004
+CM0038,,새침,g.bluff,0,대사,가위 낼 거니까 알아서 해.,도발,1,1,N,1,Y,B,1.8,1,,rps,v1.1에서 옮김,L005
+CM0039,,새침,g.bluff,0,대사,이번엔 보. 믿든지 말든지.,도발,1,1,N,1,Y,B,1.8,1,,rps,v1.1에서 옮김,L006
+CM0040,,새침,g.bluff,0,대사,"뭐 낼지 다 보여, 너.",도발,1,2,N,1,Y,B,1.4,1,,rps,v1.1에서 옮김,L007
+CM0041,,새침,g.idle,0,대사,뭐 해? 빨리 골라.,의아,1,1,N,1,Y,B,1.2,1,,common,v1.1에서 옮김,L035
+CM0042,,새침,g.idle,0,대사,고민해도 소용없어.,의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L036
+CM0043,,새침,g.idle,0,대사,…혹시 나 보고 있었어?,의아,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L037
+CM0044,,새침,g.continue1,0,대사,또 하겠다고? 끈질기네.,여유,1,2,N,1,Y,B,1.7,1,,common,v1.1에서 옮김,L040
+CM0045,,새침,g.continue1,0,대사,"좋아, 한 번 더 상대해 줄게.",여유,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,L041
+CM0046,,새침,g.continue1,0,대사,포기 안 하는 건 인정.,여유,1,1,N,1,Y,B,1.5,1,,common,v1.1에서 옮김,L042
+CM0047,,새침,g.ceiling,0,대사,…이번만 봐준다? 딱 이번만.,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,L038
+CM0048,,새침,g.ceiling,0,대사,"흥, 불쌍해서 넘어가 주는 거야.",다정,1,1,N,1,Y,B,2.1,1,,common,v1.1에서 옮김,L039
+CM0049,,새침,g.final_before,3,대사,…눈 감으라고 해도 안 감을 거지?,부끄러움,2,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,L049
+CM0050,,새침,g.final_before,3,대사,이번만이야. 진짜로.,부끄러움,2,2,N,1,Y,A,1.5,1,,common,v1.1에서 옮김,L050
+CM0051,,새침,g.final_before,3,대사,그렇게 빤히 보면… 곤란하다고.,부끄러움,2,2,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,L051
+CM0052,,새침,g.end_win,0,대사,다음엔 절대 안 져.,다정,1,1,N,1,Y,B,1.4,1,,common,v1.1에서 옮김,L052
+CM0053,,새침,g.end_win,0,대사,기억해 둬. 복수할 거니까.,다정,1,1,N,1,Y,B,1.8,1,,common,v1.1에서 옮김,L053
+CM0054,,새침,g.end_lose,0,대사,오늘은 여기까지. …다음엔 다른 걸로 해 볼래?,아쉬움,1,1,N,1,Y,A,2.9,1,,common,v1.1에서 옮김,L054
+CM0055,,새침,g.end_lose,0,대사,"흥, 다음엔 다른 데서 붙어 보자.",아쉬움,1,1,N,1,Y,A,2.1,1,,common,v1.1에서 옮김,L055
+CM0056,,새침,m.back_won,0,기억 대사,지난번엔 운이 좋았던 거야.,도발,1,1,N,1,Y,C,2.0,1,,common,v1.1에서 옮김,L056
+CM0057,,새침,m.back_won,0,기억 대사,또 왔네. 이번엔 안 봐줘.,도발,1,1,N,1,Y,C,1.7,1,,common,v1.1에서 옮김,L057
+CM0058,,새침,m.back_lost,0,기억 대사,또 지러 왔어?,도발,1,1,N,1,Y,C,1.1,1,,common,v1.1에서 옮김,L058
+CM0059,,새침,m.back_lost,0,기억 대사,지난번 기억나? 이번에도 똑같을걸.,도발,1,1,N,1,Y,C,2.5,1,,common,v1.1에서 옮김,L059
