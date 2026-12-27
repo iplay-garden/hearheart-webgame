@@ -21,6 +21,8 @@ PACKS = {
                       outfits={1:"학과 후드티 + 트레이닝 바지",2:"크롭 티 + 트레이닝 바지",3:"3단계 의상(레이 화보 수위) + 트레이닝 바지"}),
   "lazy-home-01": dict(prefix="LZ", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스", data="data_lazy.txt",
                       outfits={1:"수면 가디건 + 잠옷",2:"잠옷",3:"3단계 의상(레이 화보 수위) + 잠옷 하의"}),
+  "lazy-onsen-02": dict(prefix="LO", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (2화 · 참참참)", data="",
+                      outfits={1:"유카타 + 하오리",2:"유카타",3:"3단계 의상(레이 화보 수위): 유카타가 흘러내림"}),
 }
 COMMON = dict(prefix="CM", archetype="새침")
 
