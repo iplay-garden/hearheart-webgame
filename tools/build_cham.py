@@ -69,7 +69,7 @@ async function round(bonus=false){
  S.phase='REVEAL';const pv=play(clip,{dur:2000,cls:''});{const d=document.createElement('div');d.innerHTML=`<small>${atk?'고개':'가리키기'} 영상 ${esc(clip)}.mp4 · ${atk?'캐릭터가 고개를':'캐릭터가 손가락을'} ${DIRS[c]}으로</small>`;$('log').prepend(d)}
  await sleep(300);if(t!==T)return;
  $('rHand').textContent=(atk?'고개 ':'손가락 ')+(c?'→':'←');$('rRes').textContent=res===1?(auto?'자동 선택 · 잡았다!':'잡았다!'):res===2?(auto?'자동 선택 · 잡혔다':'잡혔다'):atk?'피했다…':'피했다!';
- const rv=$('reveal');rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');sfx('reveal');
+ const rv=$('reveal');rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');sfx('reveal');buzz(res?[30,30,30]:20);
  let cx,line,exl;
  if(res===0){S.drawChain++;const key=S.drawChain>=2&&Math.random()<.5?'cham.dodge_chain':atk?'cham.dodge':'cham.escape';
   cx={key,side:'draw',ex:atk?'ex.cham_dodge':'ex.cham_escape',clinch:false,prob:.7}}

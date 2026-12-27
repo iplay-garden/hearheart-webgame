@@ -58,6 +58,12 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @media (orientation:landscape){#char{top:0;width:100%;height:100%;border-radius:0}}
   #ph,#vids video{position:absolute;inset:0;width:100%;height:100%}
   #vids video{object-fit:cover;opacity:0;transition:opacity .15s}
+  /* 엔진 카메라: 영상을 다시 만들지 않고 화면이 다가감 */
+  #char.cam-push #ph,#char.cam-push #vids{animation:campush var(--camdur,4s) ease-out forwards}
+  @keyframes campush{0%{transform:scale(1)}70%{transform:scale(1.06)}100%{transform:scale(1.06)}}
+  #char.cam-breath #ph,#char.cam-breath #vids{animation:cambreath 6s ease-in-out infinite}
+  @keyframes cambreath{50%{transform:scale(1.015) translateY(-1%)}}
+  #vids{position:absolute;inset:0;transform-origin:50% 30%}#ph{transform-origin:50% 30%}
   #vids video.on{opacity:1}
   #ph{display:block}
   #ph .fig{transform-origin:50% 90%;animation:breathe 3.2s ease-in-out infinite}
@@ -350,6 +356,7 @@ let cur='va',skipFn=null;
 function clipUrl(name){const f=PACK.files,pc=matchMedia('(min-width:1024px) and (orientation:landscape)').matches;return f[name+(pc?'_pc':'_m')]||f[name+(pc?'_m':'_pc')]||f[name]||f[name+(pc?'_1080':'_720')]||f[name+(pc?'_720':'_1080')]||null}
 const CLIPDUR={idle:0,char_win:2000,char_lose:2000,draw:1500,to:4200,final:5000,lose_end:5000};
 async function play(name,{loop=false,skip=false,dur=2400,cls=''}={}){
+ if(!/_idle/.test(name))idleGen++;
  const url=clipUrl(name);logEv('clip_switch',{clip:name,t0:performance.now()});
  const tag=$('clipTag');
  if(url){
@@ -368,7 +375,14 @@ async function play(name,{loop=false,skip=false,dur=2400,cls=''}={}){
   const step=()=>{if(done)return;if(S.paused){requestAnimationFrame(step);return}const p=Math.min(1,(performance.now()-t0)/D);bar.style.width=(p*100)+'%';p<1?requestAnimationFrame(step):fin()};requestAnimationFrame(step)});
  skipFn=null;if(cls)ch.classList.remove(cls);tag.style.display='none';bar.style.width='0';
 }
-function idle(){play('s'+S.stage+'_idle',{loop:true})}
+let idleGen=0;
+function idle(){const st=S.stage,my=++idleGen;$('char').classList.toggle('cam-breath',st===3);
+ const vs=['s'+st+'_idle','s'+st+'_idle_b','s'+st+'_idle_c'].filter(n=>clipUrl(n));
+ if(vs.length<2){play('s'+st+'_idle',{loop:true});return}
+ // idle 변형이 2개 이상이면 한 번씩 끝까지 틀고 다음 변형을 섞어 고름
+ play(vs[rnd(vs.length)],{loop:false}).then(()=>{if(my===idleGen&&!['REVEAL','RESULT','TRANSITION','FINAL','LOSE_END'].includes(S.phase))idle()});
+}
+function buzz(p){try{if(!S.muted&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 // ---------- 하단 띠 ----------
 function band(btns,cls=''){const row=$('bandRow');row.className='row '+cls;row.style.setProperty('--n',Math.min(btns.length,3));row.innerHTML=btns.map((b,i)=>`<button class="bt ${b.c||''}" data-i="${i}" ${b.off?'disabled':''}>${esc(b.t)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('');[...row.children].forEach((el,i)=>el.onclick=()=>btns[i].f&&btns[i].f(el));}
@@ -422,7 +436,7 @@ async function round(bonus=false){
  const res=(p-c+3)%3; // 0 비김 1 승 2 패
  logEv('round_result',{stage:S.stage,me:p,cpu:c,res,auto});
  S.phase='REVEAL';$('rHand').textContent=HANDS[c];$('rRes').textContent=res===0?'비김!':res===1?(auto?'자동 선택 · 승리!':'승리!'):(auto?'자동 선택 · 패배':'패배');
- const rv=$('reveal');rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');sfx('reveal');
+ const rv=$('reveal');rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');sfx('reveal');buzz(25);
  const cx=ctxOf(res,bonus),line=Math.random()<cx.prob?pick(cx.key,S.stage):null,exl=pick(cx.ex,S.stage,true);
  const emo=line?line.emo:exl?exl.emo:'의아';showEx(exl);const fname=showFace(emo,line);logEv('combo',{key:cx.key,line:line&&line.id,ex:exl&&exl.id,face:fname});
  const v=$(cur);if(!v.paused){v.pause();setTimeout(()=>v.play().catch(()=>{}),80)}
@@ -452,7 +466,7 @@ function choose(i,el){if(S.phase!=='INPUT'||!resolvePick)return;sfx('input');el&
 async function flashNote(t){sayText(t);await psleep(1300)}
 
 async function stageClear(){
- S.phase='STAGE_CLEAR';sfx('clear');$('dark').style.opacity=.5;setTimeout(()=>$('dark').style.opacity=0,200);
+ S.phase='STAGE_CLEAR';sfx('clear');buzz([30,40,30]);$('dark').style.opacity=.5;setTimeout(()=>$('dark').style.opacity=0,200);
  logEv('stage_result',{stage:S.stage,ok:true,fails:S.fails[S.stage]});
  await psleep(900);
  if(S.stage<3)stageTalk();else final();
@@ -470,7 +484,8 @@ async function transition(next){
  S.phase='TRANSITION';clearBand();
  S.gallery.push({id:'s'+S.stage+'_to_s'+(S.stage+1),name:S.stage+'→'+(S.stage+1)+'단계 전환 영상'});
  const half=setTimeout(()=>{document.documentElement.style.setProperty('--outfit',OUTFIT[S.stage+1])},CLIPDUR.to*S.speed/2);
- await play('s'+S.stage+'_to_s'+(S.stage+1),{dur:CLIPDUR.to});clearTimeout(half);
+ $('char').classList.remove('cam-breath');$('char').style.setProperty('--camdur',(CLIPDUR.to*S.speed/1000)+'s');$('char').classList.add('cam-push');
+ await play('s'+S.stage+'_to_s'+(S.stage+1),{dur:CLIPDUR.to});clearTimeout(half);$('char').classList.remove('cam-push');
  S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.mode=next;hud();idle();
  if(next==='sudden')sayText('한 판 승부! 이기면 이 단계는 바로 클리어');
  await psleep(800);round();
@@ -491,7 +506,7 @@ async function skipStage(){if(!spend(PACK.cost.skip,'skip'))return;clearBand();s
 async function final(){
  S.phase='FINAL';clearBand();sayKey('g.final_before',3);await psleep(1800);
  S.gallery.push({id:'final',name:'최종 보상 영상'},{id:'bonus_s3',name:'3단계 보너스 스틸 (클리어 보상)'},{id:'final_still',name:'최종 스틸'});
- $('clipName').textContent='';await play('final',{dur:CLIPDUR.final});endGame(true);
+ $('clipName').textContent='';$('char').style.setProperty('--camdur',(CLIPDUR.final*S.speed/1000)+'s');$('char').classList.add('cam-push');await play('final',{dur:CLIPDUR.final});$('char').classList.remove('cam-push');endGame(true);
 }
 function endGame(won){
  T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
