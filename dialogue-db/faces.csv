@@ -33,6 +33,7 @@ face_s3_relief,bff-motel-01,3,안도,필수,3단계 의상(레이 화보 수위)
 face_s3_puzzle,bff-motel-01,3,의아,권장,3단계 의상(레이 화보 수위) + 청바지,"head tilt, confused, raised eyebrow","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_tender,bff-motel-01,3,다정,필수,3단계 의상(레이 화보 수위) + 청바지,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_BF0086,bff-motel-01,3,다정,필수,3단계 의상(레이 화보 수위) + 청바지,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,BF0086 …좋아. 너니까 지는 거야.
+face_sr_BF0496,bff-motel-01,3,다정,필수,3단계 의상(레이 화보 수위) + 청바지,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,"BF0496 …그렇게 만지고 싶으면, 다 이기고 와. 그때 허락해 줄게."
 face_s1_pout,areum-lab-01,1,분함,필수,과잠 + 니트 + 롱스커트,"pout, puffed cheeks, annoyed, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_grit,areum-lab-01,1,오기,필수,과잠 + 니트 + 롱스커트,"determined, clenched teeth, v-shaped eyebrows, glaring","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_shock,areum-lab-01,1,놀람,필수,과잠 + 니트 + 롱스커트,"surprised, wide-eyed, open mouth","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
@@ -67,6 +68,7 @@ face_s3_relief,areum-lab-01,3,안도,필수,3단계 의상(레이 화보 수위)
 face_s3_puzzle,areum-lab-01,3,의아,권장,3단계 의상(레이 화보 수위) + 롱스커트,"head tilt, confused, raised eyebrow","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_tender,areum-lab-01,3,다정,필수,3단계 의상(레이 화보 수위) + 롱스커트,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_AR0124,areum-lab-01,3,다정,필수,3단계 의상(레이 화보 수위) + 롱스커트,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,AR0124 …너라서 진 거야. 다른 변수는 없어.
+face_sr_AR0428,areum-lab-01,3,다정,필수,3단계 의상(레이 화보 수위) + 롱스커트,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,AR0428 …만지고 싶으면 마지막까지 이겨. 그때는 막지 않을게.
 face_s1_pout,bff-home-02,1,분함,필수,오버사이즈 맨투맨 + 돌핀 팬츠,"pout, puffed cheeks, annoyed, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_grit,bff-home-02,1,오기,필수,오버사이즈 맨투맨 + 돌핀 팬츠,"determined, clenched teeth, v-shaped eyebrows, glaring","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_shock,bff-home-02,1,놀람,필수,오버사이즈 맨투맨 + 돌핀 팬츠,"surprised, wide-eyed, open mouth","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
@@ -100,6 +102,7 @@ face_s3_glee,bff-home-02,3,신남,필수,3단계 의상(레이 화보 수위) + 
 face_s3_relief,bff-home-02,3,안도,필수,3단계 의상(레이 화보 수위) + 돌핀 팬츠,"relieved, soft smile, exhaling","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_tender,bff-home-02,3,다정,필수,3단계 의상(레이 화보 수위) + 돌핀 팬츠,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_BH0118,bff-home-02,3,다정,필수,3단계 의상(레이 화보 수위) + 돌핀 팬츠,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,"BH0118 …좋아. 너한테 잡히는 거, 싫지 않아."
+face_sr_BH0428,bff-home-02,3,다정,필수,3단계 의상(레이 화보 수위) + 돌핀 팬츠,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,"BH0428 …그렇게 만지고 싶으면, 다 이기고 와. 그때는 안 피할게."
 face_s1_pout,areum-mt-02,1,분함,필수,학과 후드티 + 트레이닝 바지,"pout, puffed cheeks, annoyed, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_grit,areum-mt-02,1,오기,필수,학과 후드티 + 트레이닝 바지,"determined, clenched teeth, v-shaped eyebrows, glaring","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_shock,areum-mt-02,1,놀람,필수,학과 후드티 + 트레이닝 바지,"surprised, wide-eyed, open mouth","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
@@ -133,6 +136,7 @@ face_s3_glee,areum-mt-02,3,신남,필수,3단계 의상(레이 화보 수위) + 
 face_s3_relief,areum-mt-02,3,안도,필수,3단계 의상(레이 화보 수위) + 트레이닝 바지,"relieved, soft smile, exhaling","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_tender,areum-mt-02,3,다정,필수,3단계 의상(레이 화보 수위) + 트레이닝 바지,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_AM0118,areum-mt-02,3,다정,필수,3단계 의상(레이 화보 수위) + 트레이닝 바지,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,"AM0118 …좋아. 너한테 잡히는 거, 싫지 않아."
+face_sr_AM0432,areum-mt-02,3,다정,필수,3단계 의상(레이 화보 수위) + 트레이닝 바지,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,AM0432 …만지고 싶으면 다 이기고 와. 그땐 문 잠그고 기다릴게.
 face_s1_pout,lazy-home-01,1,분함,필수,수면 가디건 + 잠옷,"pout, puffed cheeks, annoyed, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_grit,lazy-home-01,1,오기,필수,수면 가디건 + 잠옷,"determined, clenched teeth, v-shaped eyebrows, glaring","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_shock,lazy-home-01,1,놀람,필수,수면 가디건 + 잠옷,"surprised, wide-eyed, open mouth","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
@@ -168,6 +172,7 @@ face_s3_puzzle,lazy-home-01,3,의아,권장,3단계 의상(레이 화보 수위)
 face_s3_tender,lazy-home-01,3,다정,필수,3단계 의상(레이 화보 수위) + 잠옷 하의,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_sleepy,lazy-home-01,3,나른,권장,3단계 의상(레이 화보 수위) + 잠옷 하의,"sleepy, half-closed eyes, drowsy smile","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_LZ0111,lazy-home-01,3,다정,필수,3단계 의상(레이 화보 수위) + 잠옷 하의,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,LZ0111 …너라서 지는 거야. 알지?
+face_sr_LZ0427,lazy-home-01,3,다정,필수,3단계 의상(레이 화보 수위) + 잠옷 하의,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,LZ0427 …만지고 싶으면 다 이기고 와. 그땐 귀찮다고 안 할게.
 face_s1_pout,lazy-onsen-02,1,분함,필수,유카타 + 하오리,"pout, puffed cheeks, annoyed, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_grit,lazy-onsen-02,1,오기,필수,유카타 + 하오리,"determined, clenched teeth, v-shaped eyebrows, glaring","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s1_shock,lazy-onsen-02,1,놀람,필수,유카타 + 하오리,"surprised, wide-eyed, open mouth","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
@@ -203,3 +208,4 @@ face_s3_relief,lazy-onsen-02,3,안도,필수,3단계 의상(레이 화보 수위
 face_s3_tender,lazy-onsen-02,3,다정,필수,3단계 의상(레이 화보 수위): 유카타가 흘러내림,"gentle smile, blush, soft eyes, looking at viewer","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_s3_sleepy,lazy-onsen-02,3,나른,권장,3단계 의상(레이 화보 수위): 유카타가 흘러내림,"sleepy, half-closed eyes, drowsy smile","얼굴 클로즈업 (bust 위), 1024×1024",아니오,
 face_sr_LO0118,lazy-onsen-02,3,다정,필수,3단계 의상(레이 화보 수위): 유카타가 흘러내림,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,"LO0118 …좋아. 너한테 잡히는 거, 싫지 않아."
+face_sr_LO0433,lazy-onsen-02,3,다정,필수,3단계 의상(레이 화보 수위): 유카타가 흘러내림,"gentle smile, blush, soft eyes, looking at viewer, 희귀 연출용으로 조명·앵글을 바꿈","얼굴 클로즈업, 1024×1024 (일반 컷인과 다른 앵글)",SR,LO0433 …만지고 싶으면 다 이기고 와. 그땐 귀찮다고 안 할게.

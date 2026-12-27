@@ -32,8 +32,8 @@ h = h[:i] + """const PACKS=[
 rep("Object.assign(PACK,{idx:i,id:p.id,", "Object.assign(PACK,{idx:i,prev:p.prev,id:p.id,")
 
 # ── 대체 키 ──
-rep('"ex.w.big":["ex.w"],"ex.l.big":["ex.l"]};',
-    '"ex.w.big":["ex.w"],"ex.l.big":["ex.l"],"cham.dodge_chain":["cham.dodge"],"m.ep1_perfect":["m.ep1_won"]};')
+rep('"touch.more":["touch.poke"],"g.end_full":["g.end_win"]};',
+    '"touch.more":["touch.poke"],"g.end_full":["g.end_win"],"cham.dodge_chain":["cham.dodge"],"m.ep1_perfect":["m.ep1_won"]};')
 
 # ── 기억: 1화(가위바위보) 기록과 잇기 ──
 rep("if(!m.games)c.push('m.first_meet');",
@@ -97,8 +97,8 @@ async function round(bonus=false){
 """ + h[b:]
 rep("function choose(i,el){if(S.phase!=='INPUT'", "function choose(i,el){if(S.phase!=='INPUT'")
 # 게임·단계 시작 때 차례를 처음으로
-rep("used:new Set(),drawChain:0,firstLead:null,lostRounds:0});", "used:new Set(),drawChain:0,firstLead:null,lostRounds:0,turn:0});")
-rep("S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.mode=next;", "S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.turn=0;S.drawChain=0;S.mode=next;")
+rep("used:new Set(),drawChain:0,firstLead:null,lostRounds:0,touchN:0,lastClinch:''});", "used:new Set(),drawChain:0,firstLead:null,lostRounds:0,touchN:0,lastClinch:'',turn:0});")
+rep("S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.touchN=0;S.lastClinch='';S.mode=next;", "S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.touchN=0;S.lastClinch='';S.turn=0;S.drawChain=0;S.mode=next;")
 # 이어하기는 캐릭터 1점에서 이용자 공격부터
 rep("if(S.mode==='sudden'){S.me=0;S.cpu=1;S.mode='normal'}else S.cpu=1;", "if(S.mode==='sudden'){S.me=0;S.cpu=1;S.mode='normal'}else S.cpu=1;S.turn=0;S.drawChain=0;")
 # 키보드: 왼쪽·오른쪽 화살표
