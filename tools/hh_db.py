@@ -19,6 +19,12 @@ PACKS = {
                       outfits={1:"오버사이즈 맨투맨 + 돌핀 팬츠",2:"나시 + 돌핀 팬츠",3:"3단계 의상(레이 화보 수위) + 돌핀 팬츠"}),
   "areum-mt-02": dict(prefix="AM", archetype="승부욕", work="공대 아름이의 학점 비결 (2화 · 참참참)", data="",
                       outfits={1:"학과 후드티 + 트레이닝 바지",2:"크롭 티 + 트레이닝 바지",3:"3단계 의상(레이 화보 수위) + 트레이닝 바지"}),
+  "bff-trip-03": dict(prefix="BT", archetype="장난", work="절친이 내남친 (3화 · 타이밍 탭)", data="",
+                      outfits={1:"선드레스",2:"수영복 + 걸친 린넨 셔츠",3:"3단계 의상(레이 화보 수위): 셔츠 벗음"}),
+  "areum-sing-03": dict(prefix="AS", archetype="승부욕", work="공대 아름이의 학점 비결 (3화 · 타이밍 탭)", data="",
+                      outfits={1:"니트 원피스 + 코트",2:"니트 원피스",3:"3단계 의상(레이 화보 수위): 니트 원피스 벗음"}),
+  "lazy-home-03": dict(prefix="LH", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (3화 · 타이밍 탭)", data="",
+                      outfits={1:"남자친구 셔츠 + 반바지",2:"남자친구 셔츠만",3:"3단계 의상(레이 화보 수위): 셔츠 단추가 풀림"}),
   "lazy-home-01": dict(prefix="LZ", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스", data="data_lazy.txt",
                       outfits={1:"수면 가디건 + 잠옷",2:"잠옷",3:"3단계 의상(레이 화보 수위) + 잠옷 하의"}),
   "lazy-onsen-02": dict(prefix="LO", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (2화 · 참참참)", data="",
@@ -96,6 +102,20 @@ KEYS = [
  ("m.ep1_lost","기억 (화 연결)","2화를 처음 할 때, 1화에서 지고 나간 이용자","공통","항상","m.ep1_none","—","idle","4",""),
  ("m.ep1_perfect","기억 (화 연결)","2화를 처음 할 때, 1화를 무패로 완주","공통","항상","m.ep1_won","—","idle","2",""),
  ("m.ep1_none","기억 (화 연결)","2화를 처음 할 때, 1화를 안 한 이용자. 1화 사건을 한 줄로","공통","항상","g.start","—","idle","3",""),
+ ("tap.ready","타이밍 탭","포즈 신호 (\"지금이야\")","단계별","50%","—","—","pose","5",""),
+ ("tap.perfect","타이밍 탭","PERFECT로 잡음","단계별","판 결과 키 대신 50%","w.base","ex.tap_perfect","shot_p","5",""),
+ ("tap.good","타이밍 탭","GOOD으로 잡음","공통","판 결과 키 대신 30%","w.base","ex.w","shot","4",""),
+ ("tap.miss_early","타이밍 탭","너무 일찍 탭","공통","판 결과 키 대신 50%","l.base","ex.tap_miss","miss","3",""),
+ ("tap.miss_late","타이밍 탭","너무 늦게 탭","공통","판 결과 키 대신 50%","l.base","ex.tap_miss","miss","3",""),
+ ("tap.miss_none","타이밍 탭","탭을 안 함","공통","판 결과 키 대신 50%","l.base","ex.tap_miss","miss","4",""),
+ ("ex.tap_perfect","감탄사","PERFECT 순간","단계별+공통","항상","ex.w","—","—","5",""),
+ ("ex.tap_miss","감탄사","놓친 순간","단계별+공통","항상","ex.l","—","—","5",""),
+ ("w.match_point","판 결과","2:2에서 이용자가 잡아 결판 직전 (3점 기준 게임)","공통","항상","w.base","ex.w","lose 쪽","3","타이밍 탭·유혹 버티기"),
+ ("l.match_point","판 결과","2:2에서 이용자가 놓쳐 결판 직전 (3점 기준 게임)","공통","항상","l.base","ex.l","win 쪽","3",""),
+ ("m.ep2_won","기억","2화를 완주한 이용자의 3화 첫 게임","공통","항상","m.ep2_none","—","idle","4",""),
+ ("m.ep2_lost","기억","2화에서 지고 나간 이용자의 3화 첫 게임","공통","항상","m.ep2_none","—","idle","4",""),
+ ("m.ep2_none","기억","2화를 안 한 이용자의 3화 첫 게임","공통","항상","g.start","—","idle","3",""),
+ ("m.saga_all","기억","1·2화를 모두 완주한 이용자의 3화 첫 게임","공통","항상","m.ep2_won","—","idle","3",""),
  ("m.first_meet","기억","이 팩을 처음 함 (계정 평생 1회)","공통","항상","g.start","—","idle","3","기억 키는 시작 대사 자리에 g.start 대신 나옴"),
  ("m.back_won","기억","재방문, 지난 게임을 완주","공통","항상","g.start","—","idle","3",""),
  ("m.back_lost","대체 키","재방문, 지난 게임에서 나감 (v1.1 revisit_lost)","공통","—","g.start","—","—","2",""),
@@ -180,6 +200,7 @@ def grade(r):
 def game_of(k):
     if k in ("g.bluff",) or k.startswith("m.habit"): return "rps"
     if k.startswith(("cham.","ex.cham","m.ep1")): return "cham"
+    if k.startswith(("tap.","ex.tap","m.ep2","m.saga")) or k.endswith(".match_point"): return "tap"
     return "common"
 
 # ── 수집 ────────────────────────────────────────────────────
