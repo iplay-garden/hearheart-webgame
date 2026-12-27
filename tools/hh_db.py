@@ -15,6 +15,8 @@ PACKS = {
                       outfits={1:"후드 집업 + 티셔츠 + 청바지",2:"티셔츠 + 청바지",3:"3단계 의상(레이 화보 수위) + 청바지"}),
   "areum-lab-01": dict(prefix="AR", archetype="승부욕", work="공대 아름이의 학점 비결", data="data_areum.txt",
                       outfits={1:"과잠 + 니트 + 롱스커트",2:"니트 + 롱스커트",3:"3단계 의상(레이 화보 수위) + 롱스커트"}),
+  "bff-home-02": dict(prefix="BH", archetype="장난", work="절친이 내남친 (2화 · 참참참)", data="",
+                      outfits={1:"오버사이즈 맨투맨 + 돌핀 팬츠",2:"나시 + 돌핀 팬츠",3:"3단계 의상(레이 화보 수위) + 돌핀 팬츠"}),
   "lazy-home-01": dict(prefix="LZ", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스", data="data_lazy.txt",
                       outfits={1:"수면 가디건 + 잠옷",2:"잠옷",3:"3단계 의상(레이 화보 수위) + 잠옷 하의"}),
 }
@@ -76,6 +78,17 @@ KEYS = [
  ("g.final_before","게임 순간","최종 보상 직전 (H씬 예고 없이 가까워진 분위기)","3단계","항상","—","—","—","6","속삭임 녹음 권장"),
  ("g.end_win","게임 순간","완주 후 종료","공통","항상","—","—","—","4",""),
  ("g.end_lose","게임 순간","완패 엔딩. 여운 + 다른 게임 복선","단계별+공통","항상","—","—","lose_end","3","실패한 단계 대사 우선"),
+ ("cham.atk","참참참","이용자 공격 차례 직전","단계별","항상","—","—","idle","4","참참참 2화 팩"),
+ ("cham.def","참참참","캐릭터 공격 차례 직전","단계별","항상","—","—","idle","4",""),
+ ("cham.dodge","참참참","이용자 공격을 캐릭터가 피함 (점수 없음)","단계별","70%","—","ex.cham_dodge","look","6","비김 자리. 연승·연패를 끊지 않음"),
+ ("cham.escape","참참참","캐릭터 공격을 이용자가 피함 (점수 없음)","단계별","70%","—","ex.cham_escape","point","6",""),
+ ("cham.dodge_chain","참참참","2번 연속 이상 점수 없음","공통","항상","cham.dodge","—","—","5",""),
+ ("ex.cham_dodge","감탄사","캐릭터가 이용자 공격을 피한 순간","단계별","항상","—","—","—","5",""),
+ ("ex.cham_escape","감탄사","이용자가 캐릭터 공격을 피한 순간","단계별","항상","—","—","—","5",""),
+ ("m.ep1_won","기억 (화 연결)","2화를 처음 할 때, 1화(가위바위보)를 완주한 이용자","공통","항상","m.ep1_none","—","idle","4","m.first_meet 대신"),
+ ("m.ep1_lost","기억 (화 연결)","2화를 처음 할 때, 1화에서 지고 나간 이용자","공통","항상","m.ep1_none","—","idle","4",""),
+ ("m.ep1_perfect","기억 (화 연결)","2화를 처음 할 때, 1화를 무패로 완주","공통","항상","m.ep1_won","—","idle","2",""),
+ ("m.ep1_none","기억 (화 연결)","2화를 처음 할 때, 1화를 안 한 이용자. 1화 사건을 한 줄로","공통","항상","g.start","—","idle","3",""),
  ("m.first_meet","기억","이 팩을 처음 함 (계정 평생 1회)","공통","항상","g.start","—","idle","3","기억 키는 시작 대사 자리에 g.start 대신 나옴"),
  ("m.back_won","기억","재방문, 지난 게임을 완주","공통","항상","g.start","—","idle","3",""),
  ("m.back_lost","대체 키","재방문, 지난 게임에서 나감 (v1.1 revisit_lost)","공통","—","g.start","—","—","2",""),
@@ -125,7 +138,7 @@ def spice(r):
     if any(s in r["text"] for s in SPICY3): return 3
     t=r["text"]; base=1
     if any(s in t for s in SPICY): base=2
-    if r["stage"]==3 and r["key"].split(".")[0] in ("w","l","f","g","d"): base=max(base,2)
+    if r["stage"]==3 and r["key"].split(".")[0] in ("w","l","f","g","d","cham"): base=max(base,2)
     return max(base, r["spice_hint"] or 0)
 
 def kind_of(key):
@@ -157,7 +170,10 @@ def grade(r):
     if k.startswith(("ex.","nv.")) or "clinch" in k or k in ("g.start","g.end_lose","g.final_before","w.sudden","l.sudden"): return "A"
     return "B"
 
-def game_of(k): return "rps" if k in ("g.bluff",) or k.startswith("m.habit") else "common"
+def game_of(k):
+    if k in ("g.bluff",) or k.startswith("m.habit"): return "rps"
+    if k.startswith(("cham.","ex.cham","m.ep1")): return "cham"
+    return "common"
 
 # ── 수집 ────────────────────────────────────────────────────
 def load_old():
@@ -233,9 +249,10 @@ def build_talk():
     return out
 
 # ── 리액션 영상·표정 컷인 ──────────────────────────────────
-EMO_CODE_KO={"pout":"분함","grit":"오기","shock":"놀람","fluster":"당황","shy":"부끄러움","tease":"도발","smug":"여유","glee":"신남","relief":"안도","puzzle":"의아","clear":"패배 인정","fail":"승리 세리머니"}
+EMO_CODE_KO={"look":"고개 돌리기","point":"가리키기","pout":"분함","grit":"오기","shock":"놀람","fluster":"당황","shy":"부끄러움","tease":"도발","smug":"여유","glee":"신남","relief":"안도","puzzle":"의아","clear":"패배 인정","fail":"승리 세리머니"}
 def accepts(stage, code):
     table = LOSE_SIDE[stage] if SIDE_OF[code]=="lose" else WIN_SIDE[stage] if SIDE_OF[code]=="win" else None
+    if code in ("look","point"): return "참참참 판정 방향으로 고름"
     if table is None: return {"puzzle":"의아 (비김 전부)","clear":"결정타 대사 (이용자 승)","fail":"결정타 대사 (이용자 패)"}[code]
     return ", ".join(e for e,codes in table.items() if codes[0]==code)
 
@@ -245,6 +262,10 @@ def build_clips():
         for st,items in stages.items():
             for code,var,desc in items:
                 big = code in ("clear","fail")
+                if code in ("look","point"):
+                    out.append({"클립ID":f"s{st}_{code}_{var}","팩ID":pack,"단계":st,"쪽":SIDE_KO["cham"],"감정 코드":code,"감정":EMO_CODE_KO[code],"변형":var,
+                      "필수/권장":"필수","길이":"2초 (length 25)","시작 → 끝":f"앵커 {st} → 앵커 {st} (AA)","동작":desc,"받는 대사 감정":accepts(st,code)})
+                    continue
                 out.append({"클립ID":f"s{st}_{'r_' if not big and code!='puzzle' else ''}{code}_{var}" if code!="puzzle" else f"s{st}_draw_{var}",
                   "팩ID":pack,"단계":st,"쪽":SIDE_KO[SIDE_OF[code]],"감정 코드":code,"감정":EMO_CODE_KO[code],"변형":var,
                   "필수/권장":"필수" if var=="a" else "권장","길이":"3초 (length 37)" if big else "2초 (length 25)",
