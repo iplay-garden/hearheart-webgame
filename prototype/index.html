@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @keyframes tilt{50%{transform:rotate(7deg) translateX(6px)}}
   #char.react-end .fig{animation:leave 2.6s ease-in-out 2}
   @keyframes leave{60%{transform:translateX(26px) rotate(3deg)}}
-  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
   #flash.go{animation:fl .18s ease-out}
   @keyframes fl{0%{opacity:.75}100%{opacity:0}}
@@ -180,13 +180,13 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 
   <style>
   #ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:#0e0b10e6;overflow:auto}
-  #ov.on{display:flex}
-  .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+  #ov.on{display:flex;align-items:flex-start}
+  .card{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
   .card h1{margin:0;font-size:clamp(32px,10vw,46px);line-height:1.05}
   .card p{margin:0;color:var(--dim)}
   .card .rules{font-size:14px;text-align:left;background:#1d1621;border-radius:14px;padding:12px 14px;color:var(--ink)}
-  .card .rules li{margin:2px 0}
-  .card .sm{font-size:13px;color:var(--dim)}
+  .card .rules{margin:0;padding-left:30px}.card .rules li{margin:2px 0}
+  .card .sm{font-size:13px;color:var(--dim)}.card>.row:last-child{position:sticky;bottom:-20px;background:#0e0b10;padding:10px 0 20px;margin-bottom:-20px}.card summary{min-height:32px;line-height:32px;cursor:pointer}
   .gal{display:grid;gap:8px;text-align:left}.gal div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1621;border-radius:12px;padding:10px 12px;font-size:14px}
   .tools{display:grid;gap:8px;text-align:left;font-size:14px}
   .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{min-height:44px;border-radius:10px;background:#2a2030}.seg button.on{background:var(--acc);color:#fff}
@@ -404,7 +404,7 @@ function title(){S.phase='TITLE';hud();clearBand();idle();
  overlay(`<h1 class="disp">스피드 가위바위보</h1><p>캐릭터를 바꾸면 다른 게임이 됩니다</p>
  <div class="packs">${PACKS.map((p,i)=>`<button data-p="${i}" class="${i===PACK.idx?'on':''}">${esc(p.work)}<small>${esc(p.place)} · ${esc(p.archetype)}</small></button>`).join('')}</div>
  <ul class="rules"><li>한 단계는 3판 2선승, 모두 3단계입니다.</li><li>판마다 이길 확률은 1/2이고, 비기면 다시 합니다.</li><li>같은 단계에서 세 번째로 실패하면 무료로 클리어됩니다.</li><li>게임 보상으로 코인은 지급되지 않습니다.</li><li>희귀 대사는 R 5%, SR 1% 확률로 나옵니다.</li></ul>
- <p class="sm">프로토타입 v1.2 · 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
+ <details class="sm"><summary>프로토타입 안내</summary>프로토타입 v1.2 · 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</details>`,
  [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}]);
  $('ovCard').querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{setPack(Number(b.dataset.p));PACK.files={};title()});}
 
@@ -519,7 +519,7 @@ async function final(){
  $('clipName').textContent='';$('char').style.setProperty('--camdur',(CLIPDUR.final*S.speed/1000)+'s');$('char').classList.add('cam-push');await play('final',{dur:CLIPDUR.final});$('char').classList.remove('cam-push');endGame(true);
 }
 function endGame(won){
- T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
+ T++;S.phase='END';clearBand();['gauge','ring'].forEach(k=>{const el=$(k);if(el)el.style.display='none'});$('reveal').classList.remove('pop');S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
  logEv('game_end',{won,stage:S.stage,spent:S.spent});hud();S.lastWon=won;
  if(won){$('dark').style.opacity=0;sayKey('g.end_full',0);setTimeout(()=>endOverlay(true),2800);return}
  loseEnding();

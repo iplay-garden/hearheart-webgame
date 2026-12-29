@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @keyframes tilt{50%{transform:rotate(7deg) translateX(6px)}}
   #char.react-end .fig{animation:leave 2.6s ease-in-out 2}
   @keyframes leave{60%{transform:translateX(26px) rotate(3deg)}}
-  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
   #flash.go{animation:fl .18s ease-out}
   @keyframes fl{0%{opacity:.75}100%{opacity:0}}
@@ -142,7 +142,7 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @keyframes cnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:1;transform:scale(1)}100%{opacity:1}}
   #reveal{position:absolute;display:none;flex-direction:column;align-items:center;gap:6px}
   #reveal .who{font-size:14px;color:#fff;background:#000a;border-radius:99px;padding:2px 10px}
-  #rHand{width:clamp(110px,34vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1b1218;font-size:clamp(34px,11vw,48px);box-shadow:0 0 0 6px var(--acc),0 10px 40px #000a}
+  #rHand{width:clamp(110px,34vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1b1218;font-size:clamp(24px,7.4vw,34px);white-space:nowrap;box-shadow:0 0 0 6px var(--acc),0 10px 40px #000a}
   #reveal.pop{display:flex;animation:pop .15s ease-out}
   @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
   #rRes{font-size:clamp(26px,8vw,38px);color:var(--win);text-shadow:0 3px 0 #000}
@@ -180,13 +180,13 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 
   <style>
   #ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:#0e0b10e6;overflow:auto}
-  #ov.on{display:flex}
-  .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+  #ov.on{display:flex;align-items:flex-start}
+  .card{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
   .card h1{margin:0;font-size:clamp(32px,10vw,46px);line-height:1.05}
   .card p{margin:0;color:var(--dim)}
   .card .rules{font-size:14px;text-align:left;background:#1d1621;border-radius:14px;padding:12px 14px;color:var(--ink)}
-  .card .rules li{margin:2px 0}
-  .card .sm{font-size:13px;color:var(--dim)}
+  .card .rules{margin:0;padding-left:30px}.card .rules li{margin:2px 0}
+  .card .sm{font-size:13px;color:var(--dim)}.card>.row:last-child{position:sticky;bottom:-20px;background:#0e0b10;padding:10px 0 20px;margin-bottom:-20px}.card summary{min-height:32px;line-height:32px;cursor:pointer}
   .gal{display:grid;gap:8px;text-align:left}.gal div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1621;border-radius:12px;padding:10px 12px;font-size:14px}
   .tools{display:grid;gap:8px;text-align:left;font-size:14px}
   .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{min-height:44px;border-radius:10px;background:#2a2030}.seg button.on{background:var(--acc);color:#fff}
@@ -230,7 +230,7 @@ const PACKS=[
 const PACK={cost:{game:20,continue:5,bonus:5,skip:30},hasBonus:true,files:{}};
 function setPack(i){const p=PACKS[i];Object.assign(PACK,{idx:i,prev:p.prev,id:p.id,work:p.work,name:p.name,place:p.place,archetype:p.archetype,outfits:p.outfits});OUTFIT=['',...p.colors];TALK=TALKS[p.id];S.used=new Set();S.recentEx=[];document.documentElement.style.setProperty('--room1',p.room[0]);document.documentElement.style.setProperty('--room2',p.room[1]);S.recent={};}
 
-const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{},used:new Set(),recentEx:[],drawChain:0,firstLead:null,lostRounds:0,hour:'auto'};
+const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{},used:new Set(),recentEx:[],drawChain:0,firstLead:null,lostRounds:0,hour:'auto',prevEp:'auto'};
 let T=0;
 
 // ---------- 소리 (임시 효과음) ----------
@@ -335,6 +335,7 @@ async function react(cx,emo,line){const n=clipFor(cx,emo,line);const d=document.
 function memStartKey(){
  const m=mem(),now=Date.now(),h=hourNow(),has=k=>LINES.some(l=>l.pack===PACK.id&&l.key===k)||(FB[k]||[]).some(f=>LINES.some(l=>l.pack===PACK.id&&l.key===f));
  const c=[];
+ if(S.prevEp!=='auto')c.push({none:'m.ep1_none',lost:'m.ep1_lost',won:'m.ep1_won',perfect:'m.ep1_perfect',saga:'m.saga_all'}[S.prevEp]);
  if(!m.games){const p=MEMALL[PACK.prev];c.push(!p||!p.games?'m.ep1_none':(p.last&&p.last.won&&p.last.perfect)?'m.ep1_perfect':p.clears?'m.ep1_won':'m.ep1_lost')}
  if([3,10,30].includes(m.clears)&&m.milestone!==m.clears){c.push('m.clear_'+m.clears)}
  if(m.games&&now-m.lastAt>7*864e5)c.push('m.back_long');
@@ -404,7 +405,7 @@ function title(){S.phase='TITLE';hud();clearBand();idle();
  overlay(`<h1 class="disp">참참참</h1><p>1화 그 일 이후, 같은 그녀와 다른 곳에서</p>
  <div class="packs">${PACKS.map((p,i)=>`<button data-p="${i}" class="${i===PACK.idx?'on':''}">${esc(p.work)}<small>${esc(p.place)} · ${esc(p.archetype)}</small></button>`).join('')}</div>
  <ul class="rules"><li>내 공격: 세 번째 "참!"에 왼쪽·오른쪽을 가리킵니다. 캐릭터 고개가 같은 쪽이면 1점.</li><li>내 수비: 캐릭터가 가리키는 쪽을 피해 고개를 돌립니다. 같은 쪽이면 캐릭터 1점.</li><li>공격·수비는 판마다 바뀌고, 먼저 2점을 내면 단계 클리어. 모두 3단계입니다.</li><li>입력 제한은 1.2초, 판마다 점수가 날 확률은 1/2입니다.</li><li>같은 단계에서 세 번째로 실패하면 무료로 클리어됩니다.</li><li>게임 보상으로 코인은 지급되지 않습니다.</li><li>희귀 대사는 R 5%, SR 1% 확률로 나옵니다.</li></ul>
- <p class="sm">참참참 프로토타입 v0.1 (2화 팩) · 1화 가위바위보를 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
+ <details class="sm"><summary>프로토타입 안내</summary>참참참 프로토타입 v0.2 (2화 팩) · 1화 가위바위보를 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 게임마다 링크를 따로 열면 지난 화 기록이 이어지지 않으니, 테스트 도구의 지난 화 기록 가정으로 첫 대사를 바꿔 보세요. 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</details>`,
  [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}]);
  $('ovCard').querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{setPack(Number(b.dataset.p));PACK.files={};title()});}
 
@@ -525,7 +526,7 @@ async function final(){
  $('clipName').textContent='';$('char').style.setProperty('--camdur',(CLIPDUR.final*S.speed/1000)+'s');$('char').classList.add('cam-push');await play('final',{dur:CLIPDUR.final});$('char').classList.remove('cam-push');endGame(true);
 }
 function endGame(won){
- T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
+ T++;S.phase='END';clearBand();['gauge','ring'].forEach(k=>{const el=$(k);if(el)el.style.display='none'});$('reveal').classList.remove('pop');S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
  logEv('game_end',{won,stage:S.stage,spent:S.spent});hud();S.lastWon=won;
  if(won){$('dark').style.opacity=0;sayKey('g.end_full',0);setTimeout(()=>endOverlay(true),2800);return}
  loseEnding();
@@ -545,7 +546,7 @@ function endOverlay(won){$('bubble').classList.remove('on');bubT++;overlay(`<h1 
 function gallery(){overlay(`<h1 class="disp">갤러리</h1><div class="gal">${S.gallery.length?S.gallery.map(g=>`<div><span>${esc(g.name)}</span><small class="sm">${esc(g.id)}</small></div>`).join(''):'<p>아직 해금한 영상이 없습니다.</p>'}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>대사 도감</b><span>${dexCount().seen} / ${dexCount().total}</span><b>희귀 대사</b><span>${dexCount().rare} / ${dexCount().rareTotal}</span></div><p class="sm">해금한 영상과 스틸, 들은 대사(성우 음성)는 무료로 다시 볼 수 있습니다. 대사 도감은 v1.2 제안 기능입니다.</p>`,[{t:'돌아가기',c:'alt',f:()=>S.phase==='END'?endOverlay(S.lastWon):title()}])}
 function tools(){
  const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button data-k="${k}" data-v="${o[0]}" class="${S[k]==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
- overlay(`<h1 class="disp">테스트 도구</h1><div class="tools"><span>다음 판 결과</span>${seg('force',[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']])}<span>임시 클립 길이</span>${seg('speed',[[1,'보통'],[.5,'절반'],[.25,'짧게'],[2,'길게']])}<span>접속 시각 가정</span>${seg('hour',[['auto','실제'],['3','새벽 3시'],['8','아침 8시'],['15','오후 3시']])}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>이 팩 게임 수</b><span>${mem().games}회 · 완주 ${mem().clears}회</span><b>지난 게임</b><span>${mem().last?(mem().last.won?'완주'+(mem().last.perfect?' (무패)':''):mem().last.stage+'단계에서 나감'):'없음'}</span><b>오늘</b><span>${mem().today}회</span><b>들은 대사</b><span>${dexCount().seen} / ${dexCount().total}</span></div><p class="sm">개발 확인용입니다. 실제 판정은 서버가 1/3씩 균등하게 정합니다.</p>`,
+ overlay(`<h1 class="disp">테스트 도구</h1><div class="tools"><span>다음 판 결과</span>${seg('force',[['auto','무작위'],['win','내 점수'],['lose','상대 점수'],['draw','피함']])}<span>임시 클립 길이</span>${seg('speed',[[1,'보통'],[.5,'절반'],[.25,'짧게'],[2,'길게']])}<span>지난 화 기록 가정 (첫 대사)</span>${seg('prevEp',[['auto','실제'],['none','안 함'],['lost','중도 종료'],['won','완주'],['perfect','무패 완주']])}<span>접속 시각 가정</span>${seg('hour',[['auto','실제'],['3','새벽 3시'],['8','아침 8시'],['15','오후 3시']])}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>이 팩 게임 수</b><span>${mem().games}회 · 완주 ${mem().clears}회</span><b>지난 게임</b><span>${mem().last?(mem().last.won?'완주'+(mem().last.perfect?' (무패)':''):mem().last.stage+'단계에서 나감'):'없음'}</span><b>오늘</b><span>${mem().today}회</span><b>들은 대사</b><span>${dexCount().seen} / ${dexCount().total}</span></div><p class="sm">개발 확인용입니다. 실제 판정은 서버가 정하고, 판마다 점수가 날 확률은 1/2입니다.</p>`,
  [{t:'코인 +100',c:'acc',f:()=>{S.coins+=100;hud();tools()}},{t:'기억 초기화',c:'alt',f:()=>{MEMALL[PACK.id]=undefined;delete MEMALL[PACK.id];saveMem();tools()}},{t:'닫기',c:'alt',f:()=>S.phase==='TITLE'?title():resume()}]);
  $('ovCard').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=k==='speed'?Number(b.dataset.v):b.dataset.v;tools()});
 }
@@ -574,6 +575,9 @@ $('pick').onchange=async e=>{
 };
 
 // ---------- 입력 ----------
+let swX=null;$('char').style.touchAction='none';
+$('char').addEventListener('pointerdown',e=>{swX=S.phase==='INPUT'?e.clientX:null});
+addEventListener('pointerup',e=>{if(swX==null)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)>=40)choose(dx<0?0:1,$('bandRow').children[dx<0?0:1])});
 $('bPause').onclick=pause;$('bToolsPC').onclick=()=>{if(S.phase==='TITLE')tools();else{pause();tools()}};
 $('bMute').onclick=()=>{S.muted=!S.muted;$('bMute').textContent=S.muted?'소리 끔':'소리 켬'};
 $('frame').addEventListener('click',e=>{if(e.target.closest('button'))return;if(skipFn){skipFn();return}if(e.target.closest('#char'))touch()});

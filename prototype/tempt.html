@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
   @keyframes tilt{50%{transform:rotate(7deg) translateX(6px)}}
   #char.react-end .fig{animation:leave 2.6s ease-in-out 2}
   @keyframes leave{60%{transform:translateX(26px) rotate(3deg)}}
-  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
   #flash.go{animation:fl .18s ease-out}
   @keyframes fl{0%{opacity:.75}100%{opacity:0}}
@@ -180,13 +180,13 @@ button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
 
   <style>
   #ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:#0e0b10e6;overflow:auto}
-  #ov.on{display:flex}
-  .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+  #ov.on{display:flex;align-items:flex-start}
+  .card{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
   .card h1{margin:0;font-size:clamp(32px,10vw,46px);line-height:1.05}
   .card p{margin:0;color:var(--dim)}
   .card .rules{font-size:14px;text-align:left;background:#1d1621;border-radius:14px;padding:12px 14px;color:var(--ink)}
-  .card .rules li{margin:2px 0}
-  .card .sm{font-size:13px;color:var(--dim)}
+  .card .rules{margin:0;padding-left:30px}.card .rules li{margin:2px 0}
+  .card .sm{font-size:13px;color:var(--dim)}.card>.row:last-child{position:sticky;bottom:-20px;background:#0e0b10;padding:10px 0 20px;margin-bottom:-20px}.card summary{min-height:32px;line-height:32px;cursor:pointer}
   .gal{display:grid;gap:8px;text-align:left}.gal div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1621;border-radius:12px;padding:10px 12px;font-size:14px}
   .tools{display:grid;gap:8px;text-align:left;font-size:14px}
   .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{min-height:44px;border-radius:10px;background:#2a2030}.seg button.on{background:var(--acc);color:#fff}
@@ -230,7 +230,7 @@ const PACKS=[
 const PACK={cost:{game:20,continue:5,bonus:5,skip:30},hasBonus:true,files:{}};
 function setPack(i){const p=PACKS[i];Object.assign(PACK,{idx:i,prev:p.prev,prev1:p.prev1,id:p.id,work:p.work,name:p.name,place:p.place,archetype:p.archetype,outfits:p.outfits});OUTFIT=['',...p.colors];TALK=TALKS[p.id];S.used=new Set();S.recentEx=[];document.documentElement.style.setProperty('--room1',p.room[0]);document.documentElement.style.setProperty('--room2',p.room[1]);S.recent={};}
 
-const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{},used:new Set(),recentEx:[],drawChain:0,firstLead:null,lostRounds:0,hour:'auto'};
+const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{},used:new Set(),recentEx:[],drawChain:0,firstLead:null,lostRounds:0,hour:'auto',prevEp:'auto'};
 let T=0;
 
 // ---------- 소리 (임시 효과음) ----------
@@ -335,6 +335,7 @@ async function react(cx,emo,line){const n=clipFor(cx,emo,line);const d=document.
 function memStartKey(){
  const m=mem(),now=Date.now(),h=hourNow(),has=k=>LINES.some(l=>l.pack===PACK.id&&l.key===k)||(FB[k]||[]).some(f=>LINES.some(l=>l.pack===PACK.id&&l.key===f));
  const c=[];
+ if(S.prevEp!=='auto')c.push({none:'m.ep3_none',lost:'m.ep3_lost',won:'m.ep3_won',perfect:'m.ep3_perfect',saga:'m.saga_all'}[S.prevEp]);
  if(!m.games){const p=MEMALL[PACK.prev],p1=MEMALL[PACK.prev1];c.push((p&&p.clears&&p1&&p1.clears)?'m.saga_all':(!p||!p.games)?'m.ep3_none':(p.last&&p.last.won&&p.last.perfect)?'m.ep3_perfect':p.clears?'m.ep3_won':'m.ep3_lost')}
  if([3,10,30].includes(m.clears)&&m.milestone!==m.clears){c.push('m.clear_'+m.clears)}
  if(m.games&&now-m.lastAt>7*864e5)c.push('m.back_long');
@@ -404,7 +405,7 @@ function title(){S.phase='TITLE';hud();clearBand();idle();
  overlay(`<h1 class="disp">유혹 버티기</h1><p>4화. 이번엔 그녀가 먼저 다가와요. 버텨 봐요</p>
  <div class="packs">${PACKS.map((p,i)=>`<button data-p="${i}" class="${i===PACK.idx?'on':''}">${esc(p.work)}<small>${esc(p.place)} · ${esc(p.archetype)}</small></button>`).join('')}</div>
  <ul class="rules"><li>그녀가 유혹하는 동안 '참기'(PC는 Space)를 누른 채 버팁니다. 게이지가 다 차면 버틴 것, 중간에 손을 떼면 넘어간 것.</li><li>가끔 미끼와 함께 '다가가기'가 번쩍입니다. 누르면 넘어갑니다.</li><li>먼저 3번 버티면 단계 클리어(그녀가 스스로 한 겹 벗음), 먼저 3번 넘어가면 실패. 모두 3단계입니다.</li><li>같은 단계에서 세 번째로 실패하면 무료로 클리어됩니다.</li><li>게임 보상으로 코인은 지급되지 않습니다.</li><li>희귀 대사는 R 5%, SR 1% 확률로 나옵니다.</li></ul>
- <p class="sm">유혹 버티기 프로토타입 v0.1 (4화 팩, 대사 초안) · 3화 타이밍 탭을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
+ <details class="sm"><summary>프로토타입 안내</summary>유혹 버티기 프로토타입 v0.2 (4화 팩, 대사 초안) · 3화 타이밍 탭을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 게임마다 링크를 따로 열면 지난 화 기록이 이어지지 않으니, 테스트 도구의 지난 화 기록 가정으로 첫 대사를 바꿔 보세요. 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</details>`,
  [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}]);
  $('ovCard').querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{setPack(Number(b.dataset.p));PACK.files={};title()});}
 
@@ -412,7 +413,7 @@ function title(){S.phase='TITLE';hud();clearBand();idle();
 function startGame(){
  try{AC=AC||new AudioContext();AC.resume()}catch(e){}
  if(!spend(PACK.cost.game,'game'))return;
- closeOv();Object.assign(S,{stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:PACK.cost.game,used:new Set(),drawChain:0,firstLead:null,lostRounds:0,touchN:0,lastClinch:''});$('gauge')&&($('gauge').style.display='none');
+ closeOv();Object.assign(S,{stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:PACK.cost.game,used:new Set(),drawChain:0,firstLead:null,lostRounds:0,touchN:0,lastClinch:'',warm:false});$('gauge')&&($('gauge').style.display='none');
  logEv('game_start',{pack:PACK.id});hud();idle();
  S.record=S.records[PACK.id]=S.records[PACK.id]||{won:0,lost:0,last:null};hud();
  {const m=mem(),d=new Date().toDateString();if(m.day!==d){m.day=d;m.today=0}const k=memStartKey();m.today++;saveMem();sayKey(k,0)}
@@ -421,19 +422,23 @@ function startGame(){
 let resolvePick=null,idleTO=0;
 // 유혹 버티기: 단계별 유혹 길이·미끼 확률 [제안]
 const TEMPTCFG={1:{len:3000,bait:.30},2:{len:3500,bait:.40},3:{len:4000,bait:.50}};
-let holding=false,holdOn=null,holdOff=null,baitFn=null;
+// holdPid: '참기'를 누른 손가락. 판이 바뀌어 버튼이 새로 그려져도 같은 손가락이 떨어지면 바로 놓은 것으로 침
+let holdPid=null,holding=false,holdOn=null,holdOff=null,baitFn=null;
 function gaugeEl(){let g=$('gauge');if(g)return g;g=document.createElement('div');g.id='gauge';
- g.style.cssText='position:absolute;left:12%;right:12%;top:14%;height:10px;border-radius:6px;background:#ffffff22;display:none;overflow:hidden;box-shadow:0 2px 10px #0008';
+ g.style.cssText='position:absolute;left:12%;right:12%;top:18%;height:10px;border-radius:6px;background:#ffffff22;display:none;box-shadow:0 2px 10px #0008';
  g.innerHTML='<div id="gfill" style="height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff4d6d);border-radius:6px"></div><div id="gtxt" class="disp" style="position:absolute;left:0;right:0;top:16px;text-align:center;font-size:15px;text-shadow:0 2px 6px #000"></div>';
  $('center').appendChild(g);return g}
 function holdStart(){if(holding)return;holding=true;const b=$('bandRow').children[0];b&&b.classList.add('pressed');holdOn&&holdOn()}
-function holdEnd(){if(!holding)return;holding=false;const b=$('bandRow').children[0];b&&b.classList.remove('pressed');holdOff&&holdOff()}
+function holdEnd(){holdPid=null;if(!holding)return;holding=false;const b=$('bandRow').children[0];b&&b.classList.remove('pressed');holdOff&&holdOff()}
 function temptBand(baitOn){band([{t:'참기',s:'누른 채 유지 · Space',c:'acc'},{t:'다가가기',s:'미끼',c:'alt',off:!baitOn,f:()=>baitFn&&baitFn()}]);
  const hb=$('bandRow').children[0];hb.onclick=null;
- hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdStart()};
- hb.onpointerup=hb.onpointercancel=()=>holdEnd();hb.oncontextmenu=e=>e.preventDefault();hb.style.touchAction='none';hb.style.userSelect='none';
+ hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdPid=e.pointerId;holdStart()};
+ hb.oncontextmenu=e=>e.preventDefault();hb.style.touchAction='none';hb.style.userSelect='none';
+ // '참기'를 누른 채 다른 손가락으로 눌러도 되도록 click이 아니라 pointerdown으로 받음
+ const bb=$('bandRow').children[1];bb.style.touchAction='none';bb.onpointerdown=()=>{if(!bb.disabled&&baitFn)baitFn()};
  if(holding)hb.classList.add('pressed')}
 function setBait(on){const bb=$('bandRow').children[1];if(!bb)return;bb.disabled=!on;bb.classList.toggle('acc',on);bb.classList.toggle('alt',!on)}
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===holdPid)holdEnd()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)holdEnd()});
 function ctx3(res,bonus){
  const win=res===1,side=win?'lose':'win',need=S.mode==='sudden'?1:3,me=S.me,cpu=S.cpu;
@@ -460,8 +465,9 @@ async function round(bonus=false){
  // 1.5초 안에 누르지 않으면 손을 뗀 상태로 시작 (= 바로 넘어감)
  const forced=S.force==='win'||S.force==='lose'||S.force==='draw';
  if(forced)holdStart();
- const started=holding||await new Promise(res=>{holdOn=()=>res(true);setTimeout(()=>res(false),1500)});
- holdOn=null;if(t!==T)return;
+ const firstWait=!S.warm; // 게임의 첫 판만 6초까지 기다림 (조작을 익힐 시간)
+ const started=holding||await new Promise(res=>{holdOn=()=>res(true);setTimeout(()=>res(false),firstWait?6000:1500)});
+ S.warm=true;holdOn=null;if(t!==T)return;
  S.phase='INPUT';let gave=null;
  if(!started)gave='release';
  else{
@@ -561,7 +567,7 @@ async function final(){
  $('clipName').textContent='';$('char').style.setProperty('--camdur',(CLIPDUR.final*S.speed/1000)+'s');$('char').classList.add('cam-push');await play('final',{dur:CLIPDUR.final});$('char').classList.remove('cam-push');endGame(true);
 }
 function endGame(won){
- T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
+ T++;S.phase='END';clearBand();['gauge','ring'].forEach(k=>{const el=$(k);if(el)el.style.display='none'});$('reveal').classList.remove('pop');S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
  logEv('game_end',{won,stage:S.stage,spent:S.spent});hud();S.lastWon=won;
  if(won){$('dark').style.opacity=0;sayKey('g.end_full',0);setTimeout(()=>endOverlay(true),2800);return}
  loseEnding();
@@ -581,7 +587,7 @@ function endOverlay(won){$('bubble').classList.remove('on');bubT++;overlay(`<h1 
 function gallery(){overlay(`<h1 class="disp">갤러리</h1><div class="gal">${S.gallery.length?S.gallery.map(g=>`<div><span>${esc(g.name)}</span><small class="sm">${esc(g.id)}</small></div>`).join(''):'<p>아직 해금한 영상이 없습니다.</p>'}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>대사 도감</b><span>${dexCount().seen} / ${dexCount().total}</span><b>희귀 대사</b><span>${dexCount().rare} / ${dexCount().rareTotal}</span></div><p class="sm">해금한 영상과 스틸, 들은 대사(성우 음성)는 무료로 다시 볼 수 있습니다. 대사 도감은 v1.2 제안 기능입니다.</p>`,[{t:'돌아가기',c:'alt',f:()=>S.phase==='END'?endOverlay(S.lastWon):title()}])}
 function tools(){
  const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button data-k="${k}" data-v="${o[0]}" class="${S[k]==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
- overlay(`<h1 class="disp">테스트 도구</h1><div class="tools"><span>다음 판 결과</span>${seg('force',[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']])}<span>임시 클립 길이</span>${seg('speed',[[1,'보통'],[.5,'절반'],[.25,'짧게'],[2,'길게']])}<span>접속 시각 가정</span>${seg('hour',[['auto','실제'],['3','새벽 3시'],['8','아침 8시'],['15','오후 3시']])}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>이 팩 게임 수</b><span>${mem().games}회 · 완주 ${mem().clears}회</span><b>지난 게임</b><span>${mem().last?(mem().last.won?'완주'+(mem().last.perfect?' (무패)':''):mem().last.stage+'단계에서 나감'):'없음'}</span><b>오늘</b><span>${mem().today}회</span><b>들은 대사</b><span>${dexCount().seen} / ${dexCount().total}</span></div><p class="sm">개발 확인용입니다. 실제 판정은 서버가 1/3씩 균등하게 정합니다.</p>`,
+ overlay(`<h1 class="disp">테스트 도구</h1><div class="tools"><span>다음 판 결과</span>${seg('force',[['auto','직접'],['win','버팀'],['lose','손 뗌'],['draw','미끼 누름']])}<span>임시 클립 길이</span>${seg('speed',[[1,'보통'],[.5,'절반'],[.25,'짧게'],[2,'길게']])}<span>지난 화 기록 가정 (첫 대사)</span>${seg('prevEp',[['auto','실제'],['none','안 함'],['lost','중도 종료'],['won','완주'],['perfect','무패 완주'],['saga','전 화 완주']])}<span>접속 시각 가정</span>${seg('hour',[['auto','실제'],['3','새벽 3시'],['8','아침 8시'],['15','오후 3시']])}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>이 팩 게임 수</b><span>${mem().games}회 · 완주 ${mem().clears}회</span><b>지난 게임</b><span>${mem().last?(mem().last.won?'완주'+(mem().last.perfect?' (무패)':''):mem().last.stage+'단계에서 나감'):'없음'}</span><b>오늘</b><span>${mem().today}회</span><b>들은 대사</b><span>${dexCount().seen} / ${dexCount().total}</span></div><p class="sm">개발 확인용입니다. 실제 서비스에서는 미끼 시각을 서버가 정하고, 누른 시각과 뗀 시각을 서버가 확인합니다.</p>`,
  [{t:'코인 +100',c:'acc',f:()=>{S.coins+=100;hud();tools()}},{t:'기억 초기화',c:'alt',f:()=>{MEMALL[PACK.id]=undefined;delete MEMALL[PACK.id];saveMem();tools()}},{t:'닫기',c:'alt',f:()=>S.phase==='TITLE'?title():resume()}]);
  $('ovCard').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=k==='speed'?Number(b.dataset.v):b.dataset.v;tools()});
 }

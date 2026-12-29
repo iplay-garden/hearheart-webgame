@@ -118,11 +118,23 @@ rep("if(e.key===' '||e.key==='Enter'){if(skipFn){e.preventDefault();skipFn()}ret
 rep('<h1 class="disp">스피드 가위바위보</h1><p>캐릭터를 바꾸면 다른 게임이 됩니다</p>',
     '<h1 class="disp">타이밍 탭</h1><p>3화. 그녀가 "지금!" 하는 순간을 잡아요</p>')
 rep('<ul class="rules"><li>한 단계는 3판 2선승, 모두 3단계입니다.</li><li>판마다 이길 확률은 1/2이고, 비기면 다시 합니다.</li>',
-    '<ul class="rules"><li>링 위의 흰 점이 노란 구역을 지날 때 \'지금!\'(PC는 Space)을 누릅니다. 빨간 한가운데면 PERFECT.</li><li>먼저 3번 잡으면 단계 클리어, 먼저 3번 놓치면 실패. 모두 3단계입니다.</li><li>단계가 오를수록 링이 빨라지고 구역이 좁아집니다. 잡은 순간은 스틸로 갤러리에 남습니다.</li>')
-rep('프로토타입 v1.2 · ', '타이밍 탭 프로토타입 v0.1 (3화 팩, 대사 초안) · 2화 참참참을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. ')
+    '<ul class="rules"><li>링 위의 흰 점이 노란 구역을 지날 때 \'지금!\'이나 화면 아무 곳(PC는 Space)을 누릅니다. 빨간 한가운데면 PERFECT.</li><li>먼저 3번 잡으면 단계 클리어, 먼저 3번 놓치면 실패. 모두 3단계입니다.</li><li>단계가 오를수록 링이 빨라지고 구역이 좁아집니다. 잡은 순간은 스틸로 갤러리에 남습니다.</li>')
+rep('프로토타입 v1.2 · ', '타이밍 탭 프로토타입 v0.2 (3화 팩, 대사 초안) · 2화 참참참을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 게임마다 링크를 따로 열면 지난 화 기록이 이어지지 않으니, 테스트 도구의 지난 화 기록 가정으로 첫 대사를 바꿔 보세요. ')
 rep("<b>다음 만남 · 곧 공개</b><br>${esc(josa(PACK.name,'와','과'))}의 승부는 다른 게임에서 이어집니다.",
-    "<b>4화 · 유혹 버티기 예고</b><br>다음엔 ${esc(PACK.name)}가 먼저 찾아옵니다. 이번엔 네가 참아 봐.")
+    "<b>4화 · 유혹 버티기 예고</b><br>다음엔 ${esc(josa(PACK.name,'가','이'))} 먼저 유혹합니다. 이번엔 당신이 참을 차례예요.")
 rep('단축키: 1·2·3 선택', '단축키: Space 또는 1로 탭')
+
+
+# ── v0.2 (12/29): 지난 화 기록 가정, 테스트 도구 문구 ──
+rep("if(!m.games){const p=", "if(S.prevEp!=='auto')c.push({none:'m.ep2_none',lost:'m.ep2_lost',won:'m.ep2_won',perfect:'m.ep2_perfect',saga:'m.saga_all'}[S.prevEp]);\n if(!m.games){const p=")
+rep("hour:'auto'}", "hour:'auto',prevEp:'auto'}")
+rep("<span>접속 시각 가정</span>", "<span>지난 화 기록 가정 (첫 대사)</span>${seg('prevEp',[['auto','실제'],['none','안 함'],['lost','중도 종료'],['won','완주'],['perfect','무패 완주'],['saga','전 화 완주']])}<span>접속 시각 가정</span>")
+rep("[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']]", "[['auto','직접'],['win','PERFECT'],['draw','GOOD'],['lose','MISS']]")
+rep("실제 판정은 서버가 1/3씩 균등하게 정합니다.", "실제 서비스에서는 누른 시각을 서버가 확인해 판정합니다.")
+# 판정은 손을 뗄 때(click)가 아니라 닿는 순간(pointerdown)에 함. 화면 아무 곳이나 눌러도 됨
+rep("$('bPause').onclick=pause;", """$('char').style.touchAction='none';
+$('frame').addEventListener('pointerdown',e=>{if(S.phase!=='INPUT'||!resolvePick||$('ov').classList.contains('on')||e.target.closest('#hud'))return;choose(0,$('bandRow').children[0])});
+$('bPause').onclick=pause;""")
 
 rows = [r for r in csv.DictReader(open(R + '/dialogue-db/lines.csv', encoding='utf-8-sig')) if r['팩ID'] in EP3]
 L = [[r['대사ID'], r['상황 키'], int(r['단계']), KIND[r['종류']], r['대사'], r['감정'], r['희귀도'], int(r['가중치']), r['음성'], r['팩ID']] for r in rows]

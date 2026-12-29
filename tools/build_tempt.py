@@ -41,19 +41,23 @@ rep("if(!m.games)c.push('m.first_meet');",
 a = h.find('async function round(bonus=false){'); b = h.find('function choose(i,el)')
 h = h[:a] + r"""// 유혹 버티기: 단계별 유혹 길이·미끼 확률 [제안]
 const TEMPTCFG={1:{len:3000,bait:.30},2:{len:3500,bait:.40},3:{len:4000,bait:.50}};
-let holding=false,holdOn=null,holdOff=null,baitFn=null;
+// holdPid: '참기'를 누른 손가락. 판이 바뀌어 버튼이 새로 그려져도 같은 손가락이 떨어지면 바로 놓은 것으로 침
+let holdPid=null,holding=false,holdOn=null,holdOff=null,baitFn=null;
 function gaugeEl(){let g=$('gauge');if(g)return g;g=document.createElement('div');g.id='gauge';
- g.style.cssText='position:absolute;left:12%;right:12%;top:14%;height:10px;border-radius:6px;background:#ffffff22;display:none;overflow:hidden;box-shadow:0 2px 10px #0008';
+ g.style.cssText='position:absolute;left:12%;right:12%;top:18%;height:10px;border-radius:6px;background:#ffffff22;display:none;box-shadow:0 2px 10px #0008';
  g.innerHTML='<div id="gfill" style="height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff4d6d);border-radius:6px"></div><div id="gtxt" class="disp" style="position:absolute;left:0;right:0;top:16px;text-align:center;font-size:15px;text-shadow:0 2px 6px #000"></div>';
  $('center').appendChild(g);return g}
 function holdStart(){if(holding)return;holding=true;const b=$('bandRow').children[0];b&&b.classList.add('pressed');holdOn&&holdOn()}
-function holdEnd(){if(!holding)return;holding=false;const b=$('bandRow').children[0];b&&b.classList.remove('pressed');holdOff&&holdOff()}
+function holdEnd(){holdPid=null;if(!holding)return;holding=false;const b=$('bandRow').children[0];b&&b.classList.remove('pressed');holdOff&&holdOff()}
 function temptBand(baitOn){band([{t:'참기',s:'누른 채 유지 · Space',c:'acc'},{t:'다가가기',s:'미끼',c:'alt',off:!baitOn,f:()=>baitFn&&baitFn()}]);
  const hb=$('bandRow').children[0];hb.onclick=null;
- hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdStart()};
- hb.onpointerup=hb.onpointercancel=()=>holdEnd();hb.oncontextmenu=e=>e.preventDefault();hb.style.touchAction='none';hb.style.userSelect='none';
+ hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdPid=e.pointerId;holdStart()};
+ hb.oncontextmenu=e=>e.preventDefault();hb.style.touchAction='none';hb.style.userSelect='none';
+ // '참기'를 누른 채 다른 손가락으로 눌러도 되도록 click이 아니라 pointerdown으로 받음
+ const bb=$('bandRow').children[1];bb.style.touchAction='none';bb.onpointerdown=()=>{if(!bb.disabled&&baitFn)baitFn()};
  if(holding)hb.classList.add('pressed')}
 function setBait(on){const bb=$('bandRow').children[1];if(!bb)return;bb.disabled=!on;bb.classList.toggle('acc',on);bb.classList.toggle('alt',!on)}
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===holdPid)holdEnd()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)holdEnd()});
 function ctx3(res,bonus){
  const win=res===1,side=win?'lose':'win',need=S.mode==='sudden'?1:3,me=S.me,cpu=S.cpu;
@@ -80,8 +84,9 @@ async function round(bonus=false){
  // 1.5초 안에 누르지 않으면 손을 뗀 상태로 시작 (= 바로 넘어감)
  const forced=S.force==='win'||S.force==='lose'||S.force==='draw';
  if(forced)holdStart();
- const started=holding||await new Promise(res=>{holdOn=()=>res(true);setTimeout(()=>res(false),1500)});
- holdOn=null;if(t!==T)return;
+ const firstWait=!S.warm; // 게임의 첫 판만 6초까지 기다림 (조작을 익힐 시간)
+ const started=holding||await new Promise(res=>{holdOn=()=>res(true);setTimeout(()=>res(false),firstWait?6000:1500)});
+ S.warm=true;holdOn=null;if(t!==T)return;
  S.phase='INPUT';let gave=null;
  if(!started)gave='release';
  else{
@@ -145,8 +150,17 @@ rep('<h1 class="disp">스피드 가위바위보</h1><p>캐릭터를 바꾸면 �
     '<h1 class="disp">유혹 버티기</h1><p>4화. 이번엔 그녀가 먼저 다가와요. 버텨 봐요</p>')
 rep('<ul class="rules"><li>한 단계는 3판 2선승, 모두 3단계입니다.</li><li>판마다 이길 확률은 1/2이고, 비기면 다시 합니다.</li>',
     '<ul class="rules"><li>그녀가 유혹하는 동안 \'참기\'(PC는 Space)를 누른 채 버팁니다. 게이지가 다 차면 버틴 것, 중간에 손을 떼면 넘어간 것.</li><li>가끔 미끼와 함께 \'다가가기\'가 번쩍입니다. 누르면 넘어갑니다.</li><li>먼저 3번 버티면 단계 클리어(그녀가 스스로 한 겹 벗음), 먼저 3번 넘어가면 실패. 모두 3단계입니다.</li>')
-rep('프로토타입 v1.2 · ', '유혹 버티기 프로토타입 v0.1 (4화 팩, 대사 초안) · 3화 타이밍 탭을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. ')
+rep('프로토타입 v1.2 · ', '유혹 버티기 프로토타입 v0.2 (4화 팩, 대사 초안) · 3화 타이밍 탭을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 게임마다 링크를 따로 열면 지난 화 기록이 이어지지 않으니, 테스트 도구의 지난 화 기록 가정으로 첫 대사를 바꿔 보세요. ')
 rep('단축키: 1·2·3 선택', '단축키: Space를 누른 채 유지')
+
+
+# ── v0.2 (12/29): 지난 화 기록 가정, 테스트 도구 문구 ──
+rep("if(!m.games){const p=", "if(S.prevEp!=='auto')c.push({none:'m.ep3_none',lost:'m.ep3_lost',won:'m.ep3_won',perfect:'m.ep3_perfect',saga:'m.saga_all'}[S.prevEp]);\n if(!m.games){const p=")
+rep("hour:'auto'}", "hour:'auto',prevEp:'auto'}")
+rep("<span>접속 시각 가정</span>", "<span>지난 화 기록 가정 (첫 대사)</span>${seg('prevEp',[['auto','실제'],['none','안 함'],['lost','중도 종료'],['won','완주'],['perfect','무패 완주'],['saga','전 화 완주']])}<span>접속 시각 가정</span>")
+rep("[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']]", "[['auto','직접'],['win','버팀'],['lose','손 뗌'],['draw','미끼 누름']]")
+rep("실제 판정은 서버가 1/3씩 균등하게 정합니다.", "실제 서비스에서는 미끼 시각을 서버가 정하고, 누른 시각과 뗀 시각을 서버가 확인합니다.")
+rep("lostRounds:0,touchN:0,lastClinch:''});", "lostRounds:0,touchN:0,lastClinch:'',warm:false});")
 
 rows = [r for r in csv.DictReader(open(R + '/dialogue-db/lines.csv', encoding='utf-8-sig')) if r['팩ID'] in EP4]
 L = [[r['대사ID'], r['상황 키'], int(r['단계']), KIND[r['종류']], r['대사'], r['감정'], r['희귀도'], int(r['가중치']), r['음성'], r['팩ID']] for r in rows]

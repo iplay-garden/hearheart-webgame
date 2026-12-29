@@ -110,12 +110,26 @@ rep('<h1 class="disp">스피드 가위바위보</h1><p>캐릭터를 바꾸면 �
     '<h1 class="disp">참참참</h1><p>1화 그 일 이후, 같은 그녀와 다른 곳에서</p>')
 rep('<ul class="rules"><li>한 단계는 3판 2선승, 모두 3단계입니다.</li><li>판마다 이길 확률은 1/2이고, 비기면 다시 합니다.</li>',
     '<ul class="rules"><li>내 공격: 세 번째 "참!"에 왼쪽·오른쪽을 가리킵니다. 캐릭터 고개가 같은 쪽이면 1점.</li><li>내 수비: 캐릭터가 가리키는 쪽을 피해 고개를 돌립니다. 같은 쪽이면 캐릭터 1점.</li><li>공격·수비는 판마다 바뀌고, 먼저 2점을 내면 단계 클리어. 모두 3단계입니다.</li><li>입력 제한은 1.2초, 판마다 점수가 날 확률은 1/2입니다.</li>')
-rep('프로토타입 v1.2 · ', '참참참 프로토타입 v0.1 (2화 팩) · 1화 가위바위보를 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. ')
+rep('프로토타입 v1.2 · ', '참참참 프로토타입 v0.2 (2화 팩) · 1화 가위바위보를 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 게임마다 링크를 따로 열면 지난 화 기록이 이어지지 않으니, 테스트 도구의 지난 화 기록 가정으로 첫 대사를 바꿔 보세요. ')
 rep("<b>다음 만남 · 곧 공개</b><br>${esc(josa(PACK.name,'와','과'))}의 승부는 다른 게임에서 이어집니다.",
     "<b>3화 · 타이밍 탭 예고</b><br>${esc(josa(PACK.name,'와','과'))}의 이야기는 3화에서 이어집니다.")
 rep('단축키: 1·2·3 선택', '단축키: ←·→ 또는 1·2 선택')
 
 # ── 대사 데이터: 2화 팩만 ──
+
+# ── v0.2 (12/29): 지난 화 기록 가정, 테스트 도구 문구 ──
+rep("if(!m.games){const p=", "if(S.prevEp!=='auto')c.push({none:'m.ep1_none',lost:'m.ep1_lost',won:'m.ep1_won',perfect:'m.ep1_perfect',saga:'m.saga_all'}[S.prevEp]);\n if(!m.games){const p=")
+rep("hour:'auto'}", "hour:'auto',prevEp:'auto'}")
+rep("<span>접속 시각 가정</span>", "<span>지난 화 기록 가정 (첫 대사)</span>${seg('prevEp',[['auto','실제'],['none','안 함'],['lost','중도 종료'],['won','완주'],['perfect','무패 완주']])}<span>접속 시각 가정</span>")
+rep("[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']]", "[['auto','무작위'],['win','내 점수'],['lose','상대 점수'],['draw','피함']]")
+rep("실제 판정은 서버가 1/3씩 균등하게 정합니다.", "실제 판정은 서버가 정하고, 판마다 점수가 날 확률은 1/2입니다.")
+rep("font-size:clamp(34px,11vw,48px);box-shadow", "font-size:clamp(24px,7.4vw,34px);white-space:nowrap;box-shadow")
+# 화면을 왼쪽·오른쪽으로 밀어서도 고름 (40px 이상)
+rep("$('bPause').onclick=pause;", """let swX=null;$('char').style.touchAction='none';
+$('char').addEventListener('pointerdown',e=>{swX=S.phase==='INPUT'?e.clientX:null});
+addEventListener('pointerup',e=>{if(swX==null)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)>=40)choose(dx<0?0:1,$('bandRow').children[dx<0?0:1])});
+$('bPause').onclick=pause;""")
+
 rows = [r for r in csv.DictReader(open(R + '/dialogue-db/lines.csv', encoding='utf-8-sig')) if r['팩ID'] in EP2]
 L = [[r['대사ID'], r['상황 키'], int(r['단계']), KIND[r['종류']], r['대사'], r['감정'], r['희귀도'], int(r['가중치']), r['음성'], r['팩ID']] for r in rows]
 talks = {}
