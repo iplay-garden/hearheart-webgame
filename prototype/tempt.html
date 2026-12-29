@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>유혹 버티기 프로토타입</title>
+<meta name="claude:search" content="히어하트 작품 세 편의 캐릭터와 4화 유혹 버티기를 하는 모바일·PC 웹게임 프로토타입입니다. 그녀가 유혹하는 동안 참기 버튼을 누른 채 버팁니다.">
+<style>
+:root{color-scheme:dark;--bg:#0e0b10;--panel:#19131c;--line:#2e2533;--ink:#f6eef3;--dim:#b3a3ae;--acc:#ff4d6d;--win:#ffd166;--outfit:#3d4262;--room1:#3a2430;--room2:#120d14}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--win);outline-offset:2px}
+.disp{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-weight:900;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:relative;height:100%;display:grid;grid-template-columns:1fr;place-items:center;overflow:hidden}
+#blur{position:absolute;inset:-60px;background:radial-gradient(60% 50% at 50% 40%,var(--outfit),var(--room2) 70%);filter:blur(50px);opacity:.55;transition:background .6s}
+.side{display:none}
+#frame{position:relative;z-index:1;height:100%;width:100%;overflow:hidden;background:linear-gradient(180deg,var(--room1),var(--room2))}
+#frame{container-type:size}
+@media (orientation:landscape){#frame{width:auto;aspect-ratio:2/3;max-width:100%}}
+@media (min-width:1024px) and (orientation:landscape){
+ #app{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;padding:0 24px}
+ .side{display:flex;flex-direction:column;gap:14px;z-index:1;height:min(86%,720px);width:100%;max-width:340px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto}
+ #left{justify-self:end}#right{justify-self:start}
+}
+.side h2{margin:0;font-size:22px;line-height:1.1}
+.side h3{margin:6px 0 0;font-size:14px;color:var(--dim);font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.kv b{font-weight:500;color:var(--dim)}
+.steps{display:grid;gap:6px}.step{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:#231b27;font-size:14px}
+.step.now{outline:2px solid var(--acc)}.step.done{color:var(--win)}
+#log{display:flex;flex-direction:column;gap:6px;font-size:14px;overflow:auto;flex:1;min-height:120px}
+#log div{background:#231b27;border-radius:10px;padding:6px 10px}#log small{color:var(--dim);display:block;font-size:13px}
+.keys{font-size:13px;color:var(--dim)}
+</style>
+
+<div id="app">
+ <div id="blur"></div>
+
+ <aside class="side" id="left">
+  <h2 id="lName" class="disp">예시 캐릭터</h2>
+  <div class="kv"><b>원작</b><span id="lWork">-</span><b>장소</b><span id="lPlace">-</span><b>성격 유형</b><span id="lArch">-</span><b>팩</b><span id="lPack">-</span></div>
+  <h3>단계 진행</h3>
+  <div class="steps" id="lSteps"></div>
+  <h3>이 캐릭터와의 전적</h3>
+  <div class="kv"><b>완주</b><span id="lWon">0회</span><b>중도 종료</b><span id="lLost">0회</span><b>이번 게임 사용 코인</b><span id="lSpent">0</span></div>
+ </aside>
+
+ <main id="frame">
+  <style>
+  #char{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 56px) / 1.5));aspect-ratio:2/3;overflow:hidden;border-radius:0 0 14px 14px}
+  @media (orientation:landscape){#char{top:0;width:100%;height:100%;border-radius:0}}
+  #ph,#vids video{position:absolute;inset:0;width:100%;height:100%}
+  #vids video{object-fit:cover;opacity:0;transition:opacity .15s}
+  /* 엔진 카메라: 영상을 다시 만들지 않고 화면이 다가감 */
+  #char.cam-push #ph,#char.cam-push #vids{animation:campush var(--camdur,4s) ease-out forwards}
+  @keyframes campush{0%{transform:scale(1)}70%{transform:scale(1.06)}100%{transform:scale(1.06)}}
+  #char.cam-breath #ph,#char.cam-breath #vids{animation:cambreath 6s ease-in-out infinite}
+  @keyframes cambreath{50%{transform:scale(1.015) translateY(-1%)}}
+  #vids{position:absolute;inset:0;transform-origin:50% 30%}#ph{transform-origin:50% 30%}
+  #vids video.on{opacity:1}
+  #ph{display:block}
+  #ph .fig{transform-origin:50% 90%;animation:breathe 3.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.012) translateY(-2px)}}
+  #char.shake{animation:shake .2s linear 2}
+  #char.poked .fig,#char.poked #vids{animation:poke .35s ease-out}
+  @keyframes poke{30%{transform:scale(.985) translateX(-4px) rotate(-1deg)}70%{transform:scale(1.005) translateX(2px)}}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  #char.punch{animation:punch .12s ease-out}
+  @keyframes punch{50%{transform:scale(1.04)}}
+  #char.react-lose .fig{animation:sulk 1.1s ease-in-out 2}
+  @keyframes sulk{30%{transform:rotate(-4deg) translateY(4px)}60%{transform:rotate(3deg)}}
+  #char.react-win .fig{animation:hop .55s ease-in-out 4}
+  @keyframes hop{50%{transform:translateY(-14px)}}
+  #char.react-lose2 .fig{animation:hide 1s ease-in-out 2}
+  @keyframes hide{40%{transform:scale(.96) translateY(10px) rotate(-2deg)}}
+  #char.react-win2 .fig{animation:sway .5s ease-in-out 4}
+  @keyframes sway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+  #char.react-draw .fig{animation:tilt .8s ease-in-out 2}
+  @keyframes tilt{50%{transform:rotate(7deg) translateX(6px)}}
+  #char.react-end .fig{animation:leave 2.6s ease-in-out 2}
+  @keyframes leave{60%{transform:translateX(26px) rotate(3deg)}}
+  #phTag{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:13px;color:var(--dim);background:#0009;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
+  #flash.go{animation:fl .18s ease-out}
+  @keyframes fl{0%{opacity:.75}100%{opacity:0}}
+  #dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .2s}
+  </style>
+  <div id="char">
+   <svg id="ph" viewBox="0 20 360 540" preserveAspectRatio="xMidYMid slice" aria-label="캐릭터 영상 자리">
+    <defs><linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--room1)"/><stop offset="1" stop-color="var(--room2)"/></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8fa3" stop-opacity=".08"/></linearGradient></defs>
+    <rect width="360" height="640" fill="url(#room)"/>
+    <rect x="214" y="70" width="110" height="170" rx="6" fill="url(#win)"/>
+    <path d="M0 520 L360 490 L360 640 L0 640Z" fill="#0c080d" opacity=".6"/>
+    <ellipse cx="180" cy="600" rx="110" ry="16" fill="#000" opacity=".45"/>
+    <g class="fig">
+     <path d="M120 600 C118 470 128 350 180 300 C232 350 242 470 240 600Z" fill="var(--outfit)"/>
+     <path d="M180 300 C150 330 140 360 138 420 L222 420 C220 360 210 330 180 300Z" fill="#fff" opacity=".07"/>
+     <rect x="166" y="262" width="28" height="40" rx="12" fill="#c9a6a0"/>
+     <path d="M126 196 C126 140 160 116 182 116 C214 116 238 142 236 198 C238 250 230 300 224 330 L136 330 C130 300 124 250 126 196Z" fill="#2b1a24"/>
+     <ellipse cx="181" cy="212" rx="40" ry="50" fill="#d9b4ac"/>
+     <path d="M140 200 C150 150 210 140 224 196 C212 170 170 164 140 200Z" fill="#2b1a24"/>
+    </g>
+   </svg>
+   <div id="vids"><video id="va" muted playsinline preload="auto"></video><video id="vb" muted playsinline preload="auto"></video></div>
+  </div>
+  <div id="phTag">임시 실루엣 · 의상 1단계</div>
+  <div id="dark"></div>
+  <div id="flash"></div>
+
+  <style>
+  #hud{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(#000a,#0000)}
+  .hb{min-width:44px;height:44px;border-radius:12px;background:#0007;padding:0 10px;font-size:14px}
+  #dots{display:flex;gap:6px;margin-left:4px}#dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--acc)}#dots i.on{background:var(--acc)}
+  #score{margin-left:auto;font-size:20px}
+  #coins{font-size:15px;background:#0007;border-radius:12px;padding:10px 12px;height:44px;white-space:nowrap}
+  #mode{position:absolute;top:64px;left:12px;font-size:13px;background:var(--acc);color:#fff;border-radius:99px;padding:3px 10px;display:none;z-index:4}
+  </style>
+  <div id="hud">
+   <button class="hb" id="bPause" aria-label="일시정지">일시정지</button>
+   <div id="dots"><i></i><i></i><i></i></div>
+   <div id="score" class="disp">0 : 0</div>
+   <div id="coins">코인 <b id="coinN">120</b></div>
+   <button class="hb" id="bMute" aria-label="소리">소리 켬</button>
+  </div>
+  <div id="mode">한 판 승부</div>
+
+  <style>
+  #bubble{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.9);z-index:4;max-width:86%;background:#fff;color:#1b1218;border-radius:18px;padding:10px 16px;font-weight:500;font-size:16px;text-align:center;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
+  #bubble.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #bubble::after{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+  #center{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
+  #count{font-size:clamp(48px,16vw,92px);color:#fff;text-shadow:0 4px 0 var(--acc),0 0 30px #000;opacity:0}
+  #count.go{animation:cnt .4s ease-out}
+  @keyframes cnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:1;transform:scale(1)}100%{opacity:1}}
+  #reveal{position:absolute;display:none;flex-direction:column;align-items:center;gap:6px}
+  #reveal .who{font-size:14px;color:#fff;background:#000a;border-radius:99px;padding:2px 10px}
+  #rHand{width:clamp(110px,34vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1b1218;font-size:clamp(34px,11vw,48px);box-shadow:0 0 0 6px var(--acc),0 10px 40px #000a}
+  #reveal.pop{display:flex;animation:pop .15s ease-out}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+  #rRes{font-size:clamp(26px,8vw,38px);color:var(--win);text-shadow:0 3px 0 #000}
+  #exc{position:absolute;left:50%;top:30%;z-index:5;transform:translate(-50%,-50%) rotate(-6deg) scale(0);font-size:clamp(30px,10vw,46px);color:#fff;text-shadow:0 3px 0 var(--acc),0 0 18px #000;white-space:nowrap;pointer-events:none;opacity:0}
+  #exc.on{animation:exc .8s ease-out forwards}
+  #face{position:absolute;right:5%;top:9%;z-index:5;width:27%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#000a center/cover no-repeat;color:#fff;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.35;opacity:0;transform:scale(.4);pointer-events:none;box-shadow:0 4px 18px #000a}
+  #face b{font-size:15px}#face small{opacity:.7;font-size:9px}#face.on{animation:face .6s ease-out forwards}#face.sr{border-color:#ffd36b;box-shadow:0 0 26px #ffd36b}
+  @keyframes face{0%{opacity:0;transform:scale(.4)}13%{opacity:1;transform:scale(1.08)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+  #bubble.rare{box-shadow:0 0 0 3px #ffd36b,0 0 22px #ffd36b88}#log .rare{border-left:3px solid #ffd36b;padding-left:6px}
+  @keyframes exc{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.15)}30%{transform:translate(-50%,-50%) rotate(-6deg) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) rotate(-6deg) scale(1)}}
+  .packs{display:grid;gap:8px;text-align:left}.packs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:14px;background:#1d1621;border:2px solid transparent;color:var(--ink);font-size:16px}
+  .packs button.on{border-color:var(--acc)}.packs button small{font-size:13px;color:var(--dim)}
+  .teaser{background:#1d1621;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink)}
+  #clipTag{position:absolute;left:12px;right:12px;bottom:calc(20% + 10px);z-index:4;display:none;font-size:13px;color:#fff;background:#000b;border-radius:10px;padding:6px 10px}
+  #clipTag .bar{height:4px;background:#ffffff33;border-radius:2px;margin-top:5px;overflow:hidden}#clipTag .bar i{display:block;height:100%;width:0;background:var(--win)}
+  </style>
+  <div id="bubble"></div><div id="exc" class="disp"></div><div id="face"></div>
+  <div id="center"><div id="count" class="disp"></div><div id="reveal"><span class="who">캐릭터</span><div id="rHand" class="disp">바위</div><div id="rRes" class="disp"></div></div></div>
+  <div id="clipTag"><span id="clipName"></span><div class="bar"><i id="clipBar"></i></div></div>
+
+  <style>
+  #band{position:absolute;left:0;right:0;bottom:0;height:20%;min-height:118px;z-index:4;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c 30%);display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+  #timer{height:6px;border-radius:3px;background:#ffffff26;overflow:hidden;visibility:hidden}#timer i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left}
+  .row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+  .bt{min-height:64px;border-radius:16px;background:#fff;color:#1b1218;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px;transition:transform .05s}
+  .bt small{font-size:13px;font-weight:500;color:#6b5866}
+  .bt.alt{background:#2a2030;color:var(--ink)}.bt.alt small{color:var(--dim)}
+  .bt.acc{background:var(--acc);color:#fff}.bt.acc small{color:#ffe3e9}
+  .bt:active,.bt.pressed{transform:scale(.94)}
+  .bt.pressed{box-shadow:0 0 0 4px var(--win)}
+  .bt:disabled{opacity:.45;cursor:default}
+  .talk .bt{min-height:52px;font-size:15px}
+  </style>
+  <div id="band"><div id="timer"><i id="timerI"></i></div><div id="bandRow" class="row"></div></div>
+
+  <style>
+  #ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:#0e0b10e6;overflow:auto}
+  #ov.on{display:flex}
+  .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+  .card h1{margin:0;font-size:clamp(32px,10vw,46px);line-height:1.05}
+  .card p{margin:0;color:var(--dim)}
+  .card .rules{font-size:14px;text-align:left;background:#1d1621;border-radius:14px;padding:12px 14px;color:var(--ink)}
+  .card .rules li{margin:2px 0}
+  .card .sm{font-size:13px;color:var(--dim)}
+  .gal{display:grid;gap:8px;text-align:left}.gal div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d1621;border-radius:12px;padding:10px 12px;font-size:14px}
+  .tools{display:grid;gap:8px;text-align:left;font-size:14px}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{min-height:44px;border-radius:10px;background:#2a2030}.seg button.on{background:var(--acc);color:#fff}
+  #pick{display:none}
+  </style>
+  <div id="ov"><div class="card" id="ovCard"></div></div>
+  <input type="file" id="pick" webkitdirectory multiple>
+ </main>
+
+ <aside class="side" id="right">
+  <h3>대화 기록</h3>
+  <div id="log"></div>
+  <div class="kv"><b>보유 코인</b><span id="rCoins">120</span></div>
+  <p class="keys">단축키: Space를 누른 채 유지 · Space 건너뛰기 · Esc 일시정지</p>
+  <button class="bt alt" id="bToolsPC" style="min-height:44px;font-size:15px">테스트 도구</button>
+ </aside>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const psleep=async ms=>{let left=ms;while(left>0){await sleep(50);if(!S.paused)left-=50}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const HANDS=['가위','바위','보'];
+let OUTFIT=['','#3d4262','#7a4f6c','#b98798'];
+
+// 대사·연출 DB (dialogue-db에서 생성, 유혹 버티기 4화 팩 3종). tools/build_tempt.py가 index.html을 틀로 만든 파일이므로 직접 고치지 말 것
+let LINES=[["ABX009","ex.w",0,"x","아, 진짜!","분함","N",1,"Y","areum-room-04"],["ABX011","ex.w.big",0,"x","끝까지 버텨?!","놀람","N",1,"Y","areum-room-04"],["ABX010","ex.l",0,"x","거봐~","도발","N",1,"Y","areum-room-04"],["ABX012","ex.l.big",0,"x","가설 완벽 입증!","신남","N",1,"Y","areum-room-04"],["ABX001","ex.tempt_held",0,"x","말도 안 돼!","분함","N",1,"Y","areum-room-04"],["ABX002","ex.tempt_held",0,"x","버텼어?!","놀람","N",1,"Y","areum-room-04"],["ABX003","ex.tempt_held",0,"x","변수다…","오기","N",1,"Y","areum-room-04"],["ABX004","ex.tempt_held",3,"x","하아…","부끄러움","N",1,"Y","areum-room-04"],["ABX005","ex.tempt_gave",0,"x","가설 입증!","도발","N",1,"Y","areum-room-04"],["ABX006","ex.tempt_gave",0,"x","넘어왔다!","신남","N",1,"Y","areum-room-04"],["ABX007","ex.tempt_gave",0,"x","예측대로~","도발","N",1,"Y","areum-room-04"],["ABX008","ex.tempt_gave",3,"x","후훗…","도발","N",1,"Y","areum-room-04"],["AB0030","w.first",0,"l","첫 실험부터 버텨? 표본이 이상해.","분함","N",1,"Y","areum-room-04"],["AB0031","w.equalize",0,"l","따라왔네. 실험 강도 올린다.","오기","N",1,"Y","areum-room-04"],["AB0033","w.clinch_sweep",0,"l","한 번도 안 넘어와? 내 가설 다 틀렸어… 그럼 자극을 더 올릴 수밖에.","분함","N",2,"Y","areum-room-04"],["AB0034","w.clinch_close",0,"l","마지막까지 버텼네. 좋아, 다음 단계 자극으로 가자.","분함","N",2,"Y","areum-room-04"],["AB0035","w.clinch_comeback",0,"l","넘어올 것 같더니 뒤집어? 이런 이상치는 처음이야.","놀람","N",2,"Y","areum-room-04"],["AB0036","l.first",0,"l","첫 실험부터 넘어왔지? 표시 하나 그었어.","도발","N",1,"Y","areum-room-04"],["AB0037","l.equalize",0,"l","동점! 네 손 아직 떨리는 거 측정됐어.","신남","N",1,"Y","areum-room-04"],["AB0039","l.clinch_sweep",0,"l","하나도 못 버텼네. 이 데이터, 논문으로 써도 되겠다.","도발","N",2,"Y","areum-room-04"],["AB0040","l.clinch_close",0,"l","아깝다~ 마지막에 손 놨지? 내 다리 보느라.","도발","N",2,"Y","areum-room-04"],["AB0041","l.clinch_comeback",0,"l","역전! 버티다 결국 넘어오는 그래프, 너무 예뻐.","신남","N",2,"Y","areum-room-04"],["AB0042","g.start",0,"l","방학 첫날이야. 내 방에 처음 부른 사람이 너야… 실험하려고.","신남","N",1,"Y","areum-room-04"],["AB0043","g.start",0,"l","노래방에선 네가 찍었지? 오늘은 내가 실험자야. 넌 버티기만 해.","도발","N",1,"Y","areum-room-04"],["AB0049","g.idle",0,"l","왜 가만히 있어? 손 꽉 쥐고 있는 거 다 기록하고 있어.","도발","N",1,"Y","areum-room-04"],["AB0050","g.idle",0,"l","내 방 조용하지… 내 심장 소리 들릴 것 같아.","부끄러움","N",1,"Y","areum-room-04"],["AB0052","g.timeout",0,"l","버튼도 안 누르고 넋 놓고 봤지? 실험 시작도 전에 탈락이야.","도발","N",1,"Y","areum-room-04"],["AB0051","g.continue1",0,"l","재실험? 좋아. 이번엔 손 놓지 마.","도발","N",1,"Y","areum-room-04"],["AB0044","g.final_before",3,"l","마지막 한 겹이야. 이건 실험 말고… 그냥 나로 보여 줄게.","부끄러움","N",2,"Y","areum-room-04"],["AB0045","g.end_full",0,"l","…다 봤지. 화이트보드에 적을 말이 하나도 생각 안 나.","부끄러움","N",2,"Y","areum-room-04"],["AB0046","g.end_full",0,"l","내 가설이 틀린 게 이렇게 좋을 줄 몰랐어. 오늘은… 가지 마.","다정","N",2,"Y","areum-room-04"],["AB0058","touch.poke",1,"l","지금 만지면 넘어온 걸로 기록한다?","도발","N",2,"Y","areum-room-04"],["AB0059","touch.poke",2,"l","슬립 위로 손 닿으면… 실크라서 다 느껴져.","부끄러움","N",2,"Y","areum-room-04"],["AB0060","touch.poke",3,"l","맨살이야… 네 손끝 온도까지 다 느껴져.","부끄러움","N",2,"Y","areum-room-04"],["AB0061","touch.more",0,"l","자꾸 만지면 실험 오염이야. 근데… 싫진 않아.","도발","N",2,"Y","areum-room-04"],["AB0047","g.end_lose",0,"l","가설 입증 완료. 다음 학기에도 재실험할 거야.","도발","N",1,"Y","areum-room-04"],["AB0048","g.end_lose",0,"l","금방 넘어오면 데이터가 부족하잖아… 다음엔 좀 더 버텨 봐.","아쉬움","N",1,"Y","areum-room-04"],["AB0032","w.match_point",0,"l","2대2… 한 번 더 버티면 나 또 벗어야 해. 이건 계획에 없었는데.","부끄러움","N",2,"Y","areum-room-04"],["AB0038","l.match_point",0,"l","2대2. 이번에 넘어오면 가설 최종 입증이야.","도발","N",2,"Y","areum-room-04"],["AB0057","m.saga_all",0,"m","실습실, 엠티, 노래방, 그리고 내 방. 여기까지 와 줘서 고마워.","다정","N",1,"Y","areum-room-04"],["AB0001","tempt.ready",1,"l","화이트보드에 가설 적어 놨어. \"3번 못 버틴다.\" 증명해 봐.","도발","N",2,"Y","areum-room-04"],["AB0002","tempt.ready",1,"l","실험 시작. 피험자는 너, 자극은 나.","도발","N",2,"Y","areum-room-04"],["AB0003","tempt.ready",1,"l","내 방 처음이지? 침대 끝에 앉아. 거기가 실험대야.","신남","N",2,"Y","areum-room-04"],["AB0004","tempt.ready",2,"l","로브 벗으니까 슬립 하나야… 이 자극에도 버티는지 측정할 거야.","부끄러움","N",2,"Y","areum-room-04"],["AB0005","tempt.ready",2,"l","이번 자극 강도는 두 배. 손 놓지 마.","도발","N",2,"Y","areum-room-04"],["AB0006","tempt.ready",3,"l","이제 가릴 것도 없어. 마지막 실험이야… 버텨 봐.","부끄러움","N",2,"Y","areum-room-04"],["AB0007","tempt.ready",3,"l","마지막 데이터 하나만 남았어. 숨 참고 버텨.","도발","N",2,"Y","areum-room-04"],["AB0008","tempt.during",1,"l","로브 허리끈… 지금 풀까, 말까? 네 숨소리로 정할게.","도발","N",2,"Y","areum-room-04"],["AB0009","tempt.during",1,"l","심박수 재 볼까? 손목 말고… 여기 가슴으로.","도발","N",2,"Y","areum-room-04"],["AB0010","tempt.during",2,"l","슬립 끈이 자꾸 흘러내려… 일부러 아니야. 아마도.","부끄러움","N",2,"Y","areum-room-04"],["AB0011","tempt.during",2,"l","귓가에 대고 말할게. 네 동공 지금 엄청 커졌어.","도발","N",2,"Y","areum-room-04"],["AB0012","tempt.during",2,"l","다리 꼬는 거, 이것도 실험 변수야. 눈 떼지 마.","도발","N",2,"Y","areum-room-04"],["AB0013","tempt.during",3,"l","이 몸으로 이렇게 가까이 왔는데… 아직도 데이터가 안 흔들려?","부끄러움","N",2,"Y","areum-room-04"],["AB0014","tempt.during",3,"l","내 숨결 닿지? 피하지 마. 버티는 것까지 측정할 거야.","부끄러움","N",2,"Y","areum-room-04"],["AB0015","tempt.bait",1,"l","허리끈, 네가 풀어 볼래? …지금이야.","도발","N",2,"Y","areum-room-04"],["AB0016","tempt.bait",2,"l","만져도 돼. 촉감 데이터도 필요하거든.","도발","N",2,"Y","areum-room-04"],["AB0017","tempt.bait",2,"l","슬립 끈, 네 손으로 내려 볼래?","부끄러움","N",2,"Y","areum-room-04"],["AB0018","tempt.bait",3,"l","이리 와. 안아 보는 것까지는… 실험 범위 안이야.","부끄러움","N",2,"Y","areum-room-04"],["AB0019","tempt.bait",3,"l","손만 뻗으면 닿아. 대조군 따위 없어.","도발","N",2,"Y","areum-room-04"],["AB0020","tempt.held",1,"l","또 버텼어? 표시 하나 더 그을게… 근데 손이 떨려.","분함","N",2,"Y","areum-room-04"],["AB0021","tempt.held",2,"l","슬립까지 보여 줬는데 버텨? 내 가설이 틀릴 리 없는데.","분함","N",2,"Y","areum-room-04"],["AB0022","tempt.held",2,"l","무릎 위까지 왔는데… 너 감정 없는 로봇이야?","놀람","N",2,"Y","areum-room-04"],["AB0023","tempt.held",3,"l","이 차림으로 이렇게 가까이 왔는데 버텨? 데이터가 말이 안 돼.","부끄러움","N",2,"Y","areum-room-04"],["AB0024","tempt.gave_release",0,"l","손 놨지? 가설 입증. 화이트보드에 크게 적어 둘게.","도발","N",2,"Y","areum-room-04"],["AB0025","tempt.gave_release",0,"l","넘어왔다~ 내 예측 정확도 100%야.","신남","N",2,"Y","areum-room-04"],["AB0026","tempt.gave_bait",0,"l","미끼에 바로 반응했네? 반응속도는 1등이야.","도발","N",2,"Y","areum-room-04"],["AB0027","tempt.gave_bait",0,"l","거봐, 넘어왔지. 내 실험 설계는 완벽해.","도발","N",2,"Y","areum-room-04"],["AB0028","tempt.strip",1,"l","좋아, 변수 하나 더. 로브 벗을게. 이래도 버텨?","도발","N",2,"Y","areum-room-04"],["AB0029","tempt.strip",2,"l","슬립도 벗을게. 마지막 자극이야… 이래도 데이터 안 흔들려?","부끄러움","N",2,"Y","areum-room-04"],["AB0053","m.ep3_won",0,"m","노래방에서 다 찍어 놓고 내 방까진 안 올 줄 알았지? 이번엔 내가 실험자야.","도발","N",1,"Y","areum-room-04"],["AB0054","m.ep3_lost",0,"m","노래방에선 몇 장 못 건졌지? 오늘도 내가 이길 확률이 높아.","도발","N",1,"Y","areum-room-04"],["AB0055","m.ep3_perfect",0,"m","노래방에서 하나도 안 놓쳤지? 그 집중력, 오늘은 참는 데 써 봐.","부끄러움","N",1,"Y","areum-room-04"],["AB0056","m.ep3_none",0,"m","실습실, 엠티, 노래방까지… 마지막 실험실은 내 방이야.","도발","N",1,"Y","areum-room-04"],["BVX009","ex.w",0,"x","에이!","분함","N",1,"Y","bff-visit-04"],["BVX011","ex.w.big",0,"x","끝까지 버텨?!","놀람","N",1,"Y","bff-visit-04"],["BVX010","ex.l",0,"x","메롱~","도발","N",1,"Y","bff-visit-04"],["BVX012","ex.l.big",0,"x","내가 이겼다!","신남","N",1,"Y","bff-visit-04"],["BVX001","ex.tempt_held",0,"x","칫!","분함","N",1,"Y","bff-visit-04"],["BVX002","ex.tempt_held",0,"x","뭐야?!","놀람","N",1,"Y","bff-visit-04"],["BVX003","ex.tempt_held",0,"x","독하다…","오기","N",1,"Y","bff-visit-04"],["BVX004","ex.tempt_held",3,"x","하아…","부끄러움","N",1,"Y","bff-visit-04"],["BVX005","ex.tempt_gave",0,"x","거봐~","도발","N",1,"Y","bff-visit-04"],["BVX006","ex.tempt_gave",0,"x","넘어왔다!","신남","N",1,"Y","bff-visit-04"],["BVX007","ex.tempt_gave",0,"x","땡!","도발","N",1,"Y","bff-visit-04"],["BVX008","ex.tempt_gave",3,"x","후훗…","도발","N",1,"Y","bff-visit-04"],["BV0030","w.first",0,"l","첫 판부터 버텨? 나 지금 꽤 열심히 유혹했는데.","분함","N",1,"Y","bff-visit-04"],["BV0031","w.equalize",0,"l","따라왔네. 이제 진짜 세게 간다.","오기","N",1,"Y","bff-visit-04"],["BV0033","w.clinch_sweep",0,"l","한 번도 안 넘어와? 나 매력 없어? …증명해 줄게.","분함","N",2,"Y","bff-visit-04"],["BV0034","w.clinch_close",0,"l","마지막까지 버텼네. 좋아, 더 벗어 줄게. 그래야 넘어오지?","분함","N",2,"Y","bff-visit-04"],["BV0035","w.clinch_comeback",0,"l","다 넘어왔다가 뒤집어? 너 그렇게 참을성 있는 애였어?","놀람","N",2,"Y","bff-visit-04"],["BV0036","l.first",0,"l","첫 번째부터 넘어왔지? 내가 이 방 들어올 때부터 알아봤어.","도발","N",1,"Y","bff-visit-04"],["BV0037","l.equalize",0,"l","동점! 네 손 아직 떨린다?","신남","N",1,"Y","bff-visit-04"],["BV0039","l.clinch_sweep",0,"l","하나도 못 버텼네. 친구한테 이렇게 약해서 어떡해.","도발","N",2,"Y","bff-visit-04"],["BV0040","l.clinch_close",0,"l","아깝다~ 마지막에 손 놨지? 내 다리 봐서.","도발","N",2,"Y","bff-visit-04"],["BV0041","l.clinch_comeback",0,"l","역전! 버티다 결국 넘어오는 얼굴, 제일 귀여워.","신남","N",2,"Y","bff-visit-04"],["BV0042","g.start",0,"l","놀랐지? 연락도 없이 왔어. 이번엔 내가 찾아온다고 했잖아.","신남","N",1,"Y","bff-visit-04"],["BV0043","g.start",0,"l","네 방 처음이다. 냄새 좋네… 오늘은 네가 참아 봐.","도발","N",1,"Y","bff-visit-04"],["BV0049","g.idle",0,"l","왜 가만히 있어? 손 꽉 쥐고 있는 거 다 보여.","도발","N",2,"Y","bff-visit-04"],["BV0050","g.idle",0,"l","네 방 조용하다… 내 심장 소리 들릴 것 같아.","부끄러움","N",1,"Y","bff-visit-04"],["BV0052","g.timeout",0,"l","버튼도 안 누르고 넋 놓고 봤지? 그건 바로 진 거야.","도발","N",1,"Y","bff-visit-04"],["BV0051","g.continue1",0,"l","한 번 더? 이번엔 진짜 손 놓지 마.","도발","N",1,"Y","bff-visit-04"],["BV0044","g.final_before",3,"l","마지막 한 겹이야. 이건… 네 방에서, 너한테만 보여 줄게.","부끄러움","N",2,"Y","bff-visit-04"],["BV0045","g.end_full",0,"l","…다 봤지. 네 방 공기가 갑자기 뜨거워진 것 같아.","부끄러움","N",2,"Y","bff-visit-04"],["BV0046","g.end_full",0,"l","끝까지 버틴 사람은 처음이야. 오늘 밤은… 여기서 자고 가도 돼?","다정","N",2,"Y","bff-visit-04"],["BV0058","touch.poke",1,"l","지금 만지면 넘어온 걸로 친다?","도발","N",2,"Y","bff-visit-04"],["BV0059","touch.poke",2,"l","드레스 위로 손 닿으면… 나도 버티기 힘들어.","부끄러움","N",2,"Y","bff-visit-04"],["BV0060","touch.poke",3,"l","맨살이야… 네 손 차가운 거 다 느껴져.","부끄러움","N",2,"Y","bff-visit-04"],["BV0061","touch.more",0,"l","자꾸 만지면 반칙패야. 근데… 싫진 않아.","도발","N",2,"Y","bff-visit-04"],["BV0047","g.end_lose",0,"l","오늘은 내가 이겼다. 패딩은 여기 두고 갈게. 핑계 삼아 또 올 거니까.","도발","N",1,"Y","bff-visit-04"],["BV0048","g.end_lose",0,"l","금방 넘어오면 재미없잖아… 다음엔 좀 더 버텨 봐.","아쉬움","N",1,"Y","bff-visit-04"],["BV0032","w.match_point",0,"l","2대2… 다음 한 번 버티면 나 또 벗어야 해. 근데 그게 싫지만은 않아.","부끄러움","N",2,"Y","bff-visit-04"],["BV0038","l.match_point",0,"l","2대2. 이번에 넘어오면 오늘 밤은 내가 이긴 거야.","도발","N",2,"Y","bff-visit-04"],["BV0057","m.saga_all",0,"m","모텔, 내 방, 바닷가, 그리고 네 방. 여기까지 와 줘서 고마워.","다정","N",1,"Y","bff-visit-04"],["BV0001","tempt.ready",1,"l","오늘은 내가 공격이야. 손 떼면 너 진 거다?","도발","N",2,"Y","bff-visit-04"],["BV0002","tempt.ready",1,"l","패딩 지퍼 내린다? 버텨 봐.","도발","N",2,"Y","bff-visit-04"],["BV0003","tempt.ready",1,"l","네 방 침대 생각보다 푹신하네. 여기 앉아서 유혹해도 되지?","신남","N",2,"Y","bff-visit-04"],["BV0004","tempt.ready",2,"l","드레스만 남았어. 이번엔 무릎 위까지 올라갈 거야.","도발","N",2,"Y","bff-visit-04"],["BV0005","tempt.ready",2,"l","이렇게 붙는 옷 처음 입어 봐… 다 너 버티는지 보려고.","부끄러움","N",2,"Y","bff-visit-04"],["BV0006","tempt.ready",3,"l","이제 아무것도 안 입었어. …그래도 버틸 수 있어?","부끄러움","N",2,"Y","bff-visit-04"],["BV0007","tempt.ready",3,"l","마지막이야. 숨 참고, 손 꽉 쥐어.","도발","N",2,"Y","bff-visit-04"],["BV0008","tempt.during",1,"l","숨 참지 마… 다 들려. 나 지금 네 바로 앞이야.","도발","N",2,"Y","bff-visit-04"],["BV0009","tempt.during",1,"l","패딩 속에 뭐 입었는지 궁금하지? 궁금해도 참아.","도발","N",2,"Y","bff-visit-04"],["BV0010","tempt.during",2,"l","드레스 끈… 손가락으로 살짝 내려 볼까?","부끄러움","N",2,"Y","bff-visit-04"],["BV0011","tempt.during",2,"l","귓가에 대고 말할게. 너 지금 손 떨려.","도발","N",2,"Y","bff-visit-04"],["BV0012","tempt.during",2,"l","무릎 위에 손 올렸어. 치우지 마, 그냥 참아.","도발","N",2,"Y","bff-visit-04"],["BV0013","tempt.during",3,"l","이 몸으로 이렇게 가까이 왔는데… 아직도 참는 거야?","부끄러움","N",2,"Y","bff-visit-04"],["BV0014","tempt.during",3,"l","내 숨결 닿지? 피하지 마. 버티기만 해.","부끄러움","N",2,"Y","bff-visit-04"],["BV0015","tempt.bait",1,"l","패딩 지퍼, 네가 내려 줄래? …지금이야.","도발","N",2,"Y","bff-visit-04"],["BV0016","tempt.bait",2,"l","만져도 돼. …진짜로.","도발","N",2,"Y","bff-visit-04"],["BV0017","tempt.bait",2,"l","드레스 끈, 네 손으로 내려 볼래?","부끄러움","N",2,"Y","bff-visit-04"],["BV0018","tempt.bait",3,"l","이리 와. 안아 주는 것까지는… 괜찮잖아?","부끄러움","N",2,"Y","bff-visit-04"],["BV0019","tempt.bait",3,"l","손만 뻗으면 닿아. 뻗어 봐.","도발","N",2,"Y","bff-visit-04"],["BV0020","tempt.held",1,"l","진짜 안 넘어와? 친구한테 너무 냉정한 거 아냐?","분함","N",2,"Y","bff-visit-04"],["BV0021","tempt.held",2,"l","이 드레스 입고 왔는데 버텨? 자존심 상하네.","분함","N",2,"Y","bff-visit-04"],["BV0022","tempt.held",2,"l","무릎까지 올렸는데… 너 오늘 무슨 수행하냐?","놀람","N",2,"Y","bff-visit-04"],["BV0023","tempt.held",3,"l","이 차림으로 이렇게 가까이 왔는데 버텨? 너 진짜 독하다.","부끄러움","N",2,"Y","bff-visit-04"],["BV0024","tempt.gave_release",0,"l","손 놨지? 거봐. 내가 이렇게 다가오면 못 버틸 줄 알았어.","도발","N",2,"Y","bff-visit-04"],["BV0025","tempt.gave_release",0,"l","넘어왔다~ 친구 유혹에 약한 거 다 알아.","신남","N",2,"Y","bff-visit-04"],["BV0026","tempt.gave_bait",0,"l","미끼 덥석 물었네? 손 뻗는 거 다 봤다.","도발","N",2,"Y","bff-visit-04"],["BV0027","tempt.gave_bait",0,"l","거봐, 넘어왔지. 오늘은 내가 이긴다니까.","도발","N",2,"Y","bff-visit-04"],["BV0028","tempt.strip",1,"l","좋아. 그럼 패딩 벗을게. 안에 뭐 입었는지… 이래도 버틸 거야?","도발","N",2,"Y","bff-visit-04"],["BV0029","tempt.strip",2,"l","드레스 내릴게. 끝까지 보고도 버텨 봐.","부끄러움","N",2,"Y","bff-visit-04"],["BV0053","m.ep3_won",0,"m","바닷가에서 다 봐 놓고 이제 와서 얌전한 척? 오늘은 내가 찾아왔어.","도발","N",1,"Y","bff-visit-04"],["BV0054","m.ep3_lost",0,"m","펜션에선 사진도 제대로 못 찍더니… 오늘은 버티기도 못 할걸?","도발","N",1,"Y","bff-visit-04"],["BV0055","m.ep3_perfect",0,"m","펜션에서 하나도 안 놓쳤지? 그 눈으로 오늘은 참아야 해.","부끄러움","N",1,"Y","bff-visit-04"],["BV0056","m.ep3_none",0,"m","모텔이랑 내 자취방, 바닷가까지… 이번엔 네 방이야.","도발","N",1,"Y","bff-visit-04"],["LVX009","ex.w",0,"x","아이…","분함","N",1,"Y","lazy-move-04"],["LVX011","ex.w.big",0,"x","끝까지 버텨…?!","놀람","N",1,"Y","lazy-move-04"],["LVX010","ex.l",0,"x","메롱…","도발","N",1,"Y","lazy-move-04"],["LVX012","ex.l.big",0,"x","내가 이겼다아…","신남","N",1,"Y","lazy-move-04"],["LVX001","ex.tempt_held",0,"x","에이…","분함","N",1,"Y","lazy-move-04"],["LVX002","ex.tempt_held",0,"x","버텼어…?","놀람","N",1,"Y","lazy-move-04"],["LVX003","ex.tempt_held",0,"x","독하네…","오기","N",1,"Y","lazy-move-04"],["LVX004","ex.tempt_held",3,"x","하아…","부끄러움","N",1,"Y","lazy-move-04"],["LVX005","ex.tempt_gave",0,"x","거봐아~","도발","N",1,"Y","lazy-move-04"],["LVX006","ex.tempt_gave",0,"x","넘어왔다…","신남","N",1,"Y","lazy-move-04"],["LVX007","ex.tempt_gave",0,"x","내가 이겼지?","도발","N",1,"Y","lazy-move-04"],["LVX008","ex.tempt_gave",3,"x","후후…","도발","N",1,"Y","lazy-move-04"],["LV0030","w.first",0,"l","첫 판부터 버텨…? 나 꽤 열심히 했는데.","분함","N",1,"Y","lazy-move-04"],["LV0031","w.equalize",0,"l","따라왔네… 이제 귀찮아도 진심으로 한다.","오기","N",1,"Y","lazy-move-04"],["LV0033","w.clinch_sweep",0,"l","한 번도 안 넘어와…? 나 매력 없어? 그럼 더 벗어 줄게.","분함","N",2,"Y","lazy-move-04"],["LV0034","w.clinch_close",0,"l","마지막까지 버텼네… 좋아, 더 보여 줄게. 그래야 넘어오지?","분함","N",2,"Y","lazy-move-04"],["LV0035","w.clinch_comeback",0,"l","넘어올 것 같더니 뒤집어…? 너 이렇게 참을성 있었어?","놀람","N",2,"Y","lazy-move-04"],["LV0036","l.first",0,"l","첫 번째부터 넘어왔지…? 이삿짐 들 때부터 알아봤어.","도발","N",1,"Y","lazy-move-04"],["LV0037","l.equalize",0,"l","동점… 네 손 아직 떨린다?","신남","N",1,"Y","lazy-move-04"],["LV0039","l.clinch_sweep",0,"l","하나도 못 버텼네… 매일 같이 살 건데 이렇게 약해서 어떡해.","도발","N",2,"Y","lazy-move-04"],["LV0040","l.clinch_close",0,"l","아깝다아… 마지막에 손 놨지? 내 다리 봐서.","도발","N",2,"Y","lazy-move-04"],["LV0041","l.clinch_comeback",0,"l","역전… 버티다 결국 넘어오는 얼굴, 제일 좋아.","신남","N",2,"Y","lazy-move-04"],["LV0042","g.start",0,"l","우리 집이다… 짐은 내일 풀고, 오늘은 내가 먼저 할게.","신남","N",1,"Y","lazy-move-04"],["LV0043","g.start",0,"l","커튼도 없고 박스뿐이네… 그래도 오늘은 네가 참아 봐.","나른","N",1,"Y","lazy-move-04"],["LV0049","g.idle",0,"l","왜 가만히 있어…? 손 꽉 쥐고 있는 거 다 보여.","나른","N",2,"Y","lazy-move-04"],["LV0050","g.idle",0,"l","빈 방이라 조용하다… 내 심장 소리 울릴 것 같아.","부끄러움","N",1,"Y","lazy-move-04"],["LV0052","g.timeout",0,"l","버튼도 안 누르고 넋 놓고 봤지…? 그건 바로 진 거야.","도발","N",1,"Y","lazy-move-04"],["LV0051","g.continue1",0,"l","한 번 더…? 이번엔 손 놓지 마.","나른","N",1,"Y","lazy-move-04"],["LV0044","g.final_before",3,"l","마지막 한 겹이야… 이건 우리 집에서, 너한테만 보여 줄게.","부끄러움","N",2,"Y","lazy-move-04"],["LV0045","g.end_full",0,"l","…다 봤지. 빈 방인데 하나도 안 춥다.","부끄러움","N",2,"Y","lazy-move-04"],["LV0046","g.end_full",0,"l","귀찮은 거 다 미루고 이것만 했네… 오늘부터 매일 같이 자자.","다정","N",2,"Y","lazy-move-04"],["LV0058","touch.poke",1,"l","지금 만지면 넘어온 걸로 친다…?","도발","N",2,"Y","lazy-move-04"],["LV0059","touch.poke",2,"l","탱크톱 위로 손 닿으면… 나도 버티기 힘들어.","부끄러움","N",2,"Y","lazy-move-04"],["LV0060","touch.poke",3,"l","맨살이야… 네 손 따뜻한 거 다 느껴져.","부끄러움","N",2,"Y","lazy-move-04"],["LV0061","touch.more",0,"l","자꾸 만지면 반칙패야… 근데 싫진 않아.","도발","N",2,"Y","lazy-move-04"],["LV0047","g.end_lose",0,"l","오늘은 내가 이겼다… 짐 정리는 네가 다 해.","도발","N",1,"Y","lazy-move-04"],["LV0048","g.end_lose",0,"l","금방 넘어오면 재미없잖아… 내일 밤에 또 하자.","아쉬움","N",1,"Y","lazy-move-04"],["LV0032","w.match_point",0,"l","2대2… 한 번 더 버티면 나 또 벗어야 해. …근데 싫진 않아.","부끄러움","N",2,"Y","lazy-move-04"],["LV0038","l.match_point",0,"l","2대2… 이번에 넘어오면 오늘 밤은 내가 이긴 거야.","도발","N",2,"Y","lazy-move-04"],["LV0057","m.saga_all",0,"m","침대, 온천, 그 아침, 그리고 우리 집. 여기까지 와 줘서 고마워.","다정","N",2,"Y","lazy-move-04"],["LV0001","tempt.ready",1,"l","짐 정리는 내일 하고… 오늘은 너 버티는 거나 볼래.","도발","N",2,"Y","lazy-move-04"],["LV0002","tempt.ready",1,"l","멜빵 하나 내린다…? 버텨 봐.","나른","N",2,"Y","lazy-move-04"],["LV0003","tempt.ready",1,"l","우리 집 첫날밤이다… 매트리스 하나밖에 없네. 여기 앉아.","신남","N",2,"Y","lazy-move-04"],["LV0004","tempt.ready",2,"l","오버롤 벗었어… 탱크톱이랑 이것뿐이야. 버틸 수 있어?","부끄러움","N",2,"Y","lazy-move-04"],["LV0005","tempt.ready",2,"l","이번엔 좀 더 가까이 갈 거야… 귀찮아도.","도발","N",2,"Y","lazy-move-04"],["LV0006","tempt.ready",3,"l","이제 아무것도 없어… 그래도 버틸 거야?","부끄러움","N",2,"Y","lazy-move-04"],["LV0007","tempt.ready",3,"l","마지막이야… 손 꽉 잡고 있어.","도발","N",2,"Y","lazy-move-04"],["LV0008","tempt.during",1,"l","멜빵 반쪽 내렸어… 나머지는 네 숨소리 보고 정할래.","도발","N",2,"Y","lazy-move-04"],["LV0009","tempt.during",1,"l","박스 위에 앉아서 다리 흔드는 거… 은근 신경 쓰이지?","나른","N",2,"Y","lazy-move-04"],["LV0010","tempt.during",2,"l","커튼도 없는데… 이렇게 가까이 오니까 나도 떨려.","부끄러움","N",2,"Y","lazy-move-04"],["LV0011","tempt.during",2,"l","귓가에 말할게… 오늘부터 매일 이렇게 귀찮게 할 거야.","도발","N",2,"Y","lazy-move-04"],["LV0012","tempt.during",2,"l","매트리스에 누웠어… 이리 오라고 손짓하는 거 아니야. 아마도.","도발","N",2,"Y","lazy-move-04"],["LV0013","tempt.during",3,"l","이 몸으로 이렇게 붙어 있는데… 아직도 참아?","부끄러움","N",2,"Y","lazy-move-04"],["LV0014","tempt.during",3,"l","내 숨결 닿지…? 피하지 마. 버티기만 해.","부끄러움","N",2,"Y","lazy-move-04"],["LV0015","tempt.bait",1,"l","나머지 멜빵, 네가 내려 줄래…? 지금.","도발","N",2,"Y","lazy-move-04"],["LV0016","tempt.bait",2,"l","만져도 돼… 우리 집이잖아.","도발","N",2,"Y","lazy-move-04"],["LV0017","tempt.bait",2,"l","커튼도 없는데… 이리 와. 괜찮아.","부끄러움","N",2,"Y","lazy-move-04"],["LV0018","tempt.bait",3,"l","이리 와… 안아 주는 것까지는 괜찮잖아?","부끄러움","N",2,"Y","lazy-move-04"],["LV0019","tempt.bait",3,"l","손만 뻗으면 닿아… 뻗어 봐.","도발","N",2,"Y","lazy-move-04"],["LV0020","tempt.held",1,"l","진짜 안 넘어와…? 이사하느라 힘 다 뺐나 봐.","분함","N",2,"Y","lazy-move-04"],["LV0021","tempt.held",2,"l","이 차림으로 누웠는데 버텨…? 나 좀 서운하다.","분함","N",2,"Y","lazy-move-04"],["LV0022","tempt.held",2,"l","이렇게 가까이 왔는데… 너 오늘 왜 이렇게 독해?","놀람","N",2,"Y","lazy-move-04"],["LV0023","tempt.held",3,"l","이 차림으로 이렇게 붙었는데 버텨…? 너 진짜 대단하다.","부끄러움","N",2,"Y","lazy-move-04"],["LV0024","tempt.gave_release",0,"l","손 놨지…? 거봐. 나 귀찮게 하는 거 너도 좋아하잖아.","도발","N",2,"Y","lazy-move-04"],["LV0025","tempt.gave_release",0,"l","넘어왔다아… 새 집 첫 승리는 내 거.","신남","N",2,"Y","lazy-move-04"],["LV0026","tempt.gave_bait",0,"l","미끼 바로 물었네…? 귀찮아하는 나보다 네가 더 급하다.","도발","N",2,"Y","lazy-move-04"],["LV0027","tempt.gave_bait",0,"l","거봐… 넘어왔지. 오늘은 내가 이긴다니까.","도발","N",2,"Y","lazy-move-04"],["LV0028","tempt.strip",1,"l","멜빵 벗는 거 도와줄래? …아, 손 대면 지는 거다. 그냥 볼래?","도발","N",2,"Y","lazy-move-04"],["LV0029","tempt.strip",2,"l","탱크톱도 벗을게… 이래도 버틸 거야?","부끄러움","N",2,"Y","lazy-move-04"],["LV0053","m.ep3_won",0,"m","내 방에서 다 봐 놓고… 이제 우리 집이네. 오늘은 내가 먼저 할게.","도발","N",1,"Y","lazy-move-04"],["LV0054","m.ep3_lost",0,"m","그 아침엔 몇 장 못 잡았지…? 오늘도 내가 이길 거야.","도발","N",1,"Y","lazy-move-04"],["LV0055","m.ep3_perfect",0,"m","그 아침에 하나도 안 놓쳤지…? 그 눈으로 오늘은 참아야 해.","부끄러움","N",1,"Y","lazy-move-04"],["LV0056","m.ep3_none",0,"m","내 방이랑 온천, 그리고 그 아침까지… 이제 우리 집이야.","도발","N",1,"Y","lazy-move-04"]].map(r=>({id:r[0],key:r[1],stage:r[2],kind:r[3],text:r[4],emo:r[5],rar:r[6],w:r[7],voice:r[8],pack:r[9]}));
+let TALKS={"areum-room-04":{"1":[{"id":"ABT1A","q":"로브 벗었어. 슬립 하나야… 이 자극에도 데이터 안 흔들려?","c":[["계속 버틸게","…가설 수정이 필요하네. 자극 강도 올린다.","proceed"],["한 번만 더 해 줘","재실험? 좋아, 이번엔 더 가까이.","rematch_bonus"],["한 번으로 끝내자","단판 실험? 넘어오면 바로 입증이야.","sudden_death"]]},{"id":"ABT1B","q":"방학 첫날에 내 방에서 이러는 거… 계획표엔 없었어.","c":[["지금 계획하자","…그 말 마음에 든다. 계속하자.","proceed"],["보너스 한 번 어때?","좋아, 추가 표본 하나 더.","rematch_bonus"],["한 번으로 끝내자","좋아. 한 번에 결론 내자.","sudden_death"]]}],"2":[{"id":"ABT2A","q":"슬립까지 벗었어… 화이트보드에 뭐라고 적어야 할지 모르겠어.","c":[["버텼다고 적어","…그 말이 제일 야한 거 알아? 좋아.","proceed"],["한 번만 더 해 줘","이 차림으로 재실험? 너 진짜 나쁘다.","rematch_bonus"],["한 번으로 끝내자","한 번에? 나 지금 손 떨리는데.","sudden_death"]]},{"id":"ABT2B","q":"내 침대에서 이러고 있으니까… 나도 집중이 안 돼.","c":[["천천히 해","…천천히가 더 위험한 거 알면서.","proceed"],["보너스 한 번 어때?","좋아, 숨결 닿는 거리까지 실험할게.","rematch_bonus"],["한 번으로 끝내자","금방 끝낼게. 각오해.","sudden_death"]]}]},"bff-visit-04":{"1":[{"id":"BVT1A","q":"패딩 벗었어. 안에 이거 입고 왔다고… 이래도 안 넘어와?","c":[["계속 버틸게","…독하다. 좋아, 다음엔 더 가까이 간다.","proceed"],["한 번만 더 해 줘","이 드레스로 한 번 더? 욕심은.","rematch_bonus"],["한 번으로 끝내자","단판? 넘어오면 바로 내 승이야.","sudden_death"]]},{"id":"BVT1B","q":"친구 방에 이렇게 차려입고 온 거 처음이야. 예쁘다고는 해 줘.","c":[["예뻐","…그 말 듣고 싶어서 온 거 맞아. 계속하자.","proceed"],["보너스 한 번 어때?","좋아, 대신 이번엔 무릎 위까지 간다.","rematch_bonus"],["한 번으로 끝내자","좋아. 한 번에 끝내 줄게.","sudden_death"]]}],"2":[{"id":"BVT2A","q":"드레스까지 벗었어… 이제 진짜 다 보여. 그래도 버틸 거야?","c":[["끝까지 버틸게","…그 말이 제일 야한 거 알아? 좋아.","proceed"],["한 번만 더 해 줘","이 차림으로 한 번 더? 너 진짜 나쁘다.","rematch_bonus"],["한 번으로 끝내자","한 번에? 나 지금 다리 떨리는데.","sudden_death"]]},{"id":"BVT2B","q":"네 침대 위에서 이러고 있으니까… 나도 버티기 힘들어.","c":[["천천히 해","…천천히가 더 위험한 거 알면서.","proceed"],["보너스 한 번 어때?","좋아, 숨결 닿는 데까지 가 볼게.","rematch_bonus"],["한 번으로 끝내자","금방 끝내 줄게. 각오해.","sudden_death"]]}]},"lazy-move-04":{"1":[{"id":"LVT1A","q":"오버롤 벗었어… 탱크톱이랑 이것뿐이야. 이래도 안 넘어와?","c":[["계속 버틸게","…독하네. 좋아, 다음엔 더 가까이 갈게.","proceed"],["한 번만 더 해 줘","이 차림으로 한 번 더…? 욕심은.","rematch_bonus"],["한 번으로 끝내자","단판…? 넘어오면 바로 내 승이야.","sudden_death"]]},{"id":"LVT1B","q":"우리 집 첫날밤에 이러고 있네… 짐은 언제 풀지.","c":[["내일 같이 풀자","…그 말 좋다. 오늘은 이거나 하자.","proceed"],["보너스 한 번 어때?","좋아… 대신 이번엔 매트리스에서.","rematch_bonus"],["한 번으로 끝내자","좋아. 한 번에 끝내 줄게.","sudden_death"]]}],"2":[{"id":"LVT2A","q":"탱크톱까지 벗었어… 이제 진짜 다 보여. 그래도 버틸 거야?","c":[["끝까지 버틸게","…그 말이 제일 야한 거 알아? 좋아.","proceed"],["한 번만 더 해 줘","이 차림으로 한 번 더…? 너 진짜 나쁘다.","rematch_bonus"],["한 번으로 끝내자","한 번에…? 나 지금 다리 떨리는데.","sudden_death"]]},{"id":"LVT2B","q":"커튼도 없는데 이러고 있으니까… 나도 버티기 힘들어.","c":[["천천히 해","…천천히가 더 위험한 거 알면서.","proceed"],["보너스 한 번 어때?","좋아… 숨결 닿는 데까지 가 볼게.","rematch_bonus"],["한 번으로 끝내자","금방 끝내 줄게… 각오해.","sudden_death"]]}]}};
+const EMO_CODE={"lose":{"1":{"분함":"pout","오기":"grit","놀람":"shock","당황":"shock","부끄러움":"pout","다정":"pout","도발":"grit","여유":"grit","아쉬움":"pout","나른":"pout"},"2":{"당황":"fluster","분함":"pout","놀람":"shock","오기":"pout","부끄러움":"fluster","다정":"fluster","도발":"pout","여유":"pout","아쉬움":"pout","나른":"pout"},"3":{"부끄러움":"shy","당황":"fluster","오기":"grit","분함":"grit","놀람":"fluster","다정":"shy","도발":"grit","여유":"shy","아쉬움":"shy","나른":"shy"}},"win":{"1":{"도발":"tease","여유":"smug","신남":"glee","안도":"smug","오기":"glee","다정":"smug","부끄러움":"smug","나른":"smug"},"2":{"안도":"relief","도발":"tease","신남":"glee","여유":"tease","오기":"glee","다정":"relief","부끄러움":"relief","나른":"relief"},"3":{"안도":"relief","도발":"tease","신남":"glee","여유":"tease","오기":"glee","다정":"relief","부끄러움":"relief","나른":"relief"}}};
+const DEF_CODE={"lose":{"1":"pout","2":"fluster","3":"shy"},"win":{"1":"tease","2":"relief","3":"relief"}};
+const FACE_CODE={"분함":"pout","오기":"grit","놀람":"shock","당황":"fluster","부끄러움":"shy","도발":"tease","여유":"smug","신남":"glee","안도":"relief","의아":"puzzle","다정":"tender","아쉬움":"wistful","나른":"sleepy"};
+let TALK=null;
+
+const PACKS=[
+ {id:'bff-visit-04',prev:'bff-trip-03',prev1:'bff-home-02',work:'절친이 내남친 · 4화',name:'절친',place:'겨울밤, 이용자의 방',archetype:'장난',outfits:['롱패딩 + 미니 드레스','미니 드레스','3단계 의상(레이 화보 기준)'],colors:['#3b3f4a','#8a2f4a','#c98aa0'],room:['#2a2f3a','#0b0d12']},
+ {id:'areum-room-04',prev:'areum-sing-03',prev1:'areum-mt-02',work:'공대 아름이의 학점 비결 · 4화',name:'아름',place:'방학 첫날 밤, 아름의 자취방',archetype:'승부욕',outfits:['실크 로브','레이스 슬립','3단계 의상(레이 화보 기준)'],colors:['#b9a7c9','#e8d9e4','#c98aa0'],room:['#2f2a3a','#100c16']},
+ {id:'lazy-move-04',prev:'lazy-home-03',prev1:'lazy-onsen-02',work:'귀차니즘 여자친구 · 4화',name:'여자친구',place:'둘이 함께 살 새 집, 이사 첫날 밤',archetype:'나른',outfits:['멜빵 오버롤 + 크롭 탱크톱','크롭 탱크톱 + 속옷 하의','3단계 의상(레이 화보 기준)'],colors:['#5a7a9a','#e9e2d6','#c98aa0'],room:['#4a4036','#16120e']}];
+const PACK={cost:{game:20,continue:5,bonus:5,skip:30},hasBonus:true,files:{}};
+function setPack(i){const p=PACKS[i];Object.assign(PACK,{idx:i,prev:p.prev,prev1:p.prev1,id:p.id,work:p.work,name:p.name,place:p.place,archetype:p.archetype,outfits:p.outfits});OUTFIT=['',...p.colors];TALK=TALKS[p.id];S.used=new Set();S.recentEx=[];document.documentElement.style.setProperty('--room1',p.room[0]);document.documentElement.style.setProperty('--room2',p.room[1]);S.recent={};}
+
+const S={coins:120,phase:'TITLE',stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:0,paused:false,voided:false,muted:false,force:'auto',speed:1,gallery:[],record:{won:0,lost:0,last:null},recent:{},nick:'게스트',records:{},used:new Set(),recentEx:[],drawChain:0,firstLead:null,lostRounds:0,hour:'auto'};
+let T=0;
+
+// ---------- 소리 (임시 효과음) ----------
+let AC=null;
+function sfx(k){if(S.muted)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;const m={tick:[660,.07],input:[880,.05],reveal:[520,.12],win:[990,.25],lose:[180,.3],clear:[1320,.35],coin:[1500,.08],exl:[300,.18],exw:[1100,.16],exd:[700,.1]}[k]||[440,.1];o.type=k==='lose'?'sawtooth':'triangle';o.frequency.setValueAtTime(m[0],t);if(k==='win'||k==='clear')o.frequency.exponentialRampToValueAtTime(m[0]*1.5,t+m[1]);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+m[1]);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+m[1]+.02)}catch(e){}}
+
+// ---------- 화면 갱신 ----------
+function hud(){
+ $('score').textContent=S.me+' : '+S.cpu;
+ [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<S.stage));
+ $('coinN').textContent=S.coins;$('rCoins').textContent=S.coins;
+ $('mode').style.display=S.mode==='sudden'?'block':'none';
+ document.documentElement.style.setProperty('--outfit',OUTFIT[S.stage]||OUTFIT[1]);
+ $('phTag').textContent=(PACK.place?PACK.place+' · ':'')+'임시 실루엣 · '+S.stage+'단계 '+(PACK.outfits?PACK.outfits[S.stage-1]:'');
+ $('lSteps').innerHTML=[1,2,3].map(n=>`<div class="step ${n<S.stage?'done':n===S.stage&&S.phase!=='TITLE'?'now':''}"><span>${n}단계</span><span>${n<S.stage?'클리어':n===S.stage?(S.phase==='TITLE'?'대기':'진행 중 · 실패 '+S.fails[n]+'회'):'—'}</span></div>`).join('');
+ $('lWon').textContent=S.record.won+'회';$('lLost').textContent=S.record.lost+'회';$('lSpent').textContent=S.spent;
+ $('lName').textContent=PACK.name;$('lWork').textContent=PACK.work;$('lPlace').textContent=PACK.place;$('lArch').textContent=PACK.archetype;$('lPack').textContent=PACK.id;
+}
+function logEv(name,data){console.log('[log]',name,data||{})}
+
+// ---------- 대사·연출 v1.2 (조합 구조) ----------
+// 한 판 = 감탄사 + 표정 컷인 → 리액션 영상 → 짧은 대사. 상황 키·감정 태그·계정 단위 안 본 것 우선·기억 대사·희귀 대사.
+const FB={"w.first":["w.base"],"w.equalize":["w.base"],"w.clinch_sweep":["w.clinch","w.base"],"w.clinch_close":["w.clinch","w.base"],"w.clinch_comeback":["w.clinch","w.base"],
+ "l.first":["l.base"],"l.equalize":["l.base"],"l.clinch_sweep":["l.clinch","l.base"],"l.clinch_close":["l.clinch","l.base"],"l.clinch_comeback":["l.clinch","l.base"],
+ "f.hot":["w.base"],"f.cold":["l.base"],"f.break_hot":["l.base"],"f.break_cold":["w.base"],
+ "d.decider":["d.normal"],"d.chain":["d.normal"],"w.sudden":["w.clinch","w.base"],"l.sudden":["l.clinch","l.base"],"w.bonus":["w.base"],"l.bonus":["l.base"],
+ "g.continue2":["g.continue1"],"m.back_lost_s1":["m.back_lost"],"m.back_lost_s2":["m.back_lost"],"m.back_lost_s3":["m.back_lost"],"m.perfect_last":["m.back_won"],
+ "ex.w.big":["ex.w"],"ex.l.big":["ex.l"],"touch.more":["touch.poke"],"g.end_full":["g.end_win"],"tempt.gave_bait":["tempt.gave_release"],"tempt.gave_release":["tempt.gave_bait"],"tempt.held":["w.first"],"tempt.strip":["w.clinch"],"ex.tempt_held":["ex.w"],"ex.tempt_gave":["ex.l"],"w.match_point":["w.equalize"],"l.match_point":["l.equalize"],"m.ep3_perfect":["m.ep3_won"],"m.saga_all":["m.ep3_won"]};
+const NV_OF={도발:'nv.laugh',신남:'nv.laugh',여유:'nv.laugh',나른:'nv.hum',분함:'nv.sigh',안도:'nv.sigh',아쉬움:'nv.sigh',부끄러움:'nv.shy',당황:'nv.shy',다정:'nv.shy',오기:'nv.sigh',놀람:'nv.shy',의아:'nv.laugh'};
+const MEMK='hh_webgame_mem_v12';let MEMALL={};try{MEMALL=JSON.parse(localStorage.getItem(MEMK)||'{}')||{}}catch(e){MEMALL={}}
+function mem(){return MEMALL[PACK.id]=MEMALL[PACK.id]||{games:0,lastAt:0,last:null,clears:0,milestone:0,day:'',today:0,hands:[0,0,0],seen:{},pairs:[]}}
+function saveMem(){try{localStorage.setItem(MEMK,JSON.stringify(MEMALL))}catch(e){}}
+function hourNow(){return S.hour==='auto'?new Date().getHours():Number(S.hour)}
+let bubT=0;
+function wpick(a){let t=a.reduce((s,l)=>s+l.w,0),r=Math.random()*t;for(const l of a){r-=l.w;if(r<=0)return l}return a[a.length-1]}
+function choosePool(pool,isEx){
+ const m=mem();let t=pool;
+ if(!isEx){const roll=Math.random(),tier=roll<.01?'SR':roll<.06?'R':'N';
+  const tt=t.filter(l=>l.rar===tier);t=tt.length?tt:(t.filter(l=>l.rar==='N').length?t.filter(l=>l.rar==='N'):t);
+  if(t[0]&&t[0].rar!=='N')return wpick(t);}
+ const un=t.filter(l=>!m.seen[l.id]);if(un.length)return wpick(un);
+ const mn=Math.min(...t.map(l=>m.seen[l.id]||0));return wpick(t.filter(l=>(m.seen[l.id]||0)===mn));
+}
+function pick(key,stage,isEx=false){
+ for(const k of [key,...(FB[key]||[])]){
+  let all=LINES.filter(l=>l.pack===PACK.id&&l.key===k&&(l.stage===stage||l.stage===0));
+  all=isEx?all.filter(l=>!S.recentEx.includes(l.id)):all.filter(l=>!S.used.has(l.id));
+  if(!all.length)continue;
+  const st=all.filter(l=>l.stage===stage);return Object.assign({},choosePool(st.length?st:all,isEx),{asKey:key,fromKey:k});
+ }
+ return null;
+}
+function markSeen(l){const m=mem(),isNew=!m.seen[l.id];m.seen[l.id]=Date.now();if(l.kind==='x'){S.recentEx.push(l.id);if(S.recentEx.length>3)S.recentEx.shift()}else S.used.add(l.id);saveMem();return isNew}
+function logLine(l,isNew,extra=''){const d=document.createElement('div');
+ const txt=l.text.replace('{닉네임}',S.nick).replace('{연승}',Math.max(S.sp,S.sc));
+ d.innerHTML=(l.kind==='x'?`<b>${esc(txt)}</b>`:l.kind==='n'?`<i>${esc(txt)}</i>`:esc(txt))+`<small>${esc(l.fromKey||l.key)}${l.fromKey&&l.fromKey!==l.asKey?' (대신 '+esc(l.asKey)+')':''} · ${esc(l.emo)} · ${esc(l.id)}${l.rar!=='N'?' · 희귀 '+l.rar:''}${isNew?' · 처음':''}${l.voice==='Y'?' · 음성':''}${extra}</small>`;
+ if(l.rar!=='N')d.classList.add('rare');$('log').prepend(d);}
+function showLine(l){if(!l)return;const isNew=markSeen(l);const txt=l.text.replace('{닉네임}',S.nick).replace('{연승}',Math.max(S.sp,S.sc));
+ const b=$('bubble');b.textContent=txt;b.classList.toggle('rare',l.rar!=='N');b.classList.add('on');const my=++bubT;
+ setTimeout(()=>{if(my===bubT)b.classList.remove('on')},l.voice==='Y'?Math.max(1500,txt.length*120):1500);logLine(l,isNew);logEv('line_shown',{id:l.id,key:l.asKey,rar:l.rar,isNew});}
+function sayKey(key,stage=S.stage){const l=pick(key,stage);if(l)showLine(l);return l}
+function showEx(l){if(!l)return;const isNew=markSeen(l);const e=$('exc');e.textContent=l.text;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+ sfx(l.key.startsWith('ex.l')?'exw':l.key==='ex.d'?'exd':'exl');logLine(l,isNew,' · 테이크 '+(1+rnd(3)));}
+function showNv(emo){const k=NV_OF[emo]||'nv.laugh';const l=pick(k,S.stage,true);if(!l)return;markSeen(l);logLine(l,false,' · 영상에 얹는 소리');}
+function faceName(emo,stage,line){if(line&&line.rar==='SR')return'face_sr_'+line.id;return'face_s'+stage+'_'+(FACE_CODE[emo]||'puzzle')}
+function showFace(emo,line){const f=$('face'),n=faceName(emo,S.stage,line),url=PACK.files[n];
+ f.style.backgroundImage=url?`url("${url}")`:'';f.innerHTML=url?'':`<span>표정 컷인<br><b>${esc(emo)}</b><br><small>${esc(n)}</small></span>`;
+ f.classList.toggle('sr',!!(line&&line.rar==='SR'));f.classList.remove('on');void f.offsetWidth;f.classList.add('on');return n}
+function sayText(t){const b=$('bubble');b.classList.remove('rare');b.textContent=t;b.classList.add('on');const my=++bubT;setTimeout(()=>{if(my===bubT)b.classList.remove('on')},1800);const d=document.createElement('div');d.innerHTML=`${esc(t)}<small>단계 대화</small>`;$('log').prepend(d)}
+// 판 결과 → 상황 키 (점수 반영 전)
+function ctxOf(res,bonus){
+ const me=S.me,cpu=S.cpu,need=S.mode==='sudden'?1:2;
+ if(res===0){S.drawChain++;const key=(me===1&&cpu===1)?'d.decider':S.drawChain>=2?'d.chain':'d.normal';return{key,side:'draw',ex:'ex.d',clinch:false,prob:key==='d.normal'?.5:1}}
+ S.drawChain=0;const win=res===1,side=win?'lose':'win';
+ if(bonus)return{key:win?'w.bonus':'l.bonus',side,ex:win?'ex.w.big':'ex.l',clinch:false,prob:1};
+ if(S.mode==='sudden')return{key:win?'w.sudden':'l.sudden',side,ex:win?'ex.w.big':'ex.l.big',clinch:true,prob:1};
+ let key,clinch=false;
+ if(win){if(me+1>=need){clinch=true;key=cpu===0?'w.clinch_sweep':(S.firstLead==='me'?'w.clinch_close':'w.clinch_comeback')}else key=cpu===1?'w.equalize':'w.first'}
+ else{if(cpu+1>=need){clinch=true;key=me===0?'l.clinch_sweep':(S.firstLead==='cpu'?'l.clinch_close':'l.clinch_comeback')}else key=me===1?'l.equalize':'l.first'}
+ let flow=null;if(win){if(S.sc>=3)flow='f.break_cold';else if(S.sp+1>=3)flow='f.hot'}else{if(S.sp>=3)flow='f.break_hot';else if(S.sc+1>=3)flow='f.cold'}
+ const big=clinch||(flow&&flow.startsWith('f.break'));
+ if(clinch)S.lastClinch=key;
+ return{key:clinch?key:(flow||key),side,ex:(win?'ex.w':'ex.l')+(big?'.big':''),clinch,prob:(clinch||flow)?1:.7};
+}
+// 리액션 영상: 대사의 감정으로 고름
+let lastClips=[];
+function clipFor(cx,emo,line){
+ const st=S.stage;let base;
+ if(cx.side==='draw')base=`s${st}_draw`;else if(cx.clinch)base=`s${st}_${cx.side==='lose'?'clear':'fail'}`;
+ else base=`s${st}_r_${(EMO_CODE[cx.side][st]||{})[emo]||DEF_CODE[cx.side][st]}`;
+ let opts=[base+'_a',base+'_b'];const loaded=Object.keys(PACK.files).length;
+ if(loaded){const have=opts.filter(n=>clipUrl(n));if(have.length)opts=have;else{const legacy=cx.side==='draw'?`s${st}_draw`:`s${st}_char_${cx.side}`;opts=[legacy,legacy+'2'].filter(n=>clipUrl(n));if(!opts.length)opts=[base+'_a']}}
+ const m=mem();let o2=opts.filter(n=>!lastClips.includes(n));if(!o2.length)o2=opts;
+ if(line){const fresh=o2.filter(n=>!m.pairs.includes(line.id+'|'+n));if(fresh.length)o2=fresh}
+ const n=o2[rnd(o2.length)];lastClips.push(n);if(lastClips.length>2)lastClips.shift();
+ if(line){m.pairs.push(line.id+'|'+n);if(m.pairs.length>50)m.pairs.shift();saveMem()}
+ return n;
+}
+async function react(cx,emo,line){const n=clipFor(cx,emo,line);const d=document.createElement('div');d.innerHTML=`<small>리액션 영상 ${esc(n)}.mp4 · ${esc(emo)}</small>`;$('log').prepend(d);
+ await play(n,{skip:true,dur:cx.clinch?3000:2000,cls:cx.side==='draw'?'react-draw':cx.side==='lose'?'react-lose':'react-win'})}
+// 기억 대사: 게임 시작 자리
+function memStartKey(){
+ const m=mem(),now=Date.now(),h=hourNow(),has=k=>LINES.some(l=>l.pack===PACK.id&&l.key===k)||(FB[k]||[]).some(f=>LINES.some(l=>l.pack===PACK.id&&l.key===f));
+ const c=[];
+ if(!m.games){const p=MEMALL[PACK.prev],p1=MEMALL[PACK.prev1];c.push((p&&p.clears&&p1&&p1.clears)?'m.saga_all':(!p||!p.games)?'m.ep3_none':(p.last&&p.last.won&&p.last.perfect)?'m.ep3_perfect':p.clears?'m.ep3_won':'m.ep3_lost')}
+ if([3,10,30].includes(m.clears)&&m.milestone!==m.clears){c.push('m.clear_'+m.clears)}
+ if(m.games&&now-m.lastAt>7*864e5)c.push('m.back_long');
+ if(m.last&&!m.last.won)c.push('m.back_lost_s'+m.last.stage);
+ if(m.last&&m.last.won&&m.last.perfect)c.push('m.perfect_last');
+ if(m.last&&m.last.won)c.push('m.back_won');
+ const other=Object.entries(MEMALL).some(([k,v])=>k!==PACK.id&&v&&now-v.lastAt<864e5);
+ if(other&&Math.random()<.5)c.push('m.other_pack');
+ if(m.today>=2&&Math.random()<.5)c.push('m.back_sameday');
+ if(h<6&&Math.random()<.5)c.push('m.dawn');else if(h>=6&&h<11&&Math.random()<.5)c.push('m.morning');
+ for(const k of c)if(has(k)){if(k.startsWith('m.clear_'))m.milestone=m.clears;return k}
+ return'g.start';
+}
+function bluff(){const m=mem(),tot=m.hands.reduce((a,b)=>a+b,0);
+ if(tot>=20&&Math.random()<.3){const i=m.hands.indexOf(Math.max(...m.hands));return sayKey(['m.habit_scissors','m.habit_rock','m.habit_paper'][i],0)}
+ return sayKey('g.bluff')}
+function recordGame(won){const m=mem();m.games++;m.lastAt=Date.now();m.last={won,stage:S.stage,perfect:won&&S.lostRounds===0};if(won)m.clears++;saveMem()}
+function dexCount(){const m=mem(),mine=LINES.filter(l=>l.pack===PACK.id);return{seen:mine.filter(l=>m.seen[l.id]).length,total:mine.length,rare:mine.filter(l=>l.rar!=='N'&&m.seen[l.id]).length,rareTotal:mine.filter(l=>l.rar!=='N').length}}
+
+// ---------- 클립 (영상 또는 임시 연출) ----------
+let cur='va',skipFn=null;
+function clipUrl(name){const f=PACK.files,pc=matchMedia('(min-width:1024px) and (orientation:landscape)').matches;return f[name+(pc?'_pc':'_m')]||f[name+(pc?'_m':'_pc')]||f[name]||f[name+(pc?'_1080':'_720')]||f[name+(pc?'_720':'_1080')]||null}
+const CLIPDUR={idle:0,char_win:2000,char_lose:2000,draw:1500,to:4200,to_fast:3000,to_slow:6000,final:6000,lose_end:5000};
+async function play(name,{loop=false,skip=false,dur=2400,cls=''}={}){
+ if(!/_idle/.test(name))idleGen++;
+ const url=clipUrl(name);logEv('clip_switch',{clip:name,t0:performance.now()});
+ const tag=$('clipTag');
+ if(url){
+  const nx=cur==='va'?'vb':'va',v=$(nx),old=$(cur);v.src=url;v.loop=loop;v.currentTime=0;try{await v.play()}catch(e){}
+  v.classList.add('on');old.classList.remove('on');cur=nx;$('ph').style.visibility='hidden';
+  if(loop)return;
+  await new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};v.onended=fin;if(skip)skipFn=fin;});
+  skipFn=null;return;
+ }
+ $('ph').style.visibility='visible';$('va').classList.remove('on');$('vb').classList.remove('on');
+ if(loop){tag.style.display='none';return}
+ $('clipName').textContent='재생 중: '+name+'.mp4'+(skip?' · 탭하면 건너뜀':' · 건너뛰기 불가');tag.style.display='block';
+ const ch=$('char');if(cls)ch.classList.add(cls);
+ const bar=$('clipBar'),D=dur*S.speed,t0=performance.now();
+ await new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};if(skip)skipFn=fin;
+  const step=()=>{if(done)return;if(S.paused){requestAnimationFrame(step);return}const p=Math.min(1,(performance.now()-t0)/D);bar.style.width=(p*100)+'%';p<1?requestAnimationFrame(step):fin()};requestAnimationFrame(step)});
+ skipFn=null;if(cls)ch.classList.remove(cls);tag.style.display='none';bar.style.width='0';
+}
+let idleGen=0;
+function idle(){const st=S.stage,my=++idleGen;$('char').classList.toggle('cam-breath',st===3);
+ const vs=['s'+st+'_idle','s'+st+'_idle_b','s'+st+'_idle_c'].filter(n=>clipUrl(n));
+ if(vs.length<2){play('s'+st+'_idle',{loop:true});return}
+ // idle 변형이 2개 이상이면 한 번씩 끝까지 틀고 다음 변형을 섞어 고름
+ play(vs[rnd(vs.length)],{loop:false}).then(()=>{if(my===idleGen&&!['REVEAL','RESULT','TRANSITION','FINAL','LOSE_END'].includes(S.phase))idle()});
+}
+function buzz(p){try{if(!S.muted&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+
+// ---------- 하단 띠 ----------
+function band(btns,cls=''){const row=$('bandRow');row.className='row '+cls;row.style.setProperty('--n',Math.min(btns.length,3));row.innerHTML=btns.map((b,i)=>`<button class="bt ${b.c||''}" data-i="${i}" ${b.off?'disabled':''}>${esc(b.t)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('');[...row.children].forEach((el,i)=>el.onclick=()=>btns[i].f&&btns[i].f(el));}
+function rpsBand(on){band(HANDS.map((h,i)=>({t:h,s:String(i+1),off:!on,f:el=>choose(i,el)})))}
+function clearBand(){$('bandRow').innerHTML='';$('timer').style.visibility='hidden'}
+
+// ---------- 코인 ----------
+function spend(n,what){if(S.coins<n){short(n);return false}S.coins-=n;S.spent+=n;sfx('coin');logEv('coin_spend',{what,n});hud();return true}
+function short(n){overlay(`<h1 class="disp">코인 부족</h1><p>${n}코인이 필요합니다. 지금 ${S.coins}코인.</p><p class="sm">실제 서비스에서는 사이트 충전 화면으로 안내합니다. 진행 상태는 보관됩니다.</p>`,[{t:'테스트 코인 +100',c:'acc',f:()=>{S.coins+=100;hud();closeOv()}},{t:'닫기',c:'alt',f:closeOv}])}
+
+// ---------- 오버레이 ----------
+function overlay(html,btns=[]){$('ovCard').innerHTML=html+`<div class="row" style="--n:${Math.min(btns.length||1,2)}">${btns.map((b,i)=>`<button class="bt ${b.c||''}" data-i="${i}" ${b.off?'disabled':''}>${esc(b.t)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('')}</div>`;[...$('ovCard').querySelectorAll('.row:last-child .bt')].forEach((el,i)=>el.onclick=()=>btns[i].f&&btns[i].f());$('ov').classList.add('on')}
+function closeOv(){$('ov').classList.remove('on')}
+function title(){S.phase='TITLE';hud();clearBand();idle();
+ const rec=S.records[PACK.id]||{won:0,lost:0};
+ overlay(`<h1 class="disp">유혹 버티기</h1><p>4화. 이번엔 그녀가 먼저 다가와요. 버텨 봐요</p>
+ <div class="packs">${PACKS.map((p,i)=>`<button data-p="${i}" class="${i===PACK.idx?'on':''}">${esc(p.work)}<small>${esc(p.place)} · ${esc(p.archetype)}</small></button>`).join('')}</div>
+ <ul class="rules"><li>그녀가 유혹하는 동안 '참기'(PC는 Space)를 누른 채 버팁니다. 게이지가 다 차면 버틴 것, 중간에 손을 떼면 넘어간 것.</li><li>가끔 미끼와 함께 '다가가기'가 번쩍입니다. 누르면 넘어갑니다.</li><li>먼저 3번 버티면 단계 클리어(그녀가 스스로 한 겹 벗음), 먼저 3번 넘어가면 실패. 모두 3단계입니다.</li><li>같은 단계에서 세 번째로 실패하면 무료로 클리어됩니다.</li><li>게임 보상으로 코인은 지급되지 않습니다.</li><li>희귀 대사는 R 5%, SR 1% 확률로 나옵니다.</li></ul>
+ <p class="sm">유혹 버티기 프로토타입 v0.1 (4화 팩, 대사 초안) · 3화 타이밍 탭을 같은 브라우저에서 해 봤으면 첫 대사가 그 기록을 기억합니다. 대사는 조합 구조(감탄사+표정 컷인→리액션 영상→짧은 대사)로 나오고, 오른쪽 기록에 상황 키·감정·영상 이름이 보입니다. 실루엣·효과음·컷인은 임시이고, 캐릭터 이름·말투는 원작 설정표를 받기 전 가안입니다. 팩 폴더를 불러오면 실제 영상으로 바뀝니다.</p>`,
+ [{t:'시작',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'팩 폴더 불러오기',c:'alt',f:()=>$('pick').click()},{t:'갤러리',s:S.gallery.length+'개',c:'alt',f:gallery},{t:'테스트 도구',c:'alt',f:tools}]);
+ $('ovCard').querySelectorAll('.packs button').forEach(b=>b.onclick=()=>{setPack(Number(b.dataset.p));PACK.files={};title()});}
+
+// ---------- 게임 흐름 ----------
+function startGame(){
+ try{AC=AC||new AudioContext();AC.resume()}catch(e){}
+ if(!spend(PACK.cost.game,'game'))return;
+ closeOv();Object.assign(S,{stage:1,me:0,cpu:0,mode:'normal',fails:[0,0,0,0],conts:[0,0,0,0],sp:0,sc:0,spent:PACK.cost.game,used:new Set(),drawChain:0,firstLead:null,lostRounds:0,touchN:0,lastClinch:''});$('gauge')&&($('gauge').style.display='none');
+ logEv('game_start',{pack:PACK.id});hud();idle();
+ S.record=S.records[PACK.id]=S.records[PACK.id]||{won:0,lost:0,last:null};hud();
+ {const m=mem(),d=new Date().toDateString();if(m.day!==d){m.day=d;m.today=0}const k=memStartKey();m.today++;saveMem();sayKey(k,0)}
+ setTimeout(round,1400);
+}
+let resolvePick=null,idleTO=0;
+// 유혹 버티기: 단계별 유혹 길이·미끼 확률 [제안]
+const TEMPTCFG={1:{len:3000,bait:.30},2:{len:3500,bait:.40},3:{len:4000,bait:.50}};
+let holding=false,holdOn=null,holdOff=null,baitFn=null;
+function gaugeEl(){let g=$('gauge');if(g)return g;g=document.createElement('div');g.id='gauge';
+ g.style.cssText='position:absolute;left:12%;right:12%;top:14%;height:10px;border-radius:6px;background:#ffffff22;display:none;overflow:hidden;box-shadow:0 2px 10px #0008';
+ g.innerHTML='<div id="gfill" style="height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff4d6d);border-radius:6px"></div><div id="gtxt" class="disp" style="position:absolute;left:0;right:0;top:16px;text-align:center;font-size:15px;text-shadow:0 2px 6px #000"></div>';
+ $('center').appendChild(g);return g}
+function holdStart(){if(holding)return;holding=true;const b=$('bandRow').children[0];b&&b.classList.add('pressed');holdOn&&holdOn()}
+function holdEnd(){if(!holding)return;holding=false;const b=$('bandRow').children[0];b&&b.classList.remove('pressed');holdOff&&holdOff()}
+function temptBand(baitOn){band([{t:'참기',s:'누른 채 유지 · Space',c:'acc'},{t:'다가가기',s:'미끼',c:'alt',off:!baitOn,f:()=>baitFn&&baitFn()}]);
+ const hb=$('bandRow').children[0];hb.onclick=null;
+ hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdStart()};
+ hb.onpointerup=hb.onpointercancel=()=>holdEnd();hb.oncontextmenu=e=>e.preventDefault();hb.style.touchAction='none';hb.style.userSelect='none';
+ if(holding)hb.classList.add('pressed')}
+function setBait(on){const bb=$('bandRow').children[1];if(!bb)return;bb.disabled=!on;bb.classList.toggle('acc',on);bb.classList.toggle('alt',!on)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)holdEnd()});
+function ctx3(res,bonus){
+ const win=res===1,side=win?'lose':'win',need=S.mode==='sudden'?1:3,me=S.me,cpu=S.cpu;
+ if(bonus)return{key:win?'w.bonus':'l.bonus',side,ex:win?'ex.w.big':'ex.l',clinch:false,prob:1};
+ if(S.mode==='sudden'){S.lastClinch=win?'w.sudden':'l.sudden';return{key:S.lastClinch,side,ex:win?'ex.w.big':'ex.l.big',clinch:true,prob:1}}
+ let key,clinch=false;
+ if(win){if(me+1>=need){clinch=true;key=cpu===0?'w.clinch_sweep':(S.firstLead==='me'?'w.clinch_close':'w.clinch_comeback')}
+  else if(me+1===need-1&&cpu===need-1)key='w.match_point';else key=(me===0&&cpu===0)?'w.first':(me+1===cpu)?'w.equalize':'w.first'}
+ else{if(cpu+1>=need){clinch=true;key=me===0?'l.clinch_sweep':(S.firstLead==='cpu'?'l.clinch_close':'l.clinch_comeback')}
+  else if(cpu+1===need-1&&me===need-1)key='l.match_point';else key=(me===0&&cpu===0)?'l.first':(cpu+1===me)?'l.equalize':'l.first'}
+ let flow=null;if(win){if(S.sc>=3)flow='f.break_cold';else if(S.sp+1>=3)flow='f.hot'}else{if(S.sp>=3)flow='f.break_hot';else if(S.sc+1>=3)flow='f.cold'}
+ if(clinch)S.lastClinch=key;
+ const big=clinch||(flow&&flow.startsWith('f.break'));
+ return{key:clinch?key:(flow||key),side,ex:(win?'ex.w':'ex.l')+(big?'.big':''),clinch,prob:(clinch||flow)?1:.8};
+}
+async function round(bonus=false){
+ const t=++T;S.phase='READY';S.bonus=bonus;hud();$('timer').style.visibility='hidden';
+ const cf=TEMPTCFG[S.stage],L=cf.len,form='abc'[rnd(3)],g=gaugeEl();
+ // 서버가 판마다 정해 보내는 값 (프로토타입은 여기서 뽑음): 미끼 유무와 시각
+ const baitAt=Math.random()<cf.bait?Math.round(L*(1000+Math.random()*1200)/3000):null;
+ temptBand(false);holdOn=holdOff=baitFn=null;
+ if(Math.random()<.6)sayKey('tempt.ready');
+ g.style.display='block';$('gfill').style.width='0';$('gtxt').textContent='참기를 누르면 시작';
+ // 1.5초 안에 누르지 않으면 손을 뗀 상태로 시작 (= 바로 넘어감)
+ const forced=S.force==='win'||S.force==='lose'||S.force==='draw';
+ if(forced)holdStart();
+ const started=holding||await new Promise(res=>{holdOn=()=>res(true);setTimeout(()=>res(false),1500)});
+ holdOn=null;if(t!==T)return;
+ S.phase='INPUT';let gave=null;
+ if(!started)gave='release';
+ else{
+  const tn=`s${S.stage}_tempt_${form}`;play(tn,{dur:L});{const d=document.createElement('div');d.innerHTML=`<small>유혹 영상 ${esc(tn)}.mp4${baitAt!=null?' · 미끼 '+baitAt+'ms':''}</small>`;$('log').prepend(d)}
+  $('char').classList.remove('cam-breath');$('char').style.setProperty('--camdur',(L*S.speed/1000)+'s');$('char').classList.add('cam-push');
+  $('gtxt').textContent='버텨!';buzz(15);
+  const t0=performance.now();let saidMid=false,baitShown=false;
+  gave=await new Promise(res=>{
+   holdOff=()=>res('release');baitFn=()=>{if(baitShown)res('bait')};
+   const step=()=>{if(t!==T){res('abort');return}const e=performance.now()-t0;$('gfill').style.width=Math.min(100,e/L*100)+'%';
+    if(!saidMid&&e>=L*.45){saidMid=true;if(Math.random()<.5)sayKey('tempt.during')}
+    if(baitAt!=null&&!baitShown&&e>=baitAt){baitShown=true;setBait(true);sayKey('tempt.bait');buzz([20,40,20]);
+     {const bn=`s${S.stage}_bait`;const d=document.createElement('div');d.innerHTML=`<small>미끼 영상 ${esc(bn)}.mp4</small>`;$('log').prepend(d)}
+     if(S.force==='draw')setTimeout(()=>baitFn&&baitFn(),200);
+     setTimeout(()=>{if(baitShown)setBait(false)},800)}
+    if(S.force==='lose'&&e>=L*.5){holdEnd();return}
+    if(e>=L){res(null);return}requestAnimationFrame(step)};requestAnimationFrame(step)});
+  holdOff=baitFn=null;$('char').classList.remove('cam-push');if(gave==='abort'||t!==T)return;
+ }
+ setBait(false);if(forced)holdEnd();
+ const res=gave?2:1;
+ S.phase='JUDGING';[...$('bandRow').children].forEach(b=>{b.disabled=true});
+ logEv('tempt_result',{stage:S.stage,bait:baitAt!=null,form,gaveBy:gave||'none'});
+ S.phase='REVEAL';$('gtxt').textContent=res===1?'버텼다!':'넘어갔다…';
+ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');sfx('reveal');buzz(res===1?[20,30,20]:120);
+ const cx=ctx3(res,bonus);let key=cx.key;
+ if(!cx.clinch&&!bonus){if(res===1&&Math.random()<.5)key='tempt.held';else if(res===2&&Math.random()<(gave==='bait'?.6:.5))key='tempt.gave_'+gave}
+ const line=Math.random()<cx.prob?pick(key,S.stage):null;
+ const exl=pick(cx.clinch?cx.ex:(res===1?'ex.tempt_held':'ex.tempt_gave'),S.stage,true);
+ const emo=line?line.emo:exl?exl.emo:'의아';showEx(exl);const fname=showFace(emo,line);logEv('combo',{key,line:line&&line.id,ex:exl&&exl.id,face:fname});
+ if(res===1){S.sp++;S.sc=0;if(!bonus){S.me++;if(!S.firstLead)S.firstLead='me'}sfx('win')}
+ else{S.sc++;S.sp=0;S.lostRounds++;if(!bonus){S.cpu++;if(!S.firstLead)S.firstLead='cpu'}sfx('lose');
+  // 넘어갔을 때는 카메라가 한 번 더 다가감
+  $('char').style.setProperty('--camdur','0.6s');$('char').classList.add('cam-push');setTimeout(()=>$('char').classList.remove('cam-push'),700)}
+ hud();await sleep(500);if(t!==T)return;g.style.display='none';
+ if(line)showLine(line);else if(Math.random()<.5)showNv(emo);
+ clearBand();S.phase='RESULT';
+ const need=S.mode==='sudden'?1:3,willClear=!bonus&&S.me>=need,willFail=!bonus&&S.cpu>=need;
+ if(cx.clinch||bonus)await react(cx,emo,null);
+ else{const mn=`s${S.stage}_${res===1?'held':'gave'}_${'ab'[rnd(2)]}`;const d=document.createElement('div');d.innerHTML=`<small>${res===1?'버팀':'넘어감'} 영상 ${esc(mn)}.mp4</small>`;$('log').prepend(d);await play(mn,{dur:2000,skip:true,cls:res===1?'react-lose2':'react-win'})}
+ idle();if(t!==T)return;
+ if(bonus){if(res===1)await flashNote('보너스 컷 해금 · 갤러리에 저장');return transition('normal')}
+ if(willClear)return stageClear();
+ if(willFail)return stageFail();
+ round();
+}
+function choose(i,el){if(S.phase!=='INPUT'||!resolvePick)return;sfx('input');el&&el.classList.add('pressed');resolvePick(i)}
+async function flashNote(t){sayText(t);await psleep(1300)}
+
+async function stageClear(){
+ S.phase='STAGE_CLEAR';sfx('clear');buzz([30,40,30]);$('dark').style.opacity=.5;setTimeout(()=>$('dark').style.opacity=0,200);
+ logEv('stage_result',{stage:S.stage,ok:true,fails:S.fails[S.stage]});
+ await psleep(900);
+ if(S.stage<3){const sl=sayKey('tempt.strip');if(sl)await psleep(1600);stageTalk()}else final();
+}
+function stageTalk(){
+ S.phase='STAGE_TALK';const vs=TALK[S.stage]||[],m=mem(),un=vs.filter(v=>!m.seen[v.id]);const tk=(un.length?un:vs)[rnd((un.length?un:vs).length)];m.seen[tk.id]=Date.now();saveMem();sayText(tk.q);{const d=document.createElement('div');d.innerHTML=`<small>단계 대화 변형 ${esc(tk.id)}</small>`;$('log').prepend(d)}$('bubble').classList.add('on');bubT++;
+ band(tk.c.filter(c=>c[2]!=='rematch_bonus'||PACK.hasBonus).map(c=>({t:c[0],s:c[2]==='rematch_bonus'?PACK.cost.bonus+'코인':'',c:c[2]==='sudden_death'?'acc':'alt',f:()=>pickTalk(c)})),'talk');
+}
+async function pickTalk(c){
+ if(c[2]==='rematch_bonus'&&!spend(PACK.cost.bonus,'bonus'))return;
+ logEv('talk_choice',{stage:S.stage,effect:c[2]});clearBand();sayText(c[1]);await psleep(1200);
+ if(c[2]==='proceed')transition('normal');else if(c[2]==='sudden_death')transition('sudden');else round(true);
+}
+async function transition(next){
+ S.phase='TRANSITION';clearBand();
+ // 탈의 속도: 접전·역전으로 깬 단계는 느리게, 완승·한 판 승부는 빠르게 (때로는 반대로)
+ const base='s'+S.stage+'_to_s'+(S.stage+1),lc=S.lastClinch||'';
+ const slowP=/comeback|close/.test(lc)?.7:/sweep|sudden/.test(lc)?.3:.5,spd=Math.random()<slowP?'slow':'fast';
+ let tn=base+'_'+spd;if(Object.keys(PACK.files).length&&!clipUrl(tn))tn=base;
+ const dur=spd==='slow'?CLIPDUR.to_slow:CLIPDUR.to_fast;
+ S.gallery.push({id:tn,name:S.stage+'→'+(S.stage+1)+'단계 탈의 ('+(spd==='slow'?'느리게':'빠르게')+')'});
+ {const d=document.createElement('div');d.innerHTML=`<small>탈의 전환 ${esc(tn)}.mp4 · ${spd==='slow'?'느리게':'빠르게'}</small>`;$('log').prepend(d)}
+ const half=setTimeout(()=>{document.documentElement.style.setProperty('--outfit',OUTFIT[S.stage+1])},dur*S.speed/2);
+ $('char').classList.remove('cam-breath');$('char').style.setProperty('--camdur',(dur*S.speed/1000)+'s');$('char').classList.add('cam-push');
+ await play(tn,{dur});clearTimeout(half);$('char').classList.remove('cam-push');
+ S.stage++;S.me=0;S.cpu=0;S.firstLead=null;S.touchN=0;S.lastClinch='';S.mode=next;hud();idle();
+ if(next==='sudden')sayText('한 판 승부! 이기면 이 단계는 바로 클리어');
+ await psleep(800);round();
+}
+function stageFail(){
+ S.phase='STAGE_FAIL';S.fails[S.stage]++;hud();logEv('stage_result',{stage:S.stage,ok:false,fails:S.fails[S.stage]});
+ if(S.fails[S.stage]>=3){sayKey('g.ceiling',0);band([{t:'그냥 클리어',s:'천장 · 무료',c:'acc',f:()=>{clearBand();stageClear()}},{t:'나가기',c:'alt',f:()=>endGame(false)}]);return}
+ const left=2-S.conts[S.stage];
+ band([{t:'이어하기',s:PACK.cost.continue+'코인 · 남은 '+left+'번',c:'acc',off:left<=0,f:cont},{t:'바로 감상',s:PACK.cost.skip+'코인',c:'alt',f:skipStage},{t:'나가기',c:'alt',f:()=>endGame(false)}]);
+ sayText(S.stage+'단계 실패 · '+S.me+' : '+S.cpu);
+}
+async function cont(){
+ if(!spend(PACK.cost.continue,'continue'))return;S.conts[S.stage]++;
+ if(S.mode==='sudden'){S.me=0;S.cpu=2;S.mode='normal'}else S.cpu=2;
+ hud();clearBand();sayKey(S.conts[S.stage]>=2?'g.continue2':'g.continue1',0);await psleep(1000);round();
+}
+async function skipStage(){if(!spend(PACK.cost.skip,'skip'))return;clearBand();sayKey('g.skip_watch',0);await psleep(1200);if(S.stage<3)transition('normal');else final()}
+async function final(){
+ S.phase='FINAL';clearBand();sayKey('g.final_before',3);await psleep(1800);
+ S.gallery.push({id:'final',name:'최종 보상 · 완전 노출 영상'},{id:'bonus_s3',name:'3단계 보너스 스틸 (클리어 보상)'},{id:'final_still',name:'완전 노출 스틸'});
+ $('clipName').textContent='';$('char').style.setProperty('--camdur',(CLIPDUR.final*S.speed/1000)+'s');$('char').classList.add('cam-push');await play('final',{dur:CLIPDUR.final});$('char').classList.remove('cam-push');endGame(true);
+}
+function endGame(won){
+ T++;S.phase='END';clearBand();S.record[won?'won':'lost']++;S.record.last=won?'won':'lost';recordGame(won);
+ logEv('game_end',{won,stage:S.stage,spent:S.spent});hud();S.lastWon=won;
+ if(won){$('dark').style.opacity=0;sayKey('g.end_full',0);setTimeout(()=>endOverlay(true),2800);return}
+ loseEnding();
+}
+async function loseEnding(){
+ S.phase='LOSE_END';S.gallery.push({id:'lose_still',name:'완패 엔딩 스틸'});
+ $('dark').style.opacity=.35;document.documentElement.style.setProperty('--outfit',OUTFIT[1]);
+ const p=play('lose_end',{skip:true,dur:CLIPDUR.lose_end,cls:'react-end'});
+ await sleep(500);{const st=LINES.filter(l=>l.pack===PACK.id&&l.key==='g.end_lose'&&l.stage===S.stage&&!S.used.has(l.id));if(st.length){showLine(Object.assign({},choosePool(st),{asKey:'g.end_lose',fromKey:'g.end_lose'}));await sleep(2000)}
+  const z=LINES.filter(l=>l.pack===PACK.id&&l.key==='g.end_lose'&&l.stage===0);const tease=z.find(l=>l.w>1)||z[rnd(z.length)];if(tease)showLine(Object.assign({},tease,{asKey:'g.end_lose',fromKey:'g.end_lose'}))}
+ await p;$('dark').style.opacity=0;S.phase='END';endOverlay(false);
+}
+function josa(w,a,b){const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?b:a)}
+function endOverlay(won){$('bubble').classList.remove('on');bubT++;overlay(`<h1 class="disp">${won?'완주!':'다음에 또'}</h1><p>${won?'세 단계를 모두 깼습니다.':S.stage+'단계에서 나갔습니다.'}</p>${won?'':`<div class="teaser"><b>다음 만남 · 곧 공개</b><br>${esc(josa(PACK.name,'와','과'))}의 승부는 다른 게임에서 이어집니다.</div>`}<div class="kv" style="text-align:left;margin:0 auto"><b>쓴 코인</b><span>${S.spent}</span><b>이어하기</b><span>${S.conts.reduce((a,b)=>a+b,0)}번</span><b>갤러리</b><span>${S.gallery.length}개</span></div><p class="sm">채팅 이어가기는 게임↔채팅 연동(5월) 이후 동작합니다.</p>`,
+ [{t:'다시 하기',s:PACK.cost.game+'코인',c:'acc',f:startGame},{t:'갤러리',c:'alt',f:gallery},{t:'채팅 이어가기',c:'alt',off:true},{t:'처음 화면',c:'alt',f:title}]);
+}
+function gallery(){overlay(`<h1 class="disp">갤러리</h1><div class="gal">${S.gallery.length?S.gallery.map(g=>`<div><span>${esc(g.name)}</span><small class="sm">${esc(g.id)}</small></div>`).join(''):'<p>아직 해금한 영상이 없습니다.</p>'}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>대사 도감</b><span>${dexCount().seen} / ${dexCount().total}</span><b>희귀 대사</b><span>${dexCount().rare} / ${dexCount().rareTotal}</span></div><p class="sm">해금한 영상과 스틸, 들은 대사(성우 음성)는 무료로 다시 볼 수 있습니다. 대사 도감은 v1.2 제안 기능입니다.</p>`,[{t:'돌아가기',c:'alt',f:()=>S.phase==='END'?endOverlay(S.lastWon):title()}])}
+function tools(){
+ const seg=(k,opts)=>`<div class="seg">${opts.map(o=>`<button data-k="${k}" data-v="${o[0]}" class="${S[k]==o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
+ overlay(`<h1 class="disp">테스트 도구</h1><div class="tools"><span>다음 판 결과</span>${seg('force',[['auto','무작위'],['win','승'],['lose','패'],['draw','비김']])}<span>임시 클립 길이</span>${seg('speed',[[1,'보통'],[.5,'절반'],[.25,'짧게'],[2,'길게']])}<span>접속 시각 가정</span>${seg('hour',[['auto','실제'],['3','새벽 3시'],['8','아침 8시'],['15','오후 3시']])}</div><div class="kv" style="text-align:left;margin:10px auto 0"><b>이 팩 게임 수</b><span>${mem().games}회 · 완주 ${mem().clears}회</span><b>지난 게임</b><span>${mem().last?(mem().last.won?'완주'+(mem().last.perfect?' (무패)':''):mem().last.stage+'단계에서 나감'):'없음'}</span><b>오늘</b><span>${mem().today}회</span><b>들은 대사</b><span>${dexCount().seen} / ${dexCount().total}</span></div><p class="sm">개발 확인용입니다. 실제 판정은 서버가 1/3씩 균등하게 정합니다.</p>`,
+ [{t:'코인 +100',c:'acc',f:()=>{S.coins+=100;hud();tools()}},{t:'기억 초기화',c:'alt',f:()=>{MEMALL[PACK.id]=undefined;delete MEMALL[PACK.id];saveMem();tools()}},{t:'닫기',c:'alt',f:()=>S.phase==='TITLE'?title():resume()}]);
+ $('ovCard').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=k==='speed'?Number(b.dataset.v):b.dataset.v;tools()});
+}
+
+// ---------- 일시정지 ----------
+function pause(){
+ if(S.phase==='TITLE'||S.phase==='END'||$('ov').classList.contains('on'))return;
+ S.paused=true;if(['READY','COUNTDOWN','INPUT','JUDGING'].includes(S.phase)){S.voided=true;T++;if(resolvePick)resolvePick('void')}
+ const v=$(cur);v.pause();
+ overlay(`<h1 class="disp">일시정지</h1><p>${S.voided?'진행 중이던 판은 무효가 되고, 계속하면 카운트다운부터 다시 합니다.':'계속하면 이어서 진행합니다.'}</p>`,[{t:'계속하기',c:'acc',f:resume},{t:'나가기',c:'alt',f:()=>{S.paused=false;closeOv();endGame(false)}},{t:'테스트 도구',c:'alt',f:tools}]);
+}
+function resume(){closeOv();S.paused=false;$(cur).play().catch(()=>{});if(S.voided){S.voided=false;round(S.bonus)}}
+
+// ---------- 팩 폴더 불러오기 ----------
+$('pick').onchange=async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ const map={};let pj=null,lj=null;
+ for(const f of files){const n=f.name.toLowerCase(),base=n.replace(/\.(mp4|webm|webp|png|jpg)$/,'');
+  if(n==='pack.json')pj=f;else if(n==='lines.json')lj=f;else if(/\.(mp4|webm|png|webp|jpg)$/.test(n))map[base]=URL.createObjectURL(f)}
+ if(pj){try{const j=JSON.parse(await pj.text());const k=PACKS.findIndex(x=>x.id===j.id);if(k>=0)setPack(k);Object.assign(PACK,{id:j.id||PACK.id,name:j.name||PACK.name,work:j.work||PACK.work,place:j.place||PACK.place,archetype:j.archetype||PACK.archetype,cost:Object.assign({},PACK.cost,j.cost||{}),hasBonus:!!(j.stages&&j.stages[0]&&j.stages[0].bonus)})}catch(err){console.warn('pack.json',err)}}
+ if(lj){try{const a=JSON.parse(await lj.text());if(Array.isArray(a)&&a.length)LINES=a.map(l=>({id:String(l.id),key:String(l.key),stage:Number(l.stage)||0,kind:String(l.kind||'l'),text:String(l.text),emo:String(l.emotion||l.emo||'의아'),rar:String(l.rarity||l.rar||'N'),w:Number(l.weight||l.w)||1,voice:l.voice==='N'?'N':'Y',pack:String(l.pack||PACK.id)}))}catch(err){console.warn('lines.json',err)}}
+ PACK.files=map;const n=Object.keys(map).length;
+ title();PACK.files=map;
+ sayText(n?`영상 ${n}개를 불러왔습니다`:'영상 파일을 찾지 못했습니다. 이름이 s1_idle.mp4처럼 되어 있는지 확인하세요');
+ e.target.value='';
+};
+
+// ---------- 입력 ----------
+$('bPause').onclick=pause;$('bToolsPC').onclick=()=>{if(S.phase==='TITLE')tools();else{pause();tools()}};
+$('bMute').onclick=()=>{S.muted=!S.muted;$('bMute').textContent=S.muted?'소리 끔':'소리 켬'};
+$('frame').addEventListener('click',e=>{if(e.target.closest('button'))return;if(skipFn){skipFn();return}if(e.target.closest('#char'))touch()});
+let touchAt=0;
+async function touch(){
+ if(!['READY','COUNTDOWN','INPUT','STAGE_TALK','STAGE_FAIL'].includes(S.phase)||$('ov').classList.contains('on'))return;
+ const now=Date.now();if(now-touchAt<2500)return;touchAt=now;S.touchN=(S.touchN||0)+1;
+ const l=pick(S.touchN>=4?'touch.more':'touch.poke',S.stage);if(!l)return;
+ showFace(l.emo,l);showLine(l);buzz(15);const ch=$('char');ch.classList.remove('poked');void ch.offsetWidth;ch.classList.add('poked');
+ logEv('touch',{stage:S.stage,n:S.touchN,phase:S.phase});
+ // 판 밖(단계 대화·단계 실패)에서만 터치 영상을 틀고, 판 진행 중에는 대사·컷인·움찔만
+ if(['STAGE_TALK','STAGE_FAIL'].includes(S.phase)){const ph=S.phase,n=`s${S.stage}_touch_${S.touchN%2?'a':'b'}`;const d=document.createElement('div');d.innerHTML=`<small>터치 영상 ${esc(n)}.mp4 · ${esc(l.emo)}</small>`;$('log').prepend(d);
+  await play(n,{dur:2000,cls:'react-lose2'});if(S.phase===ph)idle()}
+}
+addEventListener('keyup',e=>{if(e.key===' ')holdEnd()});
+addEventListener('blur',()=>holdEnd());
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('ov').classList.contains('on')&&S.paused?resume():pause();return}
+ if(e.key===' '){e.preventDefault();if(skipFn&&!['READY','INPUT'].includes(S.phase)){skipFn();return}if(!e.repeat&&['READY','INPUT'].includes(S.phase))holdStart();return}
+ if(e.key==='Enter'){if(skipFn){e.preventDefault();skipFn()}return}
+ const i='123'.indexOf(e.key);if(i<0)return;
+ const scope=$('ov').classList.contains('on')?$('ovCard').querySelector('.row:last-child'):$('bandRow');
+ const b=scope&&scope.children[i];if(b&&!b.disabled)b.click();
+});
+
+// ---------- 시작 ----------
+const boot=d=>{setPack(0);if(d&&typeof d.coins==='number'){S.coins=d.coins;S.records=d.records||{};S.gallery=d.gallery||[]}S.record=S.records[PACK.id]||S.record;title()};
+window.claude?.hot?.snapshot?.(()=>({coins:S.coins,records:S.records,gallery:S.gallery}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

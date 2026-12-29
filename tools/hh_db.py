@@ -25,6 +25,12 @@ PACKS = {
                       outfits={1:"니트 원피스 + 코트",2:"니트 원피스",3:"3단계 의상(레이 화보 수위): 니트 원피스 벗음"}),
   "lazy-home-03": dict(prefix="LH", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (3화 · 타이밍 탭)", data="",
                       outfits={1:"남자친구 셔츠 + 반바지",2:"남자친구 셔츠만",3:"3단계 의상(레이 화보 수위): 셔츠 단추가 풀림"}),
+  "bff-visit-04": dict(prefix="BV", archetype="장난", work="절친이 내남친 (4화 · 유혹 버티기)", data="",
+                      outfits={1:"롱패딩 + 몸에 붙는 미니 드레스",2:"미니 드레스",3:"3단계 의상(레이 화보 수위): 드레스 벗음"}),
+  "areum-room-04": dict(prefix="AB", archetype="승부욕", work="공대 아름이의 학점 비결 (4화 · 유혹 버티기)", data="",
+                      outfits={1:"실크 로브",2:"레이스 슬립",3:"3단계 의상(레이 화보 수위): 슬립 벗음"}),
+  "lazy-move-04": dict(prefix="LV", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (4화 · 유혹 버티기)", data="",
+                      outfits={1:"멜빵 오버롤 + 크롭 탱크톱",2:"크롭 탱크톱 + 속옷 하의",3:"3단계 의상(레이 화보 수위): 탱크톱 벗음"}),
   "lazy-home-01": dict(prefix="LZ", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스", data="data_lazy.txt",
                       outfits={1:"수면 가디건 + 잠옷",2:"잠옷",3:"3단계 의상(레이 화보 수위) + 잠옷 하의"}),
   "lazy-onsen-02": dict(prefix="LO", archetype="나른", work="귀차니즘 여자친구와 느릿느릿 슬로우 섹스 (2화 · 참참참)", data="",
@@ -116,6 +122,19 @@ KEYS = [
  ("m.ep2_lost","기억","2화에서 지고 나간 이용자의 3화 첫 게임","공통","항상","m.ep2_none","—","idle","4",""),
  ("m.ep2_none","기억","2화를 안 한 이용자의 3화 첫 게임","공통","항상","g.start","—","idle","3",""),
  ("m.saga_all","기억","1·2화를 모두 완주한 이용자의 3화 첫 게임","공통","항상","m.ep2_won","—","idle","3",""),
+ ("tempt.ready","유혹 버티기","유혹 신호 (\"자, 버텨 봐\")","단계별","60%","—","—","idle","5","4화 팩"),
+ ("tempt.during","유혹 버티기","유혹 중 속삭임 (게이지 절반 즈음)","단계별","50%","—","—","tempt","6","속삭임 녹음"),
+ ("tempt.bait","유혹 버티기","미끼 순간 ('다가가기' 버튼이 번쩍일 때)","단계별","항상","—","—","bait","5",""),
+ ("tempt.held","유혹 버티기","이용자가 버팀 (판 결과 키 대신)","단계별","판 결과 키 대신 50%","w.base","ex.tempt_held","held","5",""),
+ ("tempt.gave_release","유혹 버티기","이용자가 손을 떼서 넘어감","단계별","판 결과 키 대신 50%","l.base","ex.tempt_gave","gave","3",""),
+ ("tempt.gave_bait","유혹 버티기","이용자가 미끼를 눌러 넘어감","단계별","판 결과 키 대신 60%","tempt.gave_release","ex.tempt_gave","gave","3",""),
+ ("tempt.strip","유혹 버티기","단계를 깨고 그녀가 스스로 벗기 직전 (\"이래도?\")","단계별","항상","w.clinch","—","clear","4","결정타 대사 다음, 단계 대화 앞"),
+ ("ex.tempt_held","감탄사","이용자가 버틴 순간","단계별+공통","항상","ex.w","—","—","5",""),
+ ("ex.tempt_gave","감탄사","이용자가 넘어간 순간","단계별+공통","항상","ex.l","—","—","5",""),
+ ("m.ep3_won","기억","3화를 완주한 이용자의 4화 첫 게임","공통","항상","m.ep3_none","—","idle","4",""),
+ ("m.ep3_lost","기억","3화에서 지고 나간 이용자의 4화 첫 게임","공통","항상","m.ep3_none","—","idle","4",""),
+ ("m.ep3_perfect","기억","3화를 한 번도 안 놓치고 완주한 이용자","공통","항상","m.ep3_won","—","idle","2",""),
+ ("m.ep3_none","기억","3화를 안 한 이용자의 4화 첫 게임","공통","항상","g.start","—","idle","3",""),
  ("m.first_meet","기억","이 팩을 처음 함 (계정 평생 1회)","공통","항상","g.start","—","idle","3","기억 키는 시작 대사 자리에 g.start 대신 나옴"),
  ("m.back_won","기억","재방문, 지난 게임을 완주","공통","항상","g.start","—","idle","3",""),
  ("m.back_lost","대체 키","재방문, 지난 게임에서 나감 (v1.1 revisit_lost)","공통","—","g.start","—","—","2",""),
@@ -200,6 +219,7 @@ def grade(r):
 def game_of(k):
     if k in ("g.bluff",) or k.startswith("m.habit"): return "rps"
     if k.startswith(("cham.","ex.cham","m.ep1")): return "cham"
+    if k.startswith(("tempt.","ex.tempt","m.ep3")): return "tempt"
     if k.startswith(("tap.","ex.tap","m.ep2","m.saga")) or k.endswith(".match_point"): return "tap"
     return "common"
 
@@ -350,6 +370,10 @@ SCENE={"ex.w":"판 결과 공개 순간, 캐릭터가 졌다","ex.w.big":"단계
  "g.continue2":"이용자가 또 다시 도전한다","g.ceiling":"세 번째 실패라 그냥 넘겨준다","g.skip_watch":"이용자가 게임 없이 바로 보겠다고 한다","g.final_before":"최종 보상 직전, 가까워진 분위기",
  "g.end_win":"게임이 끝났다 (이용자 완주)","g.end_full":"마지막 한 겹까지 벗었다. 다 보여 준 뒤의 마무리","touch.poke":"이용자가 캐릭터를 손으로 툭 건드렸다","touch.more":"이용자가 자꾸 만진다","g.end_lose":"이용자가 포기하고 나간다. 여운","m.first_meet":"처음 만나 게임을 시작","m.back_won":"지난번 완주한 이용자가 다시 왔다",
  "m.back_lost":"지난번 나간 이용자가 다시 왔다","m.back_long":"오랜만에 왔다","m.back_sameday":"오늘 여러 번 왔다","m.perfect_last":"지난번 한 판도 안 진 이용자",
+ "tempt.ready":"이번엔 내가 유혹할 차례. 버텨 보라고 신호를 준다","tempt.during":"아주 가까이 다가와 귓가에 속삭인다","tempt.bait":"만져도 된다며 미끼를 던진다",
+ "tempt.held":"이렇게 유혹했는데 버텼다. 분하고 놀랍다","tempt.gave_release":"이용자가 참다 못해 손을 놓았다. 이겼다","tempt.gave_bait":"미끼에 이용자가 넘어왔다. 이겼다",
+ "tempt.strip":"더 세게 유혹하려고 스스로 한 겹 벗기 직전","ex.tempt_held":"이용자가 버틴 순간","ex.tempt_gave":"이용자가 넘어온 순간",
+ "m.ep3_won":"3화를 완주한 이용자와 4화에서 다시 만남","m.ep3_lost":"3화에서 진 이용자와 4화에서 다시 만남","m.ep3_perfect":"3화를 하나도 안 놓친 이용자","m.ep3_none":"3화를 안 한 이용자. 지난 일을 한 줄로",
  "m.other_pack":"다른 캐릭터와 놀다 왔다","m.dawn":"새벽","m.morning":"아침"}
 def scene_of(k):
     if k in SCENE: return SCENE[k]

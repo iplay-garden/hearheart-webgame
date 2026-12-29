@@ -68,6 +68,19 @@ m.ep2_won,기억,2화를 완주한 이용자의 3화 첫 게임,공통,항상,m.
 m.ep2_lost,기억,2화에서 지고 나간 이용자의 3화 첫 게임,공통,항상,m.ep2_none,—,idle,4,
 m.ep2_none,기억,2화를 안 한 이용자의 3화 첫 게임,공통,항상,g.start,—,idle,3,
 m.saga_all,기억,1·2화를 모두 완주한 이용자의 3화 첫 게임,공통,항상,m.ep2_won,—,idle,3,
+tempt.ready,유혹 버티기,"유혹 신호 (""자, 버텨 봐"")",단계별,60%,—,—,idle,5,4화 팩
+tempt.during,유혹 버티기,유혹 중 속삭임 (게이지 절반 즈음),단계별,50%,—,—,tempt,6,속삭임 녹음
+tempt.bait,유혹 버티기,미끼 순간 ('다가가기' 버튼이 번쩍일 때),단계별,항상,—,—,bait,5,
+tempt.held,유혹 버티기,이용자가 버팀 (판 결과 키 대신),단계별,판 결과 키 대신 50%,w.base,ex.tempt_held,held,5,
+tempt.gave_release,유혹 버티기,이용자가 손을 떼서 넘어감,단계별,판 결과 키 대신 50%,l.base,ex.tempt_gave,gave,3,
+tempt.gave_bait,유혹 버티기,이용자가 미끼를 눌러 넘어감,단계별,판 결과 키 대신 60%,tempt.gave_release,ex.tempt_gave,gave,3,
+tempt.strip,유혹 버티기,"단계를 깨고 그녀가 스스로 벗기 직전 (""이래도?"")",단계별,항상,w.clinch,—,clear,4,"결정타 대사 다음, 단계 대화 앞"
+ex.tempt_held,감탄사,이용자가 버틴 순간,단계별+공통,항상,ex.w,—,—,5,
+ex.tempt_gave,감탄사,이용자가 넘어간 순간,단계별+공통,항상,ex.l,—,—,5,
+m.ep3_won,기억,3화를 완주한 이용자의 4화 첫 게임,공통,항상,m.ep3_none,—,idle,4,
+m.ep3_lost,기억,3화에서 지고 나간 이용자의 4화 첫 게임,공통,항상,m.ep3_none,—,idle,4,
+m.ep3_perfect,기억,3화를 한 번도 안 놓치고 완주한 이용자,공통,항상,m.ep3_won,—,idle,2,
+m.ep3_none,기억,3화를 안 한 이용자의 4화 첫 게임,공통,항상,g.start,—,idle,3,
 m.first_meet,기억,이 팩을 처음 함 (계정 평생 1회),공통,항상,g.start,—,idle,3,기억 키는 시작 대사 자리에 g.start 대신 나옴
 m.back_won,기억,"재방문, 지난 게임을 완주",공통,항상,g.start,—,idle,3,
 m.back_lost,대체 키,"재방문, 지난 게임에서 나감 (v1.1 revisit_lost)",공통,—,g.start,—,—,2,
